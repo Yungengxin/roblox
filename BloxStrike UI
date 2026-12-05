@@ -1,0 +1,7539 @@
+
+
+local a=getgenv or function()
+return _G
+end
+local b=a()
+local c=b.BloxStrikeRuntime
+if type(c)~="table"then
+c={Running=true,Cleanups={}}
+function c.Track(d)
+local e=type(d)=="function"and d
+or function()
+if typeof(d)=="RBXScriptConnection"then
+d:Disconnect()
+elseif typeof(d)=="Instance"then
+d:Destroy()
+end
+end
+if c.Running then
+table.insert(c.Cleanups,e)
+else
+pcall(e)
+end
+return d
+end
+function c.Cleanup()
+if not c.Running then
+return
+end
+c.Running=false
+for d=#c.Cleanups,1,-1 do
+pcall(c.Cleanups[d])
+end
+table.clear(c.Cleanups)
+end
+b.BloxStrikeRuntime=c
+end
+
+
+local d=LPH_ATTRIBUTES or function()end
+local e=VM or function(e)
+return e
+end
+local f=NONE or function()end
+
+local aa=(function()
+
+
+
+
+
+
+
+cloneref=cloneref
+or function(g)
+return g
+end;
+getcustomasset=getcustomasset or getsynasset;
+getgenv=getgenv or getfenv;
+
+local g=function()
+d(e(f))
+if game:GetService"RunService":IsStudio()then
+local g=game:GetService"ReplicatedFirst":FindFirstChild"PRI_WORKSPACE"
+or Instance.new("Folder",game:GetService"ReplicatedFirst");
+
+g.Name='PRI\0.'
+..tostring(string.char(math.random(50,120)))
+..tostring(string.char(math.random(50,120)))
+..tostring(string.char(math.random(50,120)))
+..tostring(string.char(math.random(50,120)))
+..tostring(string.char(math.random(50,120)))
+..tostring(string.char(math.random(50,120)));
+
+local h=function(h)
+return(string.find(h,"/",1,true)and string.split(h,"/"))
+or(string.find(h,'\\',1,true)and string.split(h,'\\'))
+or{h}
+end;
+
+local i=function(i)
+local j=h(i);
+
+local k=g;
+
+for l,m in next,j do
+k=k[m];
+end;
+
+return k
+end;
+
+getgenv().readfile=function(j)
+local k:StringValue=i(j);
+
+return k.Value
+end;
+
+getgenv().isfile=function(j)
+local k,l=pcall(function()
+return i(j)
+end);
+
+if k and not l:IsA"Folder"then
+return true
+end;
+
+return false
+end;
+
+getgenv().isfolder=function(j)
+local k,l=pcall(function()
+return i(j)
+end);
+
+if k and l:IsA"Folder"then
+return true
+end;
+
+return false
+end;
+
+getgenv().writefile=function(j,k)
+local l=h(j);
+
+local m=g;
+
+for n,o in next,l do
+local p=m:FindFirstChild(o);
+if not p then
+local q=Instance.new("StringValue",m);
+
+q.Name=tostring(o);
+q.Value=k;
+else
+if p:IsA"StringValue"and tostring(p)==o then
+p.Name=tostring(o);
+p.Value=k;
+end;
+
+m=p;
+end;
+end;
+end;
+
+getgenv().listfiles=function(j)
+local k=i(j);
+local l={};
+
+for m,n in next,k:GetChildren()do
+if n:IsA"StringValue"then
+table.insert(l,j.."/"..tostring(n));
+end;
+end;
+
+return l
+end;
+
+getgenv().makefolder=function(j)
+local k=h(j);
+
+local l=g;
+
+for m,n in next,k do
+local o=l:FindFirstChild(n);
+if not o then
+local p=Instance.new("Folder",l);
+
+p.Name=tostring(n);
+else
+l=o;
+end;
+end;
+end;
+
+getgenv().delfile=function(j)
+local k=h(j);
+
+local l=g;
+
+for m,n in next,k do
+local o=l:FindFirstChild(n);
+if o and o:IsA"StringValue"then
+o:Destroy();
+else
+l=o;
+end;
+end;
+end;
+end;
+end
+
+g();
+
+writefile=writefile or getgenv().writefile;
+makefolder=makefolder or getgenv().makefolder;
+readfile=readfile or getgenv().readfile;
+delfolder=delfolder or getgenv().delfolder;
+delfile=delfile or getgenv().delfile;
+listfiles=listfiles or getgenv().listfiles;
+isfolder=isfolder or getgenv().isfolder;
+isfile=isfile or getgenv().isfile;
+
+local h={};
+
+h.BuiltInRegular=Font.new(
+"rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json",
+Enum.FontWeight.Regular,
+Enum.FontStyle.Normal
+);
+h.BuiltInBold=Font.new(
+"rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json",
+Enum.FontWeight.Bold,
+Enum.FontStyle.Normal
+);
+h.GlobalSignals={};
+h.UnloadEnabled=false;
+
+
+function h.Unload(i,j)
+if i.Unloaded or(not j and not i.UnloadEnabled)then
+return
+end
+i.Unloaded=true
+for k=#i.GlobalSignals,1,-1 do
+local l=i.GlobalSignals[k]
+pcall(function()
+l:Disconnect()
+end)
+end
+table.clear(i.GlobalSignals)
+for k,l in ipairs{"IndicatorGui","ScreenGui"}do
+local m=i[l]
+i[l]=nil
+if m then
+pcall(function()
+m:Destroy()
+end)
+end
+end
+end
+
+c.Track(function()
+h:Unload(true)
+end)
+
+local i:cloneref=cloneref
+or function(i)
+return i
+end;
+local j:TweenService=i(game:GetService"TweenService");
+local k:UserInputService=i(game:GetService"UserInputService");
+local l:TextService=i(game:GetService"TextService");
+local m:RunService=i(game:GetService"RunService");
+local n:Players=i(game:GetService"Players");
+local o:HttpService=i(game:GetService"HttpService");
+local p:Player=n.LocalPlayer;
+
+
+local q:PlayerGui=p:WaitForChild"PlayerGui";
+if not c.Running then
+return h
+end
+local r:Mouse=p:GetMouse();
+local s:Camera=i(workspace.CurrentCamera);
+local t=Instance.new"ScreenGui";
+h.ScreenGui=t
+local u=TweenInfo.new(0.1);
+local v=TweenInfo.new(0.175);
+TweenInfo.new(0.05);
+local w=TweenInfo.new(0.5,Enum.EasingStyle.Quint);
+local x={};
+
+xpcall(
+function()
+IsOnMobile=table.find({Enum.Platform.Android,Enum.Platform.IOS},k:GetPlatform())
+end,
+function()
+IsOnMobile=k.TouchEnabled and not k.KeyboardEnabled
+end
+)
+
+h.UserProfile=n:GetUserThumbnailAsync(p.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size150x150)
+
+if not c.Running then
+return h
+end
+h.RandomString=function()
+d(e(f))
+return string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+..string.rep(string.char(math.random(1,7)),math.random(1,4))
+end;
+
+t.Name=h.RandomString();
+t.IgnoreGuiInset=true;
+t.ZIndexBehavior=Enum.ZIndexBehavior.Global;
+t.ResetOnSpawn=false;
+t.Parent=q;
+
+h.Scales={
+Small=UDim2.fromOffset(540,380),
+Mobile=UDim2.fromOffset(640,385),
+Default=UDim2.fromOffset(640,480),
+Large=UDim2.fromOffset(800,600)
+};
+
+h.IconColor=Color3.fromRGB(255,255,255);
+h.ScreenGui=t;
+h.Flags={};
+h.AccentColor=Color3.fromRGB(78,127,252);
+h.MainColor=Color3.fromRGB(8,8,13);
+h.RegisiteryColor={};
+h.NameRegisitry={};
+h.IsMosueOverOtherFrame=false;
+h.GlobalLogo="rbxassetid://124789743999677";
+
+if getcustomasset then
+local y="https://github.com/4lpaca-pin/NeverLose/blob/main/assets/%s?raw=true";
+local z="NLAssets";
+
+if not isfolder(z)then
+makefolder(z);
+end;
+
+pcall(function()
+if not isfile(z..'/logo.png')then
+local A=game:HttpGet(string.format(y,"logo.png"));
+
+writefile(z..'/logo.png',A);
+task.wait();
+end;
+
+if isfile(z..'/logo.png')then
+h.GlobalLogo=getcustomasset(z..'/logo.png')
+end;
+end);
+end;
+if not c.Running then
+return h
+end
+
+function h.AddSignal(y,z)
+if h.Unloaded then
+pcall(function()
+z:Disconnect()
+end)
+elseif h.UnloadEnabled then
+table.insert(h.GlobalSignals,z);
+end;
+
+return z
+end;
+
+function h.AddQuery(y,z:Frame,A:string)
+table.insert(h.NameRegisitry,{Root=z,Idx=A,});
+end;
+
+function x.new(y:string)
+local z={};
+local A=((#y+3782)%111)+1;
+
+string.gsub(y,".",function(B)
+d(e(f))
+table.insert(z,tostring(B:byte()+A));
+end);
+
+local B=table.concat(z,"?");
+
+table.clear(z);
+
+return"{"..tostring(A+72667).."}?"..B
+end;
+
+function x.reverse(y:string)
+local z=string.split(y,"?");
+local A=z[1]:gsub("{",""):gsub("}","");
+local B=tonumber(A);
+
+local C={};
+local D=B-72667;
+
+for E,F in next,z do
+if E>1 then
+local G=tonumber(F);
+table.insert(C,string.char(G-D))
+end;
+end;
+
+local E=table.concat(C);
+
+table.clear(C);
+
+return E
+end;
+
+do
+local y="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+h.Base64Encode=function(z)
+d(e(f))
+return((z:gsub(".",function(A)
+local B,C="",A:byte()
+for D=8,1,-1 do
+B=B..(C%2^D-C%2^(D-1)>0 and"1"or"0")
+end
+return B
+end)
+.."0000"):gsub("%d%d%d?%d?%d?%d?",function(A)
+if(#A<6)then
+return""
+end
+local B=0
+for C=1,6 do
+B=B+(A:sub(C,C)=="1"and 2^(6-C)or 0)
+end
+return y:sub(B+1,B+1)
+end)
+..({"","==","="})[#z%3+1])
+end;
+
+h.Base64Decode=function(z)
+d(e(f))
+z=string.gsub(z,"[^"..y.."=]","")
+return(z:gsub(".",function(A)
+if(A=="=")then
+return""
+end
+local B,C="",(y:find(A)-1)
+for D=6,1,-1 do
+B=B..(C%2^D-C%2^(D-1)>0 and"1"or"0")
+end
+return B
+end):gsub("%d%d%d?%d?%d?%d?%d?%d?",function(A)
+if(#A~=8)then
+return""
+end
+local B=0
+for C=1,8 do
+B=B+(A:sub(C,C)=="1"and 2^(8-C)or 0)
+end
+return string.char(B)
+end))
+end;
+end;
+
+h.LoadIcon=function()
+d(e(f))
+h.RobloxIcon={
+["3d-cube-arrow-left"]="3d-cube-arrow-left",amazon=
+"amazon",
+["arm-left"]="arm-left",
+["arm-right"]="arm-right",
+["arrow-curl-to-left"]="arrow-curl-to-left",
+["arrow-curl-to-right"]="arrow-curl-to-right",
+["arrow-down-to-line"]="arrow-down-to-line",
+["arrow-large-down"]="arrow-large-down",
+["arrow-large-left"]="arrow-large-left",
+["arrow-large-right"]="arrow-large-right",
+["arrow-large-up"]="arrow-large-up",
+["arrow-right-from-portrait-rectangle"]="arrow-right-from-portrait-rectangle",
+["arrow-right-to-portrait-rectangle"]="arrow-right-to-portrait-rectangle",
+["arrow-rotate-down-dashed"]="arrow-rotate-down-dashed",
+["arrow-rotate-right"]="arrow-rotate-right",
+["arrow-rotate-right-dashed"]="arrow-rotate-right-dashed",
+["arrow-small-down"]="arrow-small-down",
+["arrow-small-left"]="arrow-small-left",
+["arrow-small-right"]="arrow-small-right",
+["arrow-small-up"]="arrow-small-up",
+["arrow-spin-clockwise"]="arrow-spin-clockwise",
+["arrow-spin-clockwise-10"]="arrow-spin-clockwise-10",
+["arrow-spin-clockwise-15"]="arrow-spin-clockwise-15",
+["arrow-spin-clockwise-30"]="arrow-spin-clockwise-30",
+["arrow-spin-counter-clockwise-10"]="arrow-spin-counter-clockwise-10",
+["arrow-spin-counter-clockwise-15"]="arrow-spin-counter-clockwise-15",
+["arrow-spin-counter-clockwise-30"]="arrow-spin-counter-clockwise-30",
+["arrow-thick-to-left"]="arrow-thick-to-left",
+["arrow-thick-to-right"]="arrow-thick-to-right",
+["arrow-up-from-landscape-rectangle"]="arrow-up-from-landscape-rectangle",
+["arrow-up-right-from-square"]="arrow-up-right-from-square",
+["arrow-wide-short-down"]="arrow-wide-short-down",
+["arrow-wide-short-left"]="arrow-wide-short-left",
+["arrow-wide-short-right"]="arrow-wide-short-right",
+["arrow-wide-short-up"]="arrow-wide-short-up",
+["arrows-small-directional"]="arrows-small-directional",
+["audio-wave-dotted-line"]="audio-wave-dotted-line",backpack=
+"backpack",beard=
+"beard",bell=
+"bell",
+["bell-clock"]="bell-clock",
+["bell-plus"]="bell-plus",
+["bell-slash"]="bell-slash",belt=
+"belt",binoculars=
+"binoculars",
+["book-closed"]="book-closed",bookmark=
+"bookmark",
+["bow-tie"]="bow-tie",
+["building-store"]="building-store",
+["bullet-flying"]="bullet-flying",
+["butterfly-wings"]="butterfly-wings",calendar=
+"calendar",
+["calendar-plus"]="calendar-plus",
+["calendar-star"]="calendar-star",
+["camera-small"]="camera-small",
+["caret-small-down"]="caret-small-down",
+["caret-small-left"]="caret-small-left",
+["caret-small-right"]="caret-small-right",
+["caret-small-up"]="caret-small-up",
+["chain-link"]="chain-link",
+["chart-four-vertical-bars"]="chart-four-vertical-bars",
+["chart-line"]="chart-line",
+["chart-pie"]="chart-pie",
+["chart-scatter-plot"]="chart-scatter-plot",
+["chart-three-vertical-bars"]="chart-three-vertical-bars",check=
+"check",
+["check-large"]="check-large",
+["check-small"]="check-small",
+["chevron-large-down"]="chevron-large-down",
+["chevron-large-down-to-line"]="chevron-large-down-to-line",
+["chevron-large-left"]="chevron-large-left",
+["chevron-large-left-to-line"]="chevron-large-left-to-line",
+["chevron-large-right"]="chevron-large-right",
+["chevron-large-right-to-line"]="chevron-large-right-to-line",
+["chevron-large-up"]="chevron-large-up",
+["chevron-large-up-to-line"]="chevron-large-up-to-line",
+["chevron-small-down"]="chevron-small-down",
+["chevron-small-down-to-line"]="chevron-small-down-to-line",
+["chevron-small-left"]="chevron-small-left",
+["chevron-small-left-to-line"]="chevron-small-left-to-line",
+["chevron-small-right"]="chevron-small-right",
+["chevron-small-right-to-line"]="chevron-small-right-to-line",
+["chevron-small-up"]="chevron-small-up",
+["chevron-small-up-to-line"]="chevron-small-up-to-line",
+["circle-check"]="circle-check",
+["circle-i"]="circle-i",
+["circle-minus"]="circle-minus",
+["circle-person"]="circle-person",
+["circle-person-three-horizontal-bars-wrapping-right"]="circle-person-three-horizontal-bars-wrapping-right",
+["circle-play"]="circle-play",
+["circle-plus"]="circle-plus",
+["circle-question"]="circle-question",
+["circle-slash"]="circle-slash",
+["circle-star"]="circle-star",
+["circle-three-dots-horizontal"]="circle-three-dots-horizontal",
+["circle-three-dots-vertical"]="circle-three-dots-vertical",
+["circle-x"]="circle-x",clock=
+"clock",
+["clock-dashed"]="clock-dashed",
+["clock-spin-reverse"]="clock-spin-reverse",
+["clock-spin-reverse-dashed"]="clock-spin-reverse-dashed",
+["clothes-hanger"]="clothes-hanger",cloud=
+"cloud",
+["cloud-arrow-down"]="cloud-arrow-down",code=
+"code",
+["compact-makeup-brush"]="compact-makeup-brush",compass=
+"compass",
+["controller-with-cog"]="controller-with-cog",crop=
+"crop",crosshairs=
+"crosshairs",
+["crosshairs-slash"]="crosshairs-slash",
+["cube-vertexes"]="cube-vertexes",
+["curved-rectangle-megaphone"]="curved-rectangle-megaphone",
+["diagonal-line-pattern"]="diagonal-line-pattern",
+["diagonal-line-pattern-sticker"]="diagonal-line-pattern-sticker",
+["diamond-simplified"]="diamond-simplified",discord=
+"discord",
+["disguise-nose-glasses"]="disguise-nose-glasses",
+["document-circle-slash"]="document-circle-slash",
+["document-list-heart"]="document-list-heart",
+["door-open-arrow-to-bottom-right"]="door-open-arrow-to-bottom-right",dress=
+"dress",
+["dual-arrows-horizontal"]="dual-arrows-horizontal",
+["dual-arrows-to-corners"]="dual-arrows-to-corners",
+["dual-arrows-vertical"]="dual-arrows-vertical",envelope=
+"envelope",eraser=
+"eraser",eye=
+"eye",
+["eye-slash"]="eye-slash",
+["eye-with-eyeliner"]="eye-with-eyeliner",eyebrows=
+"eyebrows",eyelashes=
+"eyelashes",
+["face-winking"]="face-winking",facebook=
+"facebook",
+["file-box"]="file-box",fingerprint=
+"fingerprint",flag=
+"flag",flame=
+"flame",folder=
+"folder",
+["fountain-pen-nib"]="fountain-pen-nib",
+["four-bars-horizontal-center-aligned"]="four-bars-horizontal-center-aligned",
+["four-bars-horizontal-chevron-left"]="four-bars-horizontal-chevron-left",
+["four-bars-horizontal-chevron-right"]="four-bars-horizontal-chevron-right",
+["four-bars-horizontal-justified-aligned"]="four-bars-horizontal-justified-aligned",
+["four-bars-horizontal-left-aligned"]="four-bars-horizontal-left-aligned",
+["four-bars-horizontal-right-aligned"]="four-bars-horizontal-right-aligned",
+["frame-bubble-slash"]="frame-bubble-slash",
+["frame-bubble-soundwave"]="frame-bubble-soundwave",
+["frame-camera"]="frame-camera",
+["frame-camera-center"]="frame-camera-center",
+["frame-collapsed"]="frame-collapsed",
+["frame-corners"]="frame-corners",
+["frame-expanded"]="frame-expanded",
+["frame-face"]="frame-face",
+["frame-person-torso"]="frame-person-torso",
+["frame-record"]="frame-record",
+["frame-single-bar-horizontal"]="frame-single-bar-horizontal",
+["frame-soundwave"]="frame-soundwave",
+["frame-video-camera"]="frame-video-camera",gear=
+"gear",
+["generic-dpad"]="generic-dpad",
+["gift-box"]="gift-box",
+["gift-card"]="gift-card",glasses=
+"glasses",
+["globe-detailed"]="globe-detailed",
+["globe-simplified"]="globe-simplified",
+["globe-simplipfied-speech-bubble"]="globe-simplipfied-speech-bubble",grid=
+"grid",guilded=
+"guilded",
+["hack-week"]="hack-week",
+["hammer-code"]="hammer-code",
+["hand-curved-arrow-left"]="hand-curved-arrow-left",
+["hand-dual-arrows"]="hand-dual-arrows",
+["hand-ellipse"]="hand-ellipse",
+["hand-half-ellipse"]="hand-half-ellipse",
+["hand-two-arrows-horizontal"]="hand-two-arrows-horizontal",hashtag=
+"hashtag",
+["hat-fedora"]="hat-fedora",
+["hat-toque"]="hat-toque",
+["head-blank"]="head-blank",
+["head-blush"]="head-blush",
+["head-female"]="head-female",
+["head-freckles"]="head-freckles",
+["head-lips"]="head-lips",
+["head-male"]="head-male",headphones=
+"headphones",
+["headphones-arrow-up"]="headphones-arrow-up",
+["headphones-arrow-up-lock"]="headphones-arrow-up-lock",
+["headphones-slash"]="headphones-slash",
+["headphones-x"]="headphones-x",
+["headphones-x-lock"]="headphones-x-lock",heart=
+"heart",house=
+"house",image=
+"image",
+["image-stacked"]="image-stacked",instagram=
+"instagram",jacket=
+"jacket",key=
+"key",
+["key-alt"]="key-alt",
+["key-apostrophe"]="key-apostrophe",
+["key-arrow-down"]="key-arrow-down",
+["key-arrow-right"]="key-arrow-right",
+["key-arrow-up"]="key-arrow-up",
+["key-asterisk"]="key-asterisk",
+["key-backspace"]="key-backspace",
+["key-caps-lock"]="key-caps-lock",
+["key-caret"]="key-caret",
+["key-comma"]="key-comma",
+["key-command"]="key-command",
+["key-control"]="key-control",
+["key-grave-accent"]="key-grave-accent",
+["key-period"]="key-period",
+["key-return"]="key-return",
+["key-shift"]="key-shift",
+["key-space"]="key-space",
+["key-tab"]="key-tab",
+["language-characters"]="language-characters",
+["leg-left"]="leg-left",
+["leg-right"]="leg-right",
+["lightning-bolt"]="lightning-bolt",linkedin=
+"linkedin",lips=
+"lips",lipstick=
+"lipstick",
+["list-bulleted"]="list-bulleted",
+["location-pin"]="location-pin",
+["location-pin-map"]="location-pin-map",
+["lock-closed"]="lock-closed",lollipop=
+"lollipop",
+["magnifying-glass"]="magnifying-glass",
+["magnifying-glass-minus"]="magnifying-glass-minus",
+["magnifying-glass-plus"]="magnifying-glass-plus",mascara=
+"mascara",megaphone=
+"megaphone",
+["memory-card"]="memory-card",messenger=
+"messenger",microphone=
+"microphone",
+["microphone-slash"]="microphone-slash",
+["microphone-text-box"]="microphone-text-box",
+["microphone-triangle-exclamation"]="microphone-triangle-exclamation",minus=
+"minus",
+["minus-small"]="minus-small",
+["mirror-standing"]="mirror-standing",moments=
+"moments",moon=
+"moon",
+["mouse-button-left"]="mouse-button-left",
+["mouse-button-right"]="mouse-button-right",
+["mouse-scrollwheel"]="mouse-scrollwheel",
+["music-note"]="music-note",nebula=
+"nebula",necklace=
+"necklace",
+["nine-dots-grid"]="nine-dots-grid",ninja=
+"ninja",nose=
+"nose",page=
+"page",
+["paint-brush"]="paint-brush",
+["paint-bucket"]="paint-bucket",pants=
+"pants",
+["pants-2d-text"]="pants-2d-text",
+["paper-airplane"]="paper-airplane",parrot=
+"parrot",
+["pause-large"]="pause-large",
+["pause-small"]="pause-small",pencil=
+"pencil",
+["pencil-square"]="pencil-square",person=
+"person",
+["person-arrow-from-bottom-right"]="person-arrow-from-bottom-right",
+["person-check"]="person-check",
+["person-circle-slash"]="person-circle-slash",
+["person-climbing"]="person-climbing",
+["person-clock"]="person-clock",
+["person-falling"]="person-falling",
+["person-graduate"]="person-graduate",
+["person-jumping"]="person-jumping",
+["person-magnifying-glass"]="person-magnifying-glass",
+["person-photo-camera"]="person-photo-camera",
+["person-play"]="person-play",
+["person-play-clock"]="person-play-clock",
+["person-plus"]="person-plus",
+["person-racing"]="person-racing",
+["person-running"]="person-running",
+["person-standing"]="person-standing",
+["person-standing-arrow-reverse"]="person-standing-arrow-reverse",
+["person-standing-dual-arrows-vertical"]="person-standing-dual-arrows-vertical",
+["person-standing-gear"]="person-standing-gear",
+["person-swimming"]="person-swimming",
+["person-teleport"]="person-teleport",
+["person-trash-can"]="person-trash-can",
+["person-walking"]="person-walking",
+["person-with-smaller-person"]="person-with-smaller-person",phone=
+"phone",
+["phone-down"]="phone-down",
+["phone-plus"]="phone-plus",
+["phone-volume"]="phone-volume",
+["phone-x"]="phone-x",
+["photo-camera"]="photo-camera",
+["photo-camera-face"]="photo-camera-face",
+["photo-camera-slash"]="photo-camera-slash",
+["picture-in-picture"]="picture-in-picture",pig=
+"pig",pin=
+"pin",
+["pin-slash"]="pin-slash",
+["play-large"]="play-large",
+["play-small"]="play-small",
+["plus-large"]="plus-large",
+["plus-small"]="plus-small",premium=
+"premium",
+["ps-circle"]="ps-circle",
+["ps-dpad-down"]="ps-dpad-down",
+["ps-dpad-left"]="ps-dpad-left",
+["ps-dpad-right"]="ps-dpad-right",
+["ps-dpad-up"]="ps-dpad-up",
+["ps-l1"]="ps-l1",
+["ps-l2"]="ps-l2",
+["ps-l3"]="ps-l3",
+["ps-r1"]="ps-r1",
+["ps-r2"]="ps-r2",
+["ps-r3"]="ps-r3",
+["ps-square"]="ps-square",
+["ps-stick-left"]="ps-stick-left",
+["ps-stick-right"]="ps-stick-right",
+["ps-triagle"]="ps-triagle",
+["ps-x"]="ps-x",
+["ps4-options"]="ps4-options",
+["ps4-share"]="ps4-share",
+["ps4-touchpad"]="ps4-touchpad",
+["ps5-options"]="ps5-options",
+["ps5-share"]="ps5-share",
+["ps5-touchpad"]="ps5-touchpad",pumpkin=
+"pumpkin",purse=
+"purse",
+["rectangle-list"]="rectangle-list",
+["rectangle-numbers-counting"]="rectangle-numbers-counting",
+["rectangle-person-with-three-horizontal-lines"]="rectangle-person-with-three-horizontal-lines",robux=
+"robux",
+["rosette-seven-point"]="rosette-seven-point",
+["rosette-ten-point"]="rosette-ten-point",
+["seven-point-rosette"]="seven-point-rosette",
+["shield-check"]="shield-check",
+["shield-lock"]="shield-lock",shirt=
+"shirt",
+["shirt-2d-text"]="shirt-2d-text",
+["shirt-pants"]="shirt-pants",
+["shoe-left"]="shoe-left",
+["shoe-right"]="shoe-right",
+["shopping-basket"]="shopping-basket",
+["shopping-basket-check"]="shopping-basket-check",
+["shopping-cart"]="shopping-cart",shorts=
+"shorts",sidebar=
+"sidebar",
+["signal-exclamation"]="signal-exclamation",
+["six-dots-two-column-grid"]="six-dots-two-column-grid",
+["skip-end-large"]="skip-end-large",
+["skip-end-small"]="skip-end-small",
+["skip-next-large"]="skip-next-large",
+["skip-next-small"]="skip-next-small",
+["skip-previous-large"]="skip-previous-large",
+["skip-previous-small"]="skip-previous-small",
+["skip-start-large"]="skip-start-large",
+["skip-start-small"]="skip-start-small",
+["smartphone-portrait"]="smartphone-portrait",speaker=
+"speaker",
+["speaker-slash"]="speaker-slash",
+["speaker-triangle-exclamation"]="speaker-triangle-exclamation",
+["speaker-x"]="speaker-x",
+["speech-bubble-align-center"]="speech-bubble-align-center",
+["speech-bubble-align-left"]="speech-bubble-align-left",
+["speech-bubble-exclamation"]="speech-bubble-exclamation",
+["speech-bubble-round"]="speech-bubble-round",
+["square-bone"]="square-bone",
+["square-books"]="square-books",
+["square-check"]="square-check",
+["square-code"]="square-code",
+["square-dashed-person-standing"]="square-dashed-person-standing",
+["square-dual-arrows-horizontal"]="square-dual-arrows-horizontal",
+["square-dual-arrows-to-corner"]="square-dual-arrows-to-corner",
+["square-face-sound"]="square-face-sound",
+["square-face-waving-hand"]="square-face-waving-hand",
+["square-face-winking"]="square-face-winking",
+["square-minus"]="square-minus",
+["square-person"]="square-person",
+["squares-grid-plus"]="squares-grid-plus",
+["squares-grid-qr"]="squares-grid-qr",
+["stacked-squares-arrow-down-left"]="stacked-squares-arrow-down-left",
+["stacked-squares-arrow-up-right"]="stacked-squares-arrow-up-right",
+["stacked-squares-plus"]="stacked-squares-plus",star=
+"star",
+["stop-large"]="stop-large",
+["stop-small"]="stop-small",studio=
+"studio",sun=
+"sun",sweater=
+"sweater",sword=
+"sword",
+["tag-sparkle"]="tag-sparkle",teletype=
+"teletype",
+["tencent-qq"]="tencent-qq",
+["text-b-bold"]="text-b-bold",
+["text-box-microphone"]="text-box-microphone",
+["text-h-subscript-1"]="text-h-subscript-1",
+["text-h-subscript-2"]="text-h-subscript-2",
+["text-h-subscript-3"]="text-h-subscript-3",
+["text-i-italic"]="text-i-italic",
+["text-s-strikethrough"]="text-s-strikethrough",
+["text-u-underline"]="text-u-underline",
+["text-uppercase-a-lowercase-a"]="text-uppercase-a-lowercase-a",
+["text-x-subscript-2"]="text-x-subscript-2",
+["text-x-superscript-2"]="text-x-superscript-2",
+["three-bars-horizontal"]="three-bars-horizontal",
+["three-bars-horizontal-chevron-left"]="three-bars-horizontal-chevron-left",
+["three-bars-horizontal-narrowing"]="three-bars-horizontal-narrowing",
+["three-bars-horizontal-triangles-vertical"]="three-bars-horizontal-triangles-vertical",
+["three-bars-vertical-triangles-horizontal"]="three-bars-vertical-triangles-horizontal",
+["three-chevrons-enlarging-down"]="three-chevrons-enlarging-down",
+["three-chevrons-enlarging-up"]="three-chevrons-enlarging-up",
+["three-dots-horizontal"]="three-dots-horizontal",
+["three-dots-vertical"]="three-dots-vertical",
+["three-horizontal-bars-wrapping-right"]="three-horizontal-bars-wrapping-right",
+["three-people"]="three-people",
+["three-ring-note"]="three-ring-note",
+["three-sliders-horizontal"]="three-sliders-horizontal",
+["three-stacked-squares-tilted"]="three-stacked-squares-tilted",
+["thumb-down"]="thumb-down",
+["thumb-up"]="thumb-up",
+["tik-tok"]="tik-tok",tilt=
+"tilt",torso=
+"torso",
+["trash-can"]="trash-can",
+["triangle-exclamation"]="triangle-exclamation",trophy=
+"trophy",tshirt=
+"tshirt",
+["tshirt-2d-text"]="tshirt-2d-text",
+["tshirt-dual-arrows"]="tshirt-dual-arrows",twitch=
+"twitch",twitter=
+"twitter",
+["two-arrows-down-and-up"]="two-arrows-down-and-up",
+["two-arrows-from-center"]="two-arrows-from-center",
+["two-arrows-left-right"]="two-arrows-left-right",
+["two-arrows-loop-clockwise"]="two-arrows-loop-clockwise",
+["two-arrows-loop-clockwise-1"]="two-arrows-loop-clockwise-1",
+["two-arrows-loop-clockwise-infinity"]="two-arrows-loop-clockwise-infinity",
+["two-arrows-spin-clockwise"]="two-arrows-spin-clockwise",
+["two-arrows-spin-clockwise-plus"]="two-arrows-spin-clockwise-plus",
+["two-arrows-switch-right"]="two-arrows-switch-right",
+["two-arrows-to-center"]="two-arrows-to-center",
+["two-folders"]="two-folders",
+["two-location-pins-connecting-arrow"]="two-location-pins-connecting-arrow",
+["two-makeup-brushes"]="two-makeup-brushes",
+["two-people"]="two-people",
+["two-people-speech-bubble"]="two-people-speech-bubble",
+["two-stacked-squares"]="two-stacked-squares",
+["two-switches-horizontal"]="two-switches-horizontal",
+["verified-backplate"]="verified-backplate",
+["verified-check"]="verified-check",
+["verified-mono"]="verified-mono",
+["video-camera"]="video-camera",
+["video-camera-arrow-to-bottom-left"]="video-camera-arrow-to-bottom-left",
+["video-camera-arrow-to-top-right"]="video-camera-arrow-to-top-right",
+["video-camera-slash"]="video-camera-slash",
+["video-camera-triangle-exclamation"]="video-camera-triangle-exclamation",
+["video-camera-x"]="video-camera-x",wallet=
+"wallet",
+["we-chat"]="we-chat",whatsapp=
+"whatsapp",x=
+"x",
+["x-small"]="x-small",
+["xbox-a"]="xbox-a",
+["xbox-a-pressed"]="xbox-a-pressed",
+["xbox-a-unpressed"]="xbox-a-unpressed",
+["xbox-b"]="xbox-b",
+["xbox-dpad"]="xbox-dpad",
+["xbox-dpad-down"]="xbox-dpad-down",
+["xbox-dpad-left"]="xbox-dpad-left",
+["xbox-dpad-right"]="xbox-dpad-right",
+["xbox-dpad-up"]="xbox-dpad-up",
+["xbox-lb"]="xbox-lb",
+["xbox-lt"]="xbox-lt",
+["xbox-menu"]="xbox-menu",
+["xbox-rb"]="xbox-rb",
+["xbox-rt"]="xbox-rt",
+["xbox-stick-left"]="xbox-stick-left",
+["xbox-stick-left-directional"]="xbox-stick-left-directional",
+["xbox-stick-left-horizontal"]="xbox-stick-left-horizontal",
+["xbox-stick-left-vertical"]="xbox-stick-left-vertical",
+["xbox-stick-right"]="xbox-stick-right",
+["xbox-stick-right-directional"]="xbox-stick-right-directional",
+["xbox-stick-right-horizontal"]="xbox-stick-right-horizontal",
+["xbox-stick-right-vertical"]="xbox-stick-right-vertical",
+["xbox-view"]="xbox-view",
+["xbox-x"]="xbox-x",
+["xbox-y"]="xbox-y",
+["xr-headset"]="xr-headset",youtube=
+"youtube"
+};
+end;
+
+h.IsMouseOverFrame=function(y,z)
+d(e(f))
+if not z then
+return
+end;
+
+local A:Vector2,B:Vector2=z.AbsolutePosition,z.AbsoluteSize;
+
+if
+r.X>=A.X
+and r.X<=A.X+B.X
+and r.Y>=A.Y
+and r.Y<=A.Y+B.Y
+then
+return true
+end;
+end;
+
+h.CreateSignal=function(y,z)
+d(e(f))
+local A=Instance.new"BindableEvent";
+local B={Value=z,__event=A};
+
+function B.GetValue(C)
+return B.Value
+end;
+
+function B.SetValue(C,D)
+B.Value=D;
+
+return A:Fire(D)
+end;
+
+function B.Connect(C,D)
+local E=A.Event:Connect(D);
+
+h:AddSignal(E);
+
+return E
+end;
+
+return B
+end;
+
+h.SetIconMode=function(y,z:TextLabel,A:string)
+d(e(f))
+local B=string.lower(string.sub(A,-5))=="-bold";
+
+if B then
+z.Text=A:sub(1,-6);
+z.FontFace=h.BuiltInBold;
+else
+z.Text=A;
+z.FontFace=h.BuiltInRegular;
+end;
+end;
+
+function h.GetIconFont(y,z:string)
+local A=string.lower(string.sub(z,-5))=="-bold";
+
+if A then
+return h.BuiltInBold
+end;
+
+return h.BuiltInRegular
+end;
+
+function h.MoreThanHalfY(y,z:number)
+return(h.ScreenGui.AbsoluteSize.Y/2)<z
+end;
+
+h.IsStudio=m:IsStudio();
+h.IsMobile=k.TouchEnabled;
+
+h.CreateInput=function(y,z,A)
+d(e(f))
+local B=Instance.new("ImageButton",z);
+
+B.ZIndex=z.ZIndex+10;
+B.Size=UDim2.fromScale(1,1);
+B.BackgroundTransparency=1;
+B.ImageTransparency=1;
+B.Image="rbxasset://textuers/translateIcon.png";
+
+if A then
+local C=B.MouseButton1Click:Connect(A);
+
+return B,C
+end;
+
+return B
+end;
+
+h.PlayAnimate=function(y,z,A)
+d(e(f))
+local B=j:Create(y,z or TweenInfo.new(0.25),A);
+
+B:Play();
+
+return B
+end;
+
+h.Drag=function(y:Frame,z:Frame,A:number)
+d(e(f))
+local B:boolean=false;
+local C:Vector3;
+local D:UDim2;
+local E=TweenInfo.new(A);
+
+local F=function(F)
+local G=F.Position-C;
+local H=UDim2.new(D.X.Scale,D.X.Offset+G.X,D.Y.Scale,D.Y.Offset+G.Y);
+
+h.PlayAnimate(z,E,{Position=H});
+end;
+
+h:AddSignal(
+y.InputBegan:Connect(function(G)
+if
+(G.UserInputType==Enum.UserInputType.MouseButton1
+or G.UserInputType==Enum.UserInputType.Touch)
+then
+B=true;
+C=G.Position;
+D=z.Position;
+
+local H;
+H=G.Changed:Connect(function()
+if G.UserInputState==Enum.UserInputState.End then
+B=false;
+
+H:Disconnect();
+end
+end)
+end
+end)
+);
+
+h:AddSignal(
+k.InputChanged:Connect(function(G)
+if
+G.UserInputType==Enum.UserInputType.MouseMovement
+or G.UserInputType==Enum.UserInputType.Touch
+then
+if B then
+F(G)
+end
+end
+end)
+);
+end;
+
+h.Rounding=function(y,z)
+d(e(f))
+local A=10^(z or 0);
+return math.floor(y*A+0.5)/A
+end;
+
+h.ProcessParams=function(y,z,A)
+d(e(f))
+z=z or{};
+
+local B=z or{};
+
+for C,D in next,A do
+B[C]=z[C]or D;
+end;
+
+table.clear(A);
+
+return B
+end;
+
+h.EnabledBlur=true;
+h.BlurModuleParent=workspace.CurrentCamera;
+
+h.GetCalculatePosition=function(y,z,A,B)
+d(e(f))
+local C=z;
+local D=B;
+local E=A-y;
+
+local F=(C.x*E.x)+(C.y*E.y)+(C.z*E.z);
+local G=(C.x*D.x)+(C.y*D.y)+(C.z*D.z);
+local H=-F/G;
+
+return A+(H*B)
+end;
+
+h.CreateBlurModule=function(y,z,A)
+d(e(f))
+if not h.EnabledBlur then
+return h:AddSignal(
+Instance.new"BindableEvent".Event:Connect(function()
+return"nl"
+end)
+)
+end;
+
+local B=Instance.new("Part",h.BlurModuleParent);
+local C=Instance.new("DepthOfFieldEffect",i(game:GetService"Lighting"));
+
+C:SetAttribute("MoonInterfacePostEffect",true)
+local D=Instance.new"BlockMesh";
+
+D.Parent=B;
+
+B.Material=Enum.Material.Glass;
+B.Transparency=1;
+B.Reflectance=1;
+B.CastShadow=false;
+B.Anchored=true;
+B.CanCollide=false;
+B.CanQuery=false;
+B.CollisionGroup=h.RandomString();
+B.Size=Vector3.new(1,1,1)*0.01;
+B.Color=Color3.fromRGB(0,0,0);
+
+C.Enabled=true;
+C.FarIntensity=0;
+C.FocusDistance=0;
+C.InFocusRadius=1000;
+C.NearIntensity=1;
+C.Name=h.RandomString();
+
+B.Name=h.RandomString();
+
+local E;
+
+local F=function()
+local F=A:GetValue();
+
+if F then
+
+h.PlayAnimate(C,TweenInfo.new(0.1),{NearIntensity=1})
+
+h.PlayAnimate(B,TweenInfo.new(0.1),{
+Transparency=0.97,
+Size=Vector3.new(1,1,1)*0.01;
+})
+
+B.Parent=h.BlurModuleParent;
+else
+h.PlayAnimate(C,TweenInfo.new(0.1),{NearIntensity=0})
+
+h.PlayAnimate(B,TweenInfo.new(0.1),{Size=Vector3.zero,Transparency=1.5,})
+
+B.Parent=nil;
+
+return false
+end;
+
+if F then
+local G=z.AbsolutePosition;
+local H=G+z.AbsoluteSize;
+
+local I=s.ScreenPointToRay(s,G.X,G.Y,1);
+local J=s.ScreenPointToRay(s,H.X,H.Y,1);
+
+local K=s.CFrame.Position+s.CFrame.LookVector*(0.05-s.NearPlaneZ);
+
+local L=s.CFrame.LookVector;
+
+local M=h.GetCalculatePosition(K,L,I.Origin,I.Direction);
+local N=h.GetCalculatePosition(K,L,J.Origin,J.Direction);
+
+M=s.CFrame:PointToObjectSpace(M);
+N=s.CFrame:PointToObjectSpace(N);
+
+local O=N-M;
+local P=(M+N)/2;
+
+D.Offset=P
+D.Scale=O/0.0101;
+B.CFrame=s.CFrame;
+end;
+end;
+
+local G=h:AddSignal(s:GetPropertyChangedSignal"CFrame":Connect(F))
+local H=h:AddSignal(
+k.InputChanged:Connect(function(H)
+if
+H.UserInputType==Enum.UserInputType.MouseButton1
+or H.UserInputType==Enum.UserInputType.MouseMovement
+or H.UserInputType==Enum.UserInputType.Touch
+then
+pcall(F);
+end;
+end)
+);
+
+local I=task.spawn(function()
+while true do
+task.wait(0.1)
+pcall(F);
+end;
+end);
+
+E=function()
+G:Disconnect();
+H:Disconnect();
+task.cancel(I);
+B:Destroy();
+C:Destroy();
+end;
+
+z.Destroying:Connect(E);
+
+return G
+end;
+
+local y=function()
+end;
+
+function h.RollingEffect(z,A)
+local B=Instance.new"UIGradient"
+
+B.Transparency=NumberSequence.new
+{NumberSequenceKeypoint.new(0.00,0.4),NumberSequenceKeypoint.new(1.00,0.00)}
+B.Parent=A
+
+return B
+end;
+
+function h.CreateShadow(z,A,B)
+local C={};
+
+local D=Instance.new"UIStroke"
+local E=Instance.new"UIStroke"
+local F=Instance.new"UIStroke"
+local G=Instance.new"UIStroke"
+
+D.Thickness=6.000
+D.Transparency=1
+D.Parent=A
+
+E.Thickness=5.000
+E.Transparency=1
+E.Parent=A
+
+F.Thickness=4.000
+F.Transparency=1
+F.Parent=A
+
+G.Thickness=3.000
+G.Transparency=1
+G.Parent=A
+
+local H;
+local I,J,K,L;
+
+if B then
+I=h:RollingEffect(D);
+J=h:RollingEffect(E);
+K=h:RollingEffect(F);
+L=h:RollingEffect(G);
+end;
+
+C.Render=function(M,N)
+d(e(f))
+if H then
+task.cancel(H);
+H=nil;
+end;
+
+if N then
+h.PlayAnimate(D,v,{Transparency=0.900})
+
+h.PlayAnimate(E,v,{Transparency=0.900})
+
+h.PlayAnimate(F,v,{Transparency=0.900})
+
+h.PlayAnimate(G,v,{Transparency=0.900})
+
+if B then
+H=task.spawn(function()
+local O=20;
+while true do
+task.wait(0.025)
+h.PlayAnimate(I,v,{Rotation=I.Rotation+O});
+
+h.PlayAnimate(J,v,{Rotation=J.Rotation+O});
+
+h.PlayAnimate(K,v,{Rotation=K.Rotation+O});
+
+h.PlayAnimate(L,v,{Rotation=L.Rotation+O});
+end;
+end);
+end;
+else
+h.PlayAnimate(D,v,{Transparency=1})
+
+h.PlayAnimate(E,v,{Transparency=1})
+
+h.PlayAnimate(F,v,{Transparency=1})
+
+h.PlayAnimate(G,v,{Transparency=1})
+end;
+end;
+
+return C
+end;
+
+function h.CreateOptionWindow(z,A:Frame,B,C:GuiObject?)
+B=B or 9;
+
+local D={Signal=h:CreateSignal(false),};
+
+local E=Instance.new"Frame"
+local F=Instance.new"UICorner"
+local G=Instance.new"UIListLayout"
+local H=Instance.new"UIStroke"
+local I=h:CreateShadow(E);
+
+E.Name=h.RandomString();
+E.Parent=h.ScreenGui
+E.AnchorPoint=Vector2.new(0,0)
+E.BackgroundColor3=Color3.fromRGB(20,22,27)
+E.BackgroundTransparency=0.035
+E.BorderColor3=Color3.fromRGB(0,0,0)
+E.BorderSizePixel=0
+E.ClipsDescendants=true
+E.Position=UDim2.new(255,255,255,255)
+E.Size=UDim2.new(0,220,0,75)
+E.ZIndex=B+9
+
+
+local J=Instance.new"TextButton"
+J.Name="OptionInputShield"
+J.BackgroundTransparency=1
+J.Text=""
+J.AutoButtonColor=false
+J.Active=true
+J.Visible=false
+J.ZIndex=E.ZIndex+1
+J.Parent=h.ScreenGui
+local function syncInputShield()
+J.AnchorPoint=E.AnchorPoint
+J.Position=E.Position
+J.Size=E.Size
+end
+h:AddSignal(E:GetPropertyChangedSignal"Size":Connect(syncInputShield))
+h:AddSignal(E:GetPropertyChangedSignal"Position":Connect(syncInputShield))
+h:AddSignal(E:GetPropertyChangedSignal"AnchorPoint":Connect(syncInputShield))
+
+F.CornerRadius=UDim.new(0,10)
+F.Parent=E
+
+G.Parent=E
+G.HorizontalAlignment=Enum.HorizontalAlignment.Center
+G.SortOrder=Enum.SortOrder.LayoutOrder
+
+H.Transparency=0.650
+H.Color=Color3.fromRGB(45,48,58)
+H.Parent=E
+
+h:AddSignal(
+G:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+h.PlayAnimate(E,v,{
+Size=UDim2.new(0,220,0,G.AbsoluteContentSize.Y-1)
+})
+end)
+);
+
+h:AddSignal(
+E:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if E.BackgroundTransparency>0.9 then
+E.Visible=false;
+G.Parent=nil;
+E.Parent=nil;
+else
+E.Visible=true;
+G.Parent=E
+
+E.Parent=h.ScreenGui;
+end
+end)
+);
+
+local K;
+local L=function()
+d(e(f))
+if C then
+local L=C.AbsolutePosition+Vector2.new(6,6);
+local M=C.AbsolutePosition+C.AbsoluteSize-E.AbsoluteSize-Vector2.new(6,6);
+E.AnchorPoint=Vector2.zero;
+E.Position=UDim2.fromOffset(
+math.clamp(
+A.AbsolutePosition.X+A.AbsoluteSize.X-220,
+L.X,
+math.max(L.X,M.X)
+),
+math.clamp(
+A.AbsolutePosition.Y+A.AbsoluteSize.Y+6,
+L.Y,
+math.max(L.Y,M.Y)
+)
+);
+return
+end;
+if h:MoreThanHalfY(A.AbsolutePosition.Y+65)then
+E.AnchorPoint=Vector2.new(0,1)
+else
+E.AnchorPoint=Vector2.new(0,0)
+end;
+
+E.Position=UDim2.fromOffset(A.AbsolutePosition.X+18,A.AbsolutePosition.Y+65);
+end;
+
+D.SetRender=function(M)
+d(e(f))
+J.Visible=M
+if K then
+task.cancel(K);
+K=nil;
+end;
+
+if M then
+L();
+syncInputShield()
+
+h.PlayAnimate(E,v,{BackgroundTransparency=0.035})
+
+h.PlayAnimate(H,v,{Transparency=0.650})
+
+I:Render(true);
+
+E.Parent=h.ScreenGui;
+
+K=task.spawn(function()
+while true do
+task.wait()
+L();
+end
+end)
+else
+h.PlayAnimate(E,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(H,v,{Transparency=1})
+
+I:Render(false);
+end;
+end;
+
+D.SetRender(false);
+D.Signal:Connect(D.SetRender)
+
+local M=h:RegisiterItem(E,D.Signal);
+
+M.Winbdow=D;
+M.Root=E;
+M.Signal=D.Signal;
+c.Track(function()
+D.Signal:SetValue(false);
+J:Destroy();
+E:Destroy();
+D.Signal.__event:Destroy();
+end);
+
+return M
+end;
+
+
+h.ColorCodec=(function()
+local z={Formats={"HEX","RGB","HSV"}}
+local function byte(A)
+return math.clamp(math.floor(A*255+0.5),0,255)
+end
+local function number(A,B)
+local C=tostring(A):gsub("%%","")
+local D=tonumber(C)
+if not D or D~=D or math.abs(D)==math.huge then
+return nil
+end
+return math.clamp(D,0,B)
+end
+
+
+
+
+
+function z.Format(A,B,C,D)
+if C=="HEX"then
+local E="#"..string.upper(A:ToHex())
+if D then
+return{E..string.format("%02X",byte(B)),tostring(math.floor(B*100+0.5)).."%"}
+end
+return{E}
+end
+local E
+if C=="HSV"then
+local F,G,H=A:ToHSV()
+
+E={byte(F),byte(G),byte(H)}
+else
+E={byte(A.R),byte(A.G),byte(A.B)}
+end
+if D then
+E[4]=byte(B)
+end
+for F=1,#E do
+E[F]=tostring(E[F])
+end
+return E
+end
+
+
+
+
+
+
+function z.Parse(A,B,C,D,E)
+if A=="HEX"then
+local F=tostring(B[1]or""):gsub("^#","")
+if(#F~=6 and#F~=8)or not F:match"^%x+$"then
+return nil
+end
+local G,H=pcall(Color3.fromHex,F:sub(1,6))
+if not G then
+return nil
+end
+if C and E==2 then
+local I=number(B[2],100)
+if not I then
+return nil
+end
+D=I/100
+elseif C and#F==8 then
+D=tonumber(F:sub(7,8),16)/255
+end
+return H,D
+end
+if A~="RGB"and A~="HSV"then
+return nil
+end
+local F={}
+for G=1,C and 4 or 3 do
+local H=number(B[G],255)
+if not H then
+return nil
+end
+F[G]=H/255
+end
+local G=A=="HSV"and Color3.fromHSV(F[1],F[2],F[3])
+or Color3.new(F[1],F[2],F[3])
+return G,C and F[4]or D,A=="HSV"and F or nil
+end
+return z
+end)()
+
+function h.CreateColorPicker(z,A:Frame,B)
+B=B or{}
+local C=A.ZIndex;
+local D=type(B.NamedColors)=="table"and#B.NamedColors>0
+local E=D and 30 or 0
+
+local F={Format="HEX",Signal=h:CreateSignal(false),Visible=false};
+F.Signal.Picker=F
+F.Popups={}
+c.Track(F.Signal.__event)
+local G={}
+local H={}
+
+local I=Instance.new"Frame"
+c.Track(I);
+local J=Instance.new"UICorner"
+local K=Instance.new"UIStroke"
+local L=Instance.new"Frame"
+local M=Instance.new"UICorner"
+local N=Instance.new"Frame"
+local O=Instance.new"UIGradient"
+local P=Instance.new"Frame"
+local Q=Instance.new"UIGradient"
+local R=Instance.new"Frame"
+local S=Instance.new"UICorner"
+local T=Instance.new"UIStroke"
+local U=Instance.new"Frame"
+local V=Instance.new"UIGradient"
+local W=Instance.new"UICorner"
+local X=Instance.new"Frame"
+local Y=Instance.new"UIStroke"
+local Z=Instance.new"UICorner"
+local _=Instance.new"Frame"
+local aa=Instance.new"UICorner"
+local ab=Instance.new"UIGradient"
+local ac=Instance.new"Frame"
+local ad=Instance.new"UIStroke"
+local ae=Instance.new"Frame"
+local af=Instance.new"TextButton"
+local ag=Instance.new"Frame"
+local ah=Instance.new"Frame"
+local ai={}
+local aj=h:CreateShadow(I);
+
+I.Name=h.RandomString();
+I.Parent=h.ScreenGui
+I.AnchorPoint=Vector2.new(0,0)
+I.BackgroundColor3=Color3.fromRGB(20,22,27)
+I.BackgroundTransparency=0.035
+I.BorderColor3=Color3.fromRGB(0,0,0)
+I.BorderSizePixel=0
+I.Active=true
+I.ClipsDescendants=true
+I.Position=UDim2.new(255,0,255,20)
+I.Size=UDim2.new(0,220,0,(B.TransparencyEnabled and 292 or 272)+E)
+I.ZIndex=C+125
+
+h:AddSignal(
+I:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if I.BackgroundTransparency>0.9 then
+I.Visible=false;
+I.Parent=nil
+else
+I.Visible=true;
+
+I.Parent=h.ScreenGui;
+end;
+end)
+);
+
+J.CornerRadius=UDim.new(0,10)
+J.Parent=I
+
+K.Transparency=0.650
+K.Color=Color3.fromRGB(45,48,58)
+K.Parent=I
+
+if D then
+local ak=Instance.new"Frame"
+ak.Name="NamedColorHeader"
+ak.BackgroundTransparency=1
+ak.BorderSizePixel=0
+ak.Position=UDim2.fromOffset(8,5)
+ak.Size=UDim2.new(1,-16,0,22)
+ak.ZIndex=C+126
+ak.Parent=I
+local al=Instance.new"UIListLayout"
+al.FillDirection=Enum.FillDirection.Horizontal
+al.HorizontalAlignment=Enum.HorizontalAlignment.Left
+al.VerticalAlignment=Enum.VerticalAlignment.Center
+al.Padding=UDim.new(0,4)
+al.Parent=ak
+
+for am=1,#B.NamedColors do
+local an=Instance.new"TextButton"
+an.Name="NamedColor"..tostring(am)
+an.BackgroundColor3=Color3.fromRGB(31,34,42)
+an.BackgroundTransparency=1
+an.BorderSizePixel=0
+an.Size=UDim2.fromOffset(24,22)
+an.Text=""
+an.AutoButtonColor=false
+an.Active=true
+an.Selectable=true
+an.ZIndex=C+127
+an.Parent=ak
+local ao=Instance.new"UICorner"
+ao.CornerRadius=UDim.new(0,5)
+ao.Parent=an
+local ap=Instance.new"UIStroke"
+ap.Color=Color3.fromRGB(105,115,132)
+ap.Transparency=1
+ap.Thickness=1
+ap.Parent=an
+local aq=Instance.new"Frame"
+aq.Name="Swatch"
+aq.BackgroundColor3=Color3.new(1,1,1)
+aq.BorderSizePixel=0
+aq.Position=UDim2.fromOffset(4,4)
+aq.Size=UDim2.fromOffset(14,14)
+aq.ZIndex=C+128
+aq.Parent=an
+local ar=Instance.new"UICorner"
+ar.CornerRadius=UDim.new(0,3)
+ar.Parent=aq
+local as=Instance.new"TextLabel"
+as.Name="Title"
+as.BackgroundTransparency=1
+as.BorderSizePixel=0
+as.Position=UDim2.fromOffset(22,0)
+as.Size=UDim2.new(1,-25,1,0)
+as.Font=Enum.Font.GothamMedium
+as.Text=""
+as.TextColor3=Color3.fromRGB(230,233,239)
+as.TextSize=10
+as.TextXAlignment=Enum.TextXAlignment.Left
+as.TextTruncate=Enum.TextTruncate.AtEnd
+as.Visible=false
+as.ZIndex=C+128
+as.Parent=an
+G[am]={Button=an,Stroke=ap,Swatch=aq,Title=as,}
+an.Activated:Connect(function()
+local at=H[am]
+if at and type(B.NamedColorSelected)=="function"then
+B.NamedColorSelected(at.Id)
+end
+end)
+end
+end
+
+local function refreshNamedColorHeader(ak,al)
+if not D then
+return
+end
+table.clear(H)
+for am=1,math.min(#ak,#G)do
+local an=ak[am]
+H[am]=an
+local ao=G[am]
+local ap=an.Id==al
+ao.Button.Size=UDim2.fromOffset(ap and 132 or 22,22)
+ao.Button.BackgroundTransparency=ap and 0 or 1
+ao.Stroke.Transparency=ap and 0.45 or 1
+ao.Swatch.BackgroundColor3=typeof(an.Color)=="Color3"and an.Color or Color3.new(1,1,1)
+ao.Title.Text=tostring(an.Name or an.Id or"")
+ao.Title.Visible=ap
+end
+for am=#ak+1,#G do
+G[am].Button.Visible=false
+end
+end
+
+L.Name=h.RandomString();
+L.Parent=I
+L.AnchorPoint=Vector2.new(0.5,0)
+L.BackgroundColor3=Color3.fromRGB(255,0,4)
+L.BorderColor3=Color3.fromRGB(0,0,0)
+L.BorderSizePixel=0
+L.Position=UDim2.new(0.5,0,0,5+E)
+L.Size=UDim2.fromOffset(120,120)
+L.ZIndex=C+126
+L.ClipsDescendants=true
+
+M.CornerRadius=UDim.new(0,5)
+M.Parent=L
+
+
+N.Parent=L
+N.BackgroundColor3=Color3.new(1,1,1)
+N.BorderSizePixel=0
+N.Size=UDim2.fromScale(1,1)
+N.ZIndex=C+127
+O.Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(1,1),}
+O.Rotation=0
+O.Parent=N
+
+
+P.Parent=L
+P.BackgroundColor3=Color3.new(0,0,0)
+P.BorderSizePixel=0
+P.Size=UDim2.fromScale(1,1)
+P.ZIndex=C+128
+Q.Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(1,0),}
+Q.Rotation=90
+Q.Parent=P
+
+R.Name=h.RandomString();
+R.Parent=L
+R.AnchorPoint=Vector2.new(0.5,0.5)
+R.BackgroundColor3=Color3.fromRGB(255,255,255)
+R.BackgroundTransparency=1.000
+R.BorderColor3=Color3.fromRGB(0,0,0)
+R.BorderSizePixel=0
+R.Position=UDim2.new(0.5,0,0.5,0)
+R.Size=UDim2.new(0,10,0,10)
+R.ZIndex=C+129
+
+S.CornerRadius=UDim.new(1,0)
+S.Parent=R
+
+T.Color=Color3.fromRGB(255,255,255)
+T.Parent=R
+
+U.Name=h.RandomString();
+U.Parent=I
+U.AnchorPoint=Vector2.new(0.5,0)
+U.BackgroundColor3=Color3.fromRGB(255,255,255)
+U.BorderColor3=Color3.fromRGB(0,0,0)
+U.BorderSizePixel=0
+U.Position=UDim2.new(0.5,0,0,200+E)
+U.Size=UDim2.new(1,-15,0,10)
+U.ZIndex=C+126
+
+V.Color=ColorSequence.new
+{
+ColorSequenceKeypoint.new(0.00,Color3.fromRGB(255,0,0)),
+ColorSequenceKeypoint.new(0.10,Color3.fromRGB(255,153,0)),
+ColorSequenceKeypoint.new(0.20,Color3.fromRGB(203,255,0)),
+ColorSequenceKeypoint.new(0.30,Color3.fromRGB(50,255,0)),
+ColorSequenceKeypoint.new(0.40,Color3.fromRGB(0,255,102)),
+ColorSequenceKeypoint.new(0.50,Color3.fromRGB(0,255,255)),
+ColorSequenceKeypoint.new(0.60,Color3.fromRGB(0,101,255)),
+ColorSequenceKeypoint.new(0.70,Color3.fromRGB(50,0,255)),
+ColorSequenceKeypoint.new(0.80,Color3.fromRGB(204,0,255)),
+ColorSequenceKeypoint.new(0.90,Color3.fromRGB(255,0,153)),
+ColorSequenceKeypoint.new(1.00,Color3.fromRGB(255,0,0))
+}
+V.Parent=U
+
+W.CornerRadius=UDim.new(0,3)
+W.Parent=U
+
+X.Name=h.RandomString();
+X.Parent=U
+X.AnchorPoint=Vector2.new(0.5,0.5)
+X.BackgroundColor3=Color3.fromRGB(255,255,255)
+X.BackgroundTransparency=1.000
+X.BorderColor3=Color3.fromRGB(0,0,0)
+X.BorderSizePixel=0
+X.Position=UDim2.new(0,0,0.5,0)
+X.Size=UDim2.new(0,5,1,0)
+X.ZIndex=C+126
+
+Y.Thickness=2.000
+Y.Color=Color3.fromRGB(255,255,255)
+Y.Parent=X
+
+Z.CornerRadius=UDim.new(0,3)
+Z.Parent=X
+
+_.Name=h.RandomString()
+_.Parent=I
+_.AnchorPoint=Vector2.new(0.5,0)
+_.BackgroundColor3=Color3.fromRGB(255,0,4)
+_.BorderSizePixel=0
+_.Position=UDim2.new(0.5,0,0,218+E)
+_.Size=UDim2.new(1,-15,0,10)
+_.Visible=B.TransparencyEnabled==true
+_.ZIndex=C+126
+ab.Transparency=NumberSequence.new{NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(1,0),}
+ab.Parent=_
+aa.CornerRadius=UDim.new(0,3)
+aa.Parent=_
+
+ac.Name=h.RandomString()
+ac.Parent=_
+ac.AnchorPoint=Vector2.new(0.5,0.5)
+ac.BackgroundTransparency=1
+ac.BorderSizePixel=0
+ac.Position=UDim2.new(0,0,0.5,0)
+ac.Size=UDim2.new(0,5,1,0)
+ac.ZIndex=C+127
+ad.Thickness=2
+ad.Color=Color3.new(1,1,1)
+ad.Parent=ac
+
+ae.Name,ae.Parent="ColorFormatRow",I
+ae.BackgroundTransparency,ae.Size=1,UDim2.new(1,-20,0,24)
+ae.ZIndex=C+130
+af.Name,af.Parent="ColorFormat",ae
+af.Size,af.BackgroundTransparency=UDim2.fromOffset(55,24),1
+af.BorderSizePixel,af.AutoButtonColor=0,false
+af.Font,af.TextSize=Enum.Font.GothamMedium,11
+af.TextColor3,af.Text=Color3.fromRGB(223,223,223),"HEX ▾"
+af.ZIndex=C+131
+ah.Parent,ah.BackgroundTransparency=ae,1
+ah.Position,ah.Size=UDim2.fromOffset(60,0),UDim2.new(1,-60,1,0)
+ah.ZIndex=C+130
+ag.Name,ag.Parent="ColorFormatMenu",I
+ag.Size,ag.BackgroundColor3=UDim2.fromOffset(78,76),Color3.fromRGB(26,28,36)
+ag.BorderSizePixel,ag.Visible,ag.ZIndex=0,false,C+160
+ag.Active=true
+local ak=Instance.new"UICorner"
+ak.CornerRadius,ak.Parent=UDim.new(0,6),ag
+for al,am in ipairs(h.ColorCodec.Formats)do
+local an=Instance.new"TextButton"
+an.Name,an.Parent=am,ag
+an.Size,an.Position=UDim2.new(1,-6,0,23),UDim2.fromOffset(3,3+(al-1)*23)
+an.BackgroundTransparency,an.BorderSizePixel=1,0
+an.Font,an.TextSize,an.Text=Enum.Font.GothamMedium,11,am
+an.TextColor3,an.ZIndex=Color3.fromRGB(223,223,223),C+161
+h:AddSignal(
+an.Activated:Connect(function()
+F:SetFormat(am)
+end)
+)
+end
+for al=1,4 do
+local am=Instance.new"TextBox"
+am.Name,am.Parent="Channel"..al,ah
+am.BackgroundColor3,am.BackgroundTransparency=Color3.fromRGB(39,40,49),0.3
+am.BorderSizePixel,am.ClearTextOnFocus,am.MultiLine=0,false,false
+am.Font,am.TextSize=Enum.Font.GothamMedium,11
+am.TextColor3,am.Text,am.ZIndex=Color3.fromRGB(223,223,223),"",C+131
+local an=Instance.new"UICorner"
+an.CornerRadius,an.Parent=UDim.new(0,5),am
+ai[al]=am
+h:AddSignal(
+am.FocusLost:Connect(function()
+F:CommitFields(al)
+end)
+)
+end
+h:AddSignal(
+af.Activated:Connect(function()
+ag.Visible=not ag.Visible
+end)
+)
+F.Fields,F.FormatButton=ai,af
+function F.RefreshFields(al,am)
+if not al.H then
+return
+end
+local an=h.ColorCodec.Format(
+Color3.fromHSV(al.H,al.S,al.V),
+al.Opacity,
+al.Format,
+B.TransparencyEnabled==true
+)
+if al.Format=="HSV"then
+an[1],an[2],an[3]=tostring(math.floor(al.H*255+0.5)),tostring(math.floor(al.S*255+0.5)),tostring(math.floor(al.V*255+0.5))
+end
+local ao=#an
+for ap=1,4 do
+local aq=ai[ap]
+aq.Visible=ap<=ao
+if aq.Visible then
+if am or not aq:IsFocused()then
+aq.Text=an[ap]
+end
+if al.Format=="HEX"then
+aq.Position=ap==1 and UDim2.fromOffset(0,0)or UDim2.new(1,-47,0,0)
+aq.Size=ap==1 and UDim2.new(1,ao==2 and-51 or 0,1,0)or UDim2.fromOffset(47,24)
+else
+aq.Position,aq.Size=UDim2.new((ap-1)/ao,0,0,0),UDim2.new(1/ao,-3,1,0)
+end
+end
+end
+af.Text=al.Format.." ▾"
+end
+function F.SetFormat(al,am)
+if not table.find(h.ColorCodec.Formats,am)then
+return false
+end
+al.Format,ag.Visible=am,false
+al:RefreshFields(true)
+return true
+end
+function F.CommitFields(al,am)
+local an={}
+for ao,ap in ipairs(ai)do
+an[ao]=ap.Text
+end
+local ao,ap,aq=h.ColorCodec.Parse(al.Format,an,B.TransparencyEnabled==true,al.Opacity,am)
+if not ao then
+al:RefreshFields(true);
+return false
+end
+if aq then
+al.H,al.S,al.V=aq[1],aq[2],aq[3];
+al:Update()
+else
+al:SetValue(ao)
+end
+if B.TransparencyEnabled and ap~=al.Opacity then
+al:SetOpacity(ap)
+end
+al:RefreshFields(true)
+return true
+end
+function F.Layout(al)
+local am=workspace.CurrentCamera
+local an=al.Bounds or(al.ParentPicker and al.ParentPicker.Bounds)
+local ao=an and an.AbsoluteSize or(am and am.ViewportSize)or Vector2.new(800,600)
+local ap=math.clamp(ao.X-12,180,220)
+local aq=(B.TransparencyEnabled and 92 or 72)+E
+local ar=120
+local as=ar+aq
+L.Size,L.Position=UDim2.fromOffset(ar,ar),UDim2.new(0.5,0,0,10+E)
+U.Position=UDim2.new(0.5,0,0,ar+20+E)
+_.Position=UDim2.new(0.5,0,0,ar+38+E)
+local at=ar+(B.TransparencyEnabled and 58 or 38)+E
+ae.Position,ag.Position=UDim2.fromOffset(10,at),UDim2.fromOffset(10,at-80)
+local au=0
+if al.Option then
+local av=al.Option.Layout.AbsoluteContentSize.Y
+au=math.min(av,math.max(36,math.min(180,ao.Y-as-20)))
+al.Option.Root.Visible,al.Option.Divider.Visible=au>0,au>0
+al.Option.Root.Position,al.Option.Root.Size=UDim2.fromOffset(5,as+4),UDim2.new(1,-10,0,au)
+al.Option.Root.CanvasSize=UDim2.fromOffset(0,av)
+al.Option.Divider.Position=UDim2.fromOffset(10,as-2)
+if au>0 then
+au+=8
+end
+end
+I.Size=UDim2.fromOffset(ap,as+au)
+end
+
+
+function F.CreateOption(al)
+if al.Option then
+return al.Option
+end
+local am=Instance.new"ScrollingFrame"
+am.Name,am.Parent="ColorPickerOptions",I
+am.BackgroundTransparency,am.BorderSizePixel,am.ScrollBarThickness=1,0,2
+am.Active=true
+am.ZIndex=C+125
+local an=Instance.new"UIListLayout"
+an.SortOrder,an.Parent=Enum.SortOrder.LayoutOrder,am
+local ao=Instance.new"Frame"
+ao.Name,ao.Parent="OptionsDivider",I
+ao.Size,ao.BorderSizePixel=UDim2.new(1,-20,0,1),0
+ao.BackgroundColor3,ao.BackgroundTransparency,ao.ZIndex=Color3.fromRGB(45,48,58),0.5,C+126
+local ap=h:RegisiterItem(am,al.Signal)
+ap.Root,ap.Signal,ap.Layout,ap.Divider=am,al.Signal,an,ao
+al.Option=ap
+h:AddSignal(
+an:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+al:Layout()
+if al.Visible then
+al:PositionPopup()
+end
+end)
+)
+al:Layout()
+return ap
+end
+function F.PositionPopup(al)
+local am=workspace.CurrentCamera
+local an=al.Bounds or(al.ParentPicker and al.ParentPicker.Bounds)
+local ao=an and an.AbsolutePosition+Vector2.new(6,6)or Vector2.new(6,6)
+local ap=an and an.AbsolutePosition+an.AbsoluteSize
+or(am and am.ViewportSize)
+or Vector2.new(800,600)
+
+local aq=Vector2.new(I.Size.X.Offset,I.Size.Y.Offset)
+local ar=ap-aq-Vector2.new(6,6)
+I.Position=UDim2.fromOffset(
+math.clamp(A.AbsolutePosition.X,ao.X,math.max(ao.X,ar.X)),
+math.clamp(A.AbsolutePosition.Y+24,ao.Y,math.max(ao.Y,ar.Y))
+)
+end
+function F.RegisterPopup(al,am,an,ao)
+al.Popups[#al.Popups+1]={Root=am,Close=an,IsOpen=ao}
+end
+function F.ContainsPoint(al)
+if h:IsMouseOverFrame(al.Root)then
+return true
+end
+for am,an in ipairs(al.Popups)do
+if
+an.IsOpen()
+and(h:IsMouseOverFrame(an.Root)or(an.Picker and an.Picker:ContainsPoint()))
+then
+return true
+end
+end
+return false
+end
+function F.ClosePopups(al)
+local am=false
+for an,ao in ipairs(al.Popups)do
+if ao.IsOpen()then
+ao.Close(false);
+am=true
+end
+end
+return am
+end
+
+F.SetRender=function(al)
+d(e(f))
+F.Visible=al==true
+F.Signal:SetValue(al==true)
+if not al then
+F.DragInput,F.DragMode,F.IsHold=nil,nil,false
+ag.Visible=false
+F:ClosePopups()
+for am,an in ipairs(ai)do
+if an:IsFocused()then
+an:ReleaseFocus()
+end
+end
+end
+if al then
+F:Layout()
+F:PositionPopup()
+
+h.PlayAnimate(I,v,{BackgroundTransparency=0.035})
+
+h.PlayAnimate(K,v,{Transparency=0.650})
+
+h.PlayAnimate(L,v,{BackgroundTransparency=0})
+h.PlayAnimate(N,v,{BackgroundTransparency=0})
+h.PlayAnimate(P,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(T,v,{Transparency=0})
+
+h.PlayAnimate(U,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(Y,v,{Transparency=0})
+h.PlayAnimate(_,v,{BackgroundTransparency=0})
+h.PlayAnimate(ad,v,{Transparency=0})
+
+aj:Render(true)
+else
+h.PlayAnimate(I,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(K,v,{Transparency=1})
+
+h.PlayAnimate(L,v,{BackgroundTransparency=1})
+h.PlayAnimate(N,v,{BackgroundTransparency=1})
+h.PlayAnimate(P,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(T,v,{Transparency=1})
+
+h.PlayAnimate(U,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(Y,v,{Transparency=1})
+h.PlayAnimate(_,v,{BackgroundTransparency=1})
+h.PlayAnimate(ad,v,{Transparency=1})
+
+aj:Render(false)
+end;
+end;
+
+F.SetRender(false);
+F.Root=I;
+F.H=1;
+F.S=1;
+F.V=1;
+F.Opacity=math.clamp(tonumber(B.Opacity)or 1,0,1)
+F.Callback=y;
+F.OpacityCallback=y
+F.SetNamedColors=function(al,am,an)
+refreshNamedColorHeader(am or{},an)
+end
+
+function F.Update(al)
+local am=Color3.fromHSV(F.H,F.S,F.V);
+
+h.PlayAnimate(R,u,{
+Position=UDim2.fromScale(F.S,1-F.V)
+});
+
+h.PlayAnimate(L,u,{BackgroundColor3=Color3.fromHSV(F.H,1,1)});
+_.BackgroundColor3=am
+
+h.PlayAnimate(X,u,{Position=UDim2.fromScale(F.H,0.5)});
+h.PlayAnimate(ac,u,{
+Position=UDim2.new(F.Opacity,0,0.5,0)
+})
+
+F:RefreshFields()
+
+F.Callback(am);
+end;
+
+function F.SetOpacity(al,am,an)
+F.Opacity=math.clamp(tonumber(am)or 1,0,1)
+h.PlayAnimate(ac,u,{
+Position=UDim2.new(F.Opacity,0,0.5,0)
+})
+al:RefreshFields()
+if not an then
+F.OpacityCallback(F.Opacity)
+end
+end
+
+function F.SetValue(al,am)
+if typeof(am)=="string"then
+am=Color3.fromHex(am);
+end;
+
+local an,ao,ap=am:ToHSV();
+
+F.H=an;
+F.S=ao;
+F.V=ap;
+
+F:Update();
+end;
+
+
+function F.EndDrag(al)
+al.DragInput,al.DragMode,al.IsHold=nil,nil,false
+end
+
+function F.UpdateDrag(al,am)
+local an=al.DragMode
+if not an then
+return
+end
+local ao=an=="Hue"and U or an=="Alpha"and _ or L
+local ap=math.clamp((am.X-ao.AbsolutePosition.X)/math.max(1,ao.AbsoluteSize.X),0,1)
+if an=="Hue"then
+al.H=ap;
+al:Update()
+elseif an=="Alpha"then
+al:SetOpacity(ap)
+else
+al.S=ap
+al.V=1-math.clamp((am.Y-ao.AbsolutePosition.Y)/math.max(1,ao.AbsoluteSize.Y),0,1)
+al:Update()
+end
+end
+
+local function bindDrag(al,am)
+h:AddSignal(
+al.InputBegan:Connect(function(an)
+if F.DragInput then
+return
+end
+if
+an.UserInputType~=Enum.UserInputType.MouseButton1
+and an.UserInputType~=Enum.UserInputType.Touch
+then
+return
+end
+F.DragInput,F.DragMode,F.IsHold=an,am,true
+F:UpdateDrag(an.Position)
+end)
+)
+end
+bindDrag(U,"Hue")
+bindDrag(_,"Alpha")
+bindDrag(L,"SaturationValue")
+h:AddSignal(
+k.InputChanged:Connect(function(al)
+local am=F.DragInput
+if
+am
+and(al==am
+or(am.UserInputType==Enum.UserInputType.MouseButton1
+and al.UserInputType==Enum.UserInputType.MouseMovement))
+then
+F:UpdateDrag(al.Position)
+end
+end)
+)
+h:AddSignal(
+k.InputEnded:Connect(function(al)
+local am=F.DragInput
+if
+am
+and(al==am
+or(am.UserInputType==Enum.UserInputType.MouseButton1
+and al.UserInputType==Enum.UserInputType.MouseButton1))
+then
+F:EndDrag()
+end
+end)
+)
+h:AddSignal(
+k.WindowFocusReleased:Connect(function()
+F:EndDrag()
+end)
+)
+c.Track(function()
+F:EndDrag()
+end)
+F.Signal:Connect(function(al)
+if F.Visible~=al then
+F.SetRender(al)
+end
+end)
+h:AddSignal(
+k.InputBegan:Connect(function(al)
+if F.Visible and al.KeyCode==Enum.KeyCode.Escape then
+F.ClosedByInput=al
+if ag.Visible then
+ag.Visible=false
+elseif not F:ClosePopups()then
+F.SetRender(false)
+end
+elseif
+ag.Visible
+and(al.UserInputType==Enum.UserInputType.MouseButton1
+or al.UserInputType==Enum.UserInputType.Touch)
+then
+if not h:IsMouseOverFrame(ag)and not h:IsMouseOverFrame(af)then
+ag.Visible=false
+end
+end
+end)
+)
+
+return F
+end;
+
+h.KeyEnum={
+One="1",
+Two="2",
+Three="3",
+Four="4",
+Five="5",
+Six="6",
+Seven="7",
+Eight="8",
+Nine="9",
+Zero="0",Minus=
+"-",Plus=
+"+",
+BackSlash="\\",
+Slash="/",
+Period=".",
+Semicolon=";",
+Colon=":",
+LeftControl="LCtrl",
+RightControl="RCtrl",
+LeftShift="LShift",
+RightShift="RShift",
+Return="Enter",
+LeftBracket="[",
+RightBracket="]",
+Quote="'",
+Comma=",",
+Equals="=",
+LeftSuper="Super",
+RightSuper="Super",
+LeftAlt="LAlt",
+RightAlt="RAlt",
+Escape="Esc",
+};
+
+h.EnumReverse={};
+
+for aa,ab in next,h.KeyEnum do
+h.EnumReverse[ab]=aa;
+end;
+
+function h.KeyCodeToStr(aa,ab:Enum.KeyCode)
+if typeof(ab)=="string"then
+if h.KeyEnum[ab]then
+return h.KeyEnum[ab]
+end;
+
+return ab
+end;
+
+return(h.KeyEnum[ab.Name]or ab.Name)
+end;
+
+function h.StrToKeyCode(aa,ab:string)
+if h.EnumReverse[ab]then
+return Enum.KeyCode[h.EnumReverse[ab] ]
+end;
+
+return Enum.KeyCode[ab]
+end;
+
+function h.RegisiterHandler(aa,ab:Frame,ac)
+local ad={};
+local ae=ab.ZIndex;
+
+function ad.AddToggle(af,ag)
+ag=h:ProcessParams(ag,{Default=false,Flag=nil,Callback=y,});
+
+local ah=Instance.new"Frame"
+local ai=Instance.new"UICorner"
+local aj=Instance.new"Frame"
+local ak=Instance.new"UICorner"
+
+ah.Name=h.RandomString();
+ah.Parent=ab
+ah.BackgroundColor3=Color3.fromRGB(10,13,21)
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.ClipsDescendants=true
+ah.Size=UDim2.new(0,30,0,18)
+ah.ZIndex=ae+13
+ah.LayoutOrder=-(#ab:GetChildren()+5);
+
+ai.CornerRadius=UDim.new(1,0)
+ai.Parent=ah
+
+aj.Name=h.RandomString();
+aj.Parent=ah
+aj.AnchorPoint=Vector2.new(0.5,0.5)
+aj.BackgroundColor3=Color3.fromRGB(255,255,255)
+aj.BackgroundTransparency=0.500
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Position=UDim2.new(0.300000012,0,0.5,0)
+aj.Size=UDim2.new(0,16,0,16)
+aj.ZIndex=ae+14
+
+ak.CornerRadius=UDim.new(1,0)
+ak.Parent=aj
+
+local al={Root=ah};
+
+al.SetUI=function(am)
+d(e(f))
+if am then
+h.PlayAnimate(ah,v,{
+BackgroundTransparency=0,
+BackgroundColor3=h.AccentColor
+})
+
+h.PlayAnimate(aj,v,{
+BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=0,
+Position=UDim2.new(0.7,0,0.5,0)
+})
+else
+h.PlayAnimate(ah,v,{
+BackgroundTransparency=0,
+BackgroundColor3=Color3.fromRGB(10,13,21)
+})
+
+h.PlayAnimate(aj,v,{
+BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=0.500,
+Position=UDim2.new(0.300000012,0,0.5,0)
+})
+end;
+end;
+
+al.SetVisible=function(am)
+d(e(f))
+if am then
+al.SetUI(ag.Default);
+else
+h.PlayAnimate(ah,v,{
+BackgroundTransparency=1,
+BackgroundColor3=Color3.fromRGB(10,13,21)
+})
+
+h.PlayAnimate(aj,v,{
+BackgroundColor3=Color3.fromRGB(255,255,255),
+BackgroundTransparency=1,
+Position=UDim2.new(0.300000012,0,0.5,0)
+})
+end;
+end;
+
+al.SetUI(ag.Default);
+al.SetVisible(ac:GetValue());
+
+h:CreateInput(ah,function()
+d(e(f))
+ag.Default=not ag.Default;
+
+al.SetUI(ag.Default);
+
+ag.Callback(ag.Default)
+end)
+
+al.Signal=ac:Connect(al.SetVisible);
+
+function al.GetValue(am)
+return ag.Default
+end;
+
+function al.SetValue(am,an)
+ag.Default=an;
+
+if ac:GetValue()then
+al.SetUI(ag.Default);
+end;
+
+ag.Callback(ag.Default)
+end;
+
+if ag.Flag then
+h.Flags[ag.Flag]=al;
+end;
+
+return al
+end;
+
+function ad.AddSlider(af,ag)
+ag=h:ProcessParams(ag,{
+Default=50,
+Min=0,
+Max=10,
+Type="",
+Rounding=0,
+Increment=0,
+Nums={},
+Flag=nil,
+Size=125,
+Callback=y,
+});
+
+local function normalizeSliderValue(ah)
+local ai=tonumber(ah)
+if not ai or ai~=ai then
+ai=ag.Default
+end
+ai=math.clamp(ai,ag.Min,ag.Max)
+if type(ag.Increment)=="number"and ag.Increment>0 then
+ai=ag.Min+math.floor((ai-ag.Min)/ag.Increment+0.5)*ag.Increment
+end
+return math.clamp(h.Rounding(ai,ag.Rounding),ag.Min,ag.Max)
+end
+
+ag.Default=normalizeSliderValue(ag.Default)
+local ah={};
+
+ah.GetSize=function()
+d(e(f))
+if ag.Max<=ag.Min then
+return 0
+end
+return(ag.Default-ag.Min)/(ag.Max-ag.Min)
+end;
+
+local ai=l:GetTextSize(
+string.rep("0",(ag.Rounding+#tostring(ag.Max))+1)..tostring(ag.Type),
+10,
+Enum.Font.GothamMedium,
+Vector2.new(math.huge,math.huge)
+);
+
+ah.MaximumSize=ai.X;
+
+if ag.Nums then
+local aj=0;
+
+for ak,al in next,ag.Nums do
+local am=l:GetTextSize(
+string.rep("m",string.len(tostring(al))),
+10,
+Enum.Font.GothamMedium,
+Vector2.new(math.huge,math.huge)
+);
+
+if aj<am.X then
+aj=am.X;
+end
+end;
+
+if ah.MaximumSize<aj then
+ah.MaximumSize=aj;
+end;
+end;
+
+local aj=Instance.new"Frame"
+local ak=Instance.new"UICorner"
+local al=Instance.new"Frame"
+local am=Instance.new"UICorner"
+local an=Instance.new"UIStroke"
+local ao=Instance.new"TextBox"
+local ap=Instance.new"Frame"
+local aq=Instance.new"Frame"
+local ar=Instance.new"UICorner"
+local as=Instance.new"Frame"
+local at=Instance.new"UICorner"
+local au=Instance.new"Frame"
+local av=Instance.new"UICorner"
+local z=2;
+
+aj.Name=h.RandomString();
+aj.Parent=ab
+aj.BackgroundColor3=Color3.fromRGB(26,28,36)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.ClipsDescendants=false
+aj.Size=UDim2.new(0,ag.Size,0,18)
+aj.ZIndex=ae+13
+aj.LayoutOrder=-(#ab:GetChildren()+5);
+
+ak.CornerRadius=UDim.new(0,4)
+ak.Parent=aj
+
+al.Name=h.RandomString();
+al.Parent=aj
+al.AnchorPoint=Vector2.new(1,0)
+al.BackgroundColor3=Color3.fromRGB(26,28,36)
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.ClipsDescendants=true
+al.Position=UDim2.new(1,0,0,0)
+al.Size=UDim2.new(0,ah.MaximumSize+z,0,18)
+al.ZIndex=ae+13
+
+am.CornerRadius=UDim.new(0,4)
+am.Parent=al
+
+an.Transparency=0.650
+an.Color=Color3.fromRGB(45,48,58)
+an.Parent=al
+
+ao.Name=h.RandomString();
+ao.Parent=al
+ao.AnchorPoint=Vector2.new(0.5,0.5)
+ao.BackgroundColor3=Color3.fromRGB(255,255,255)
+ao.BackgroundTransparency=1.000
+ao.BorderColor3=Color3.fromRGB(0,0,0)
+ao.BorderSizePixel=0
+ao.Position=UDim2.new(0.5,0,0.5,0)
+ao.Size=UDim2.new(1,0,1,0)
+ao.ZIndex=ae+14
+ao.Font=Enum.Font.GothamMedium
+ao.Text=ag.Nums[ag.Default]or(tostring(ag.Default)..tostring(ag.Type));
+ao.TextColor3=Color3.fromRGB(255,255,255)
+ao.TextSize=10.000
+ao.ClearTextOnFocus=false;
+ao.TextTransparency=0.350
+
+ap.Name=h.RandomString();
+ap.Parent=aj
+ap.AnchorPoint=Vector2.new(0,0.5)
+ap.BackgroundColor3=Color3.fromRGB(255,255,255)
+ap.BackgroundTransparency=1.000
+ap.BorderColor3=Color3.fromRGB(0,0,0)
+ap.BorderSizePixel=0
+ap.Position=UDim2.new(0,0,0.5,0)
+ap.Size=UDim2.new(1,-((ah.MaximumSize+11)),0,18)
+ap.ZIndex=ae+13
+
+aq.Name=h.RandomString();
+aq.Parent=ap
+aq.AnchorPoint=Vector2.new(0,0.5)
+aq.BackgroundColor3=Color3.fromRGB(30,29,36)
+aq.BorderColor3=Color3.fromRGB(0,0,0)
+aq.BorderSizePixel=0
+aq.Position=UDim2.new(0,0,0.5,0)
+aq.Size=UDim2.new(1,0,0,5)
+aq.ZIndex=ae+13
+
+ar.CornerRadius=UDim.new(1,0)
+ar.Parent=aq
+
+as.Name=h.RandomString();
+as.Parent=aq
+as.BackgroundColor3=h.AccentColor
+as.BorderColor3=Color3.fromRGB(0,0,0)
+as.BorderSizePixel=0
+as.Size=UDim2.new(ah.GetSize(),0,1,0)
+as.ZIndex=ae+14
+
+at.CornerRadius=UDim.new(1,0)
+at.Parent=as
+
+au.Parent=as
+au.AnchorPoint=Vector2.new(1,0.5)
+au.BackgroundColor3=Color3.fromRGB(255,255,255)
+au.BorderColor3=Color3.fromRGB(0,0,0)
+au.BorderSizePixel=0
+au.Position=UDim2.new(1,5,0.5,0)
+au.Size=UDim2.new(0,10,0,10)
+au.ZIndex=ae+15
+
+av.CornerRadius=UDim.new(1,0)
+av.Parent=au
+
+local A=function()
+d(e(f))
+if ag.Nums[ag.Default]then
+ao.Text=ag.Nums[ag.Default]
+else
+ao.Text=tostring(ag.Default)..tostring(ag.Type);
+end;
+end;
+
+ao.FocusLost:Connect(function()
+d(e(f))
+local B=h:ParseInput(ao.Text,true);
+if B then
+local C=math.clamp(B,ag.Min,ag.Max);
+local D=normalizeSliderValue(C);
+
+if D then
+ag.Default=D;
+
+j:Create(as,u,{
+Size=UDim2.new(ah.GetSize(),0,1,0)
+}):Play();
+
+A();
+
+ag.Callback(ag.Default)
+else
+A();
+end;
+else
+A()
+end;
+end);
+
+ah.SetRender=function(B)
+d(e(f))
+if B then
+h.PlayAnimate(al,v,{
+BackgroundTransparency=0,
+Size=UDim2.new(0,ah.MaximumSize+z,0,18)
+});
+
+h.PlayAnimate(an,v,{Transparency=0.650});
+
+h.PlayAnimate(ao,v,{TextTransparency=0.350});
+
+h.PlayAnimate(aq,v,{BackgroundTransparency=0});
+
+h.PlayAnimate(as,v,{
+BackgroundTransparency=0,
+Size=UDim2.new(ah.GetSize(),0,1,0)
+});
+
+h.PlayAnimate(au,v,{BackgroundTransparency=0});
+else
+h.PlayAnimate(al,v,{BackgroundTransparency=1,});
+
+h.PlayAnimate(an,v,{Transparency=1});
+
+h.PlayAnimate(ao,v,{TextTransparency=1});
+
+h.PlayAnimate(aq,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(as,v,{
+BackgroundTransparency=1,
+Size=UDim2.new(0,0,1,0)
+});
+
+h.PlayAnimate(au,v,{BackgroundTransparency=1});
+end;
+end;
+
+ah.SetRender(ac:GetValue());
+ah.Signal=ac:Connect(ah.SetRender);
+
+local B=function(B)
+local C=math.clamp((((B.Position.X)-ap.AbsolutePosition.X)/ap.AbsoluteSize.X),0,1);
+local D=((ag.Max-ag.Min)*C)+ag.Min;
+local E=normalizeSliderValue(D);
+UDim2.fromScale(C,1);local F=
+((E-ag.Min)/(ag.Max-ag.Min))+0.02;
+
+ag.Default=E;
+
+j:Create(as,u,{Size=UDim2.new(ah.GetSize(),0,1,0)}):Play();
+
+A()
+
+ag.Callback(E)
+end;
+
+local C=false;
+
+do
+ap.InputBegan:Connect(function(D)
+d(e(f))
+if
+D.UserInputType==Enum.UserInputType.MouseButton1
+or D.UserInputType==Enum.UserInputType.Touch
+then
+C=true
+B(D)
+end
+end)
+
+ap.InputEnded:Connect(function(D)
+d(e(f))
+if
+D.UserInputType==Enum.UserInputType.MouseButton1
+or D.UserInputType==Enum.UserInputType.Touch
+then
+if k.TouchEnabled then
+if not h:IsMouseOverFrame(ap)then
+C=false
+end;
+else
+C=false
+end;
+end
+end)
+
+k.InputChanged:Connect(function(D)
+d(e(f))
+if C then
+if
+(D.UserInputType==Enum.UserInputType.MouseMovement
+or D.UserInputType==Enum.UserInputType.Touch)
+then
+if k.TouchEnabled then
+if not h:IsMouseOverFrame(ap)then
+C=false
+else
+B(D)
+end;
+else
+B(D)
+end;
+end;
+end;
+end);
+end;
+
+function ah.GetValue(D)
+return ag.Default
+end;
+
+function ah.SetValue(D,E)
+ag.Default=normalizeSliderValue(E);
+
+if ac:GetValue()then
+h.PlayAnimate(as,v,{
+BackgroundTransparency=0,
+Size=UDim2.new(ah.GetSize(),0,1,0)
+});
+end;
+
+A()
+
+ag.Callback(ag.Default);
+end;
+
+
+
+
+function ah.SetRange(D,E,F)
+ag.Min,ag.Max=E,math.max(E,F);
+D:SetValue(ag.Default);
+end;
+
+if ag.Flag then
+h.Flags[ag.Flag]=ah;
+end;
+
+return ah
+end;
+
+function ad.AddOption(af,ag,ah,ai)
+if af.Picker then
+return af.Picker:CreateOption()
+end
+local aj=Instance.new"Frame"
+local ak=Instance.new"TextLabel"
+local al=Instance.new"UICorner"
+
+aj.Name=h.RandomString();
+aj.Parent=ab
+aj.BackgroundColor3=Color3.fromRGB(39,40,49)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.ClipsDescendants=true
+aj.Size=UDim2.new(0,20,0,18)
+aj.ZIndex=ae+13
+aj.LayoutOrder=-(#ab:GetChildren()+5);
+
+ak.Name=h.RandomString();
+ak.Parent=aj
+ak.AnchorPoint=Vector2.new(0.5,0.5)
+ak.BackgroundColor3=Color3.fromRGB(255,255,255)
+ak.BackgroundTransparency=1.000
+ak.BorderColor3=Color3.fromRGB(0,0,0)
+ak.BorderSizePixel=0
+ak.Position=UDim2.new(0.5,0,0.5,0)
+ak.Size=UDim2.new(1,0,1,0)
+ak.ZIndex=ae+14
+ak.FontFace=h.BuiltInBold
+ak.Text=(ag==1 and"gear")or(ag==2 and"chevron-large-right")or"three-dots-horizontal";
+ak.TextColor3=Color3.fromRGB(223,223,223)
+ak.TextSize=16.000
+ak.TextTransparency=0.400
+ak.TextWrapped=true
+
+al.CornerRadius=UDim.new(0,4)
+al.Parent=aj
+
+local am=h:CreateOptionWindow(aj,ae+13,ai);
+local an;
+am.Signal:Connect(function(ao)
+if not ao and an then
+an:Disconnect()
+an=nil
+end
+end)
+
+am.SetRender=function(ao)
+d(e(f))
+if ao then
+h.PlayAnimate(ak,v,{TextTransparency=0.400})
+else
+h.PlayAnimate(ak,v,{TextTransparency=1})
+end;
+end;
+
+am.SetRender(ac:GetValue());
+ac:Connect(am.SetRender);
+
+local ao=ah and af.Root or aj
+local ap=h:CreateInput(ao,function()
+d(e(f))
+if an then
+an:Disconnect();
+an=nil;
+end;
+
+am.Signal:SetValue(true);
+
+an=h:AddSignal(
+k.InputBegan:Connect(function(ap)
+if
+ap.UserInputType==Enum.UserInputType.MouseButton1
+or ap.UserInputType==Enum.UserInputType.Touch
+then
+if
+not h:IsMouseOverFrame(am.Root)
+and not h:IsMouseOverFrame(ao)
+then
+if an then
+an:Disconnect();
+an=nil;
+end;
+
+am.Signal:SetValue(false);
+end
+end
+end)
+)
+end);
+ap.ZIndex=aj.ZIndex+10
+
+h:AddSignal(
+ap.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(ao,v,{BackgroundTransparency=0.5})
+
+h.PlayAnimate(ak,v,{TextTransparency=0.25})
+end)
+);
+
+h:AddSignal(
+ap.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(ao,v,{BackgroundTransparency=1.000})
+
+h.PlayAnimate(ak,v,{TextTransparency=0.400})
+end)
+);
+
+return am
+end;
+
+function ad.AddColorPicker(af,ag)
+ag=h:ProcessParams(ag,{
+Default=Color3.fromRGB(255,255,255),
+Transparency=1,
+TransparencyEnabled=false,
+Callback=y,
+});
+
+if typeof(ag.Default)=="string"then
+ag.Default=Color3.fromHex(ag.Default:gsub("#",""));
+end;
+
+local ah={};
+local ai=Instance.new"Frame"
+ah.Root=ai;
+local aj=Instance.new"UICorner"
+local ak=Instance.new"UIStroke"
+local al=Instance.new"ImageLabel"
+local am=Instance.new"UICorner"
+local an={}
+
+ai.Name=h.RandomString();
+ai.Parent=ab
+ai.BackgroundColor3=ag.Default;
+ai.BackgroundTransparency=0
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.ClipsDescendants=true
+ai.Size=UDim2.new(0,18,0,18)
+ai.ZIndex=ae+13
+ai.LayoutOrder=-(#ab:GetChildren()+5);
+
+aj.CornerRadius=UDim.new(0,4)
+aj.Parent=ai
+
+ak.Transparency=0.650
+ak.Color=Color3.fromRGB(45,48,58)
+ak.Parent=ai
+
+al.Parent=ai
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.Size=UDim2.new(1,0,1,0)
+al.ZIndex=ae+11
+al.Image="rbxasset://textures/meshPartFallback.png"
+al.ImageTransparency=0.9
+al.BackgroundTransparency=1;
+al.ScaleType=Enum.ScaleType.Crop
+
+am.CornerRadius=UDim.new(0,4)
+am.Parent=al
+if ag.SplitPreview==true then
+al.Visible=false
+for ao=1,2 do
+local ap=Instance.new"Frame"
+ap.Name="ColorPreview"..tostring(ao)
+ap.BackgroundColor3=Color3.new(1,1,1)
+ap.BorderSizePixel=0
+ap.Position=UDim2.new((ao-1)*0.5,0,0,0)
+ap.Size=UDim2.new(0.5,0,1,0)
+ap.ZIndex=ae+12
+ap.Parent=ai
+local aq=Instance.new"UICorner"
+aq.CornerRadius=UDim.new(0,4)
+aq.Parent=ap
+an[ao]=ap
+end
+end
+
+local ao=h:CreateColorPicker(ai,ag);
+ah.Picker=ao;
+af.Picker=af.Picker or ao
+if ac.Picker then
+ao.ParentPicker=ac.Picker
+ac.Picker:RegisterPopup(ao.Root,ao.SetRender,function()
+return ao.Visible
+end)
+ac.Picker.Popups[#ac.Picker.Popups].Picker=ao
+end
+
+ao:SetValue(ag.Default)
+ao.Callback=function(ap)
+ai.BackgroundColor3=ap;
+ag.Default=ap;
+ag.Callback(ag.Default);
+end;
+
+local ap;
+h:CreateInput(ai,function()
+d(e(f))
+if ap then
+ap:Disconnect();
+ap=nil;
+end;
+
+ao.SetRender(true);
+
+ap=h:AddSignal(
+k.InputBegan:Connect(function(aq)
+if
+aq.UserInputType==Enum.UserInputType.MouseButton1
+or aq.UserInputType==Enum.UserInputType.Touch
+then
+if not h:IsMouseOverFrame(ai)and not ao:ContainsPoint()then
+if ap then
+ap:Disconnect();
+ap=nil;
+end;
+
+ao.SetRender(false);
+end;
+end;
+end)
+)
+end);
+
+ah.SetRender=function(aq)
+d(e(f))
+if not aq then
+ao.SetRender(false)
+end
+if aq then
+h.PlayAnimate(ai,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(ak,v,{Transparency=0.650})
+
+h.PlayAnimate(al,v,{ImageTransparency=0.9})
+else
+h.PlayAnimate(ai,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(ak,v,{Transparency=1})
+
+h.PlayAnimate(al,v,{ImageTransparency=1})
+end;
+end;
+
+ah.SetRender(ac:GetValue());
+ac:Connect(ah.SetRender);
+
+function ah.GetValue(aq)
+return ag.Default
+end;
+
+function ah.SetValue(aq,ar)
+ag.Default=ar;
+ao:SetValue(ag.Default)
+end;
+
+function ah.SetNamedColors(aq,ar,as)
+ao:SetNamedColors(ar,as)
+end
+
+function ah.SetPreviewColors(aq,ar)
+for as=1,#an do
+local at=ar and ar[as]
+if typeof(at)=="Color3"then
+an[as].BackgroundColor3=at
+end
+end
+end
+
+if ag.SplitPreview then
+ah:SetPreviewColors(ag.PreviewColors)
+end
+
+if ag.Flag then
+h.Flags[ag.Flag]=ah;
+end;
+
+return ah
+end;
+
+function ad.AddKeybind(af,ag)
+ag=h:ProcessParams(ag,{Default=nil,Blacklist={},Callback=y,Flag=nil});
+
+local ah={};
+
+local ai=Instance.new"Frame"
+local aj=Instance.new"UICorner"
+local ak=Instance.new"UIStroke"
+local al=Instance.new"TextLabel"
+
+ai.Name=h.RandomString();
+ai.Parent=ab
+ai.BackgroundColor3=Color3.fromRGB(26,28,36)
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.ClipsDescendants=true
+ai.Size=UDim2.new(0,45,0,18)
+ai.ZIndex=ae+13
+ai.LayoutOrder=-(#ab:GetChildren()+5);
+
+aj.CornerRadius=UDim.new(0,4)
+aj.Parent=ai
+
+ak.Transparency=0.650
+ak.Color=Color3.fromRGB(45,48,58)
+ak.Parent=ai
+
+al.Name=h.RandomString();
+al.Parent=ai
+al.AnchorPoint=Vector2.new(0.5,0.5)
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BackgroundTransparency=1.000
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.ClipsDescendants=true
+al.Position=UDim2.new(0.5,0,0.5,0)
+al.Size=UDim2.new(1,0,1,0)
+al.ZIndex=ae+14
+al.Font=Enum.Font.GothamMedium
+al.Text=h:KeyCodeToStr(ag.Default or"None")
+al.TextColor3=Color3.fromRGB(255,255,255)
+al.TextSize=10.000
+al.TextTransparency=0.500
+
+ah.SetRender=function(am)
+d(e(f))
+if am then
+h.PlayAnimate(ai,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(ak,v,{Transparency=0.650})
+
+h.PlayAnimate(al,v,{TextTransparency=0.500})
+else
+h.PlayAnimate(ai,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(ak,v,{Transparency=1})
+
+h.PlayAnimate(al,v,{TextTransparency=1})
+end;
+end;
+
+function ah.Update(am)
+local an=l:GetTextSize(
+al.Text,
+al.TextSize,
+al.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+h.PlayAnimate(ai,v,{Size=UDim2.new(0,an.X+7,0,18)})
+end;
+
+local am=function(am)
+d(e(f))
+return ag.Blacklist and(ag.Blacklist[am]or table.find(ag.Blacklist,am))
+end;
+
+ah:Update()
+
+ah.SetRender(ac:GetValue());
+ac:Connect(ah.SetRender);
+
+local an=false;
+h:CreateInput(ai,function()
+if an then
+return
+end;
+
+an=true;
+
+al.Text="...";
+
+ah:Update();
+
+local ao;
+
+while not ao do
+local ap=k.InputBegan:Wait();
+
+if
+ap.KeyCode~=Enum.KeyCode.Unknown
+and not am(ap.KeyCode)
+and not am(ap.KeyCode.Name)
+then
+ao=ap.KeyCode;
+else
+if
+ap.UserInputType==Enum.UserInputType.MouseButton1
+and not am(Enum.UserInputType.MouseButton1)
+and not am"M1B"
+then
+ao="M1B";
+elseif
+ap.UserInputType==Enum.UserInputType.MouseButton2
+and not am(Enum.UserInputType.MouseButton2)
+and not am"M2B"
+then
+ao="M2B";
+end;
+end;
+end;
+
+an=false;
+
+local ap=typeof(ao)=="string"and ao or ao.Name;
+
+ag.Default=ap;
+
+al.Text=h:KeyCodeToStr(ap);
+
+ah:Update();
+
+ag.Callback(ap)
+end)
+
+function ah.GetValue(ao)
+return ag.Default
+end;
+
+function ah.SetValue(ao,ap)
+ag.Default=ap;
+al.Text=h:KeyCodeToStr(ap);
+ah:Update();
+ag.Callback(ag.Default);
+end;
+
+if ag.Flag then
+h.Flags[ag.Flag]=ah;
+end;
+
+return ah
+end;
+
+function ad.AddTextInput(af,ag)
+ag=h:ProcessParams(ag,{
+Default="",
+Placeholder="Placeholder",
+Callback=print,
+Flag=nil,
+Size=100,
+Numeric=false,
+});
+
+local ah={};
+
+local ai=Instance.new"Frame"
+local aj=Instance.new"UICorner"
+local ak=Instance.new"UIStroke"
+local al=Instance.new"TextBox"
+ah.Input=al;
+ah.Root=ai
+
+ai.Name=h.RandomString();
+ai.Parent=ab
+ai.BackgroundColor3=Color3.fromRGB(26,28,36)
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.ClipsDescendants=true
+ai.Size=UDim2.new(0,ag.Size,0,18)
+ai.ZIndex=ae+13
+ai.LayoutOrder=-(#ab:GetChildren()+5);
+
+aj.CornerRadius=UDim.new(0,4)
+aj.Parent=ai
+
+ak.Transparency=0.650
+ak.Color=Color3.fromRGB(45,48,58)
+ak.Parent=ai
+
+al.Parent=ai
+al.AnchorPoint=Vector2.new(0,0.5)
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BackgroundTransparency=1.000
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.Position=UDim2.new(0,5,0.5,0)
+al.Size=UDim2.new(1,-5,0,17)
+al.ZIndex=ae+14
+al.ClearTextOnFocus=false
+al.Font=Enum.Font.GothamMedium
+al.PlaceholderText=ag.Placeholder
+al.Text=tostring(ag.Default)
+al.TextColor3=Color3.fromRGB(255,255,255)
+al.TextSize=11.000
+al.TextTransparency=0.350
+al.TextXAlignment=Enum.TextXAlignment.Left
+
+ah.SetRender=function(am)
+d(e(f))
+if am then
+h.PlayAnimate(ai,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(ak,v,{Transparency=0.650})
+
+h.PlayAnimate(al,v,{TextTransparency=0.350})
+else
+h.PlayAnimate(ai,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(ak,v,{Transparency=1})
+
+h.PlayAnimate(al,v,{TextTransparency=1})
+end;
+end;
+
+h:AddSignal(
+al:GetPropertyChangedSignal"Text":Connect(function()
+d(e(f))
+local am=h:ParseInput(al.Text,ag.Numeric);
+
+if ag.Numeric then
+al.Text=string.gsub(al.Text,"[^0-9.]","")
+end;
+
+if am then
+ag.Default=am;
+ag.Callback(am);
+end
+end)
+);
+
+ah.SetRender(ac:GetValue());
+ac:Connect(ah.SetRender);
+
+function ah.GetValue(am)
+return ag.Default
+end;
+
+function ah.SetValue(am,an)
+ag.Default=an;
+al.Text=tostring(an);
+ag.Callback(ag.Default);
+end;
+
+function ah.SetPlaceholder(am,an)
+ag.Placeholder=tostring(an or"")
+al.PlaceholderText=ag.Placeholder
+end;
+
+if ag.Flag then
+h.Flags[ag.Flag]=ah;
+end;
+
+return ah
+end;
+
+function ad.AddDropdown(af,ag)
+ag=h:ProcessParams(ag,{
+Default=nil,
+Values={},
+Multi=false,
+Callback=y,
+AutoUpdate=false,
+Flag=nil,
+Size=100
+})
+
+ag.Default=h.ProcessDropdown(ag.Default);
+
+local ah=Instance.new"Frame"
+local ai=Instance.new"TextLabel"
+local aj=Instance.new"UICorner"
+local ak=Instance.new"UIStroke"
+local al=Instance.new"TextLabel"
+
+local function displayDropdownValue(am)
+local an=tostring(am or"None")
+local ao=ag.DisplayValues
+return type(ao)=="table"and ao[an]or an
+end
+
+local function dropdownSummary()
+local am=ag.Default
+if type(am)=="table"then
+local an={}
+if#am>0 then
+for ao,ap in ipairs(am)do
+table.insert(an,ap)
+end
+else
+for ao,ap in pairs(am)do
+if ap then
+table.insert(an,ao)
+end
+end
+end
+if#an==0 then
+return displayDropdownValue"None"
+elseif#an>1 then
+return displayDropdownValue"Various"
+end
+return displayDropdownValue(an[1])
+end
+return displayDropdownValue(am)
+end
+
+ah.Name=h.RandomString();
+ah.Parent=ab
+ah.BackgroundColor3=Color3.fromRGB(26,28,36)
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.ClipsDescendants=true
+ah.Size=UDim2.new(0,ag.Size,0,18)
+ah.ZIndex=ae+13
+ah.LayoutOrder=-(#ab:GetChildren()+5);
+
+ai.Name=h.RandomString();
+ai.Parent=ah
+ai.AnchorPoint=Vector2.new(1,0.5)
+ai.BackgroundColor3=Color3.fromRGB(255,255,255)
+ai.BackgroundTransparency=1.000
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.Position=UDim2.new(1,-2,0.5,0)
+ai.Size=UDim2.new(0,18,0,18)
+ai.ZIndex=ae+14
+ai.FontFace=h.BuiltInBold
+ai.Text="chevron-small-down"
+ai.TextColor3=Color3.fromRGB(223,223,223)
+ai.TextSize=16.000
+ai.TextTransparency=0.250
+ai.TextWrapped=true
+
+aj.CornerRadius=UDim.new(0,4)
+aj.Parent=ah
+
+ak.Transparency=0.650
+ak.Color=Color3.fromRGB(45,48,58)
+ak.Parent=ah
+
+al.Name=h.RandomString();
+al.Parent=ah
+al.AnchorPoint=Vector2.new(0,0.5)
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BackgroundTransparency=1.000
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.ClipsDescendants=true
+al.Position=UDim2.new(0,5,0.5,0)
+al.Size=UDim2.new(1,-25,0,15)
+al.ZIndex=ae+14
+al.Font=Enum.Font.GothamMedium
+al.Text=dropdownSummary();
+al.TextColor3=Color3.fromRGB(255,255,255)
+al.TextSize=12.000
+al.TextTransparency=0.5
+al.TextXAlignment=Enum.TextXAlignment.Left
+
+do
+local am=Instance.new"UIGradient"
+
+am.Transparency=NumberSequence.new
+{
+NumberSequenceKeypoint.new(0.00,0.00),
+NumberSequenceKeypoint.new(0.85,0.23),
+NumberSequenceKeypoint.new(1.00,1.00)
+}
+am.Parent=al;
+end;
+
+h:AddSignal(
+ah.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(al,v,{TextTransparency=0.200})
+end)
+);
+
+h:AddSignal(
+ah.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(al,v,{TextTransparency=0.5})
+end)
+);
+
+local am={
+Root=ah,
+Bounds=ag.Bounds,
+OpenSignal=h:CreateSignal(false),
+Signals={},
+Refuse={},
+};
+
+c.Track(am.OpenSignal.__event)
+
+am.SetRender=function(an)
+d(e(f))
+if an then
+h.PlayAnimate(ah,v,{BackgroundTransparency=0});
+
+h.PlayAnimate(ai,v,{TextTransparency=0.250});
+
+h.PlayAnimate(ak,v,{Transparency=0.650});
+
+h.PlayAnimate(al,v,{TextTransparency=0.5});
+else
+h.PlayAnimate(ah,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(ai,v,{TextTransparency=1});
+
+h.PlayAnimate(ak,v,{Transparency=1});
+
+h.PlayAnimate(al,v,{TextTransparency=1});
+end
+end;
+
+am.SetRender(ac:GetValue())
+ac:Connect(am.SetRender);
+am.ExtentSize=0;
+
+do
+local an=Instance.new"Frame"
+local ao=Instance.new"UICorner"
+local ap=Instance.new"UIStroke"
+local aq=Instance.new"ScrollingFrame"
+local ar=Instance.new"UIListLayout"
+local as=h:CreateShadow(an);
+
+an.Name=h.RandomString();
+an.Parent=h.ScreenGui;
+an.AnchorPoint=Vector2.new(0.5,0)
+an.BackgroundColor3=Color3.fromRGB(20,22,27)
+an.BackgroundTransparency=0.5
+an.BorderColor3=Color3.fromRGB(0,0,0)
+an.BorderSizePixel=0
+an.ClipsDescendants=true
+an.Position=UDim2.new(255,255,255,255)
+an.Size=UDim2.new(0,125,0,50)
+an.ZIndex=ae+125
+am.BlockRoot=an;
+c.Track(an)
+
+h:AddSignal(
+an:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+if an.BackgroundTransparency>0.9 then
+an.Visible=false;
+an.Parent=nil;
+else
+an.Visible=true;
+
+an.Parent=h.ScreenGui;
+end;
+end)
+);
+
+ao.CornerRadius=UDim.new(0,10)
+ao.Parent=an
+
+ap.Transparency=0.650
+ap.Color=Color3.fromRGB(45,48,58)
+ap.Parent=an
+
+aq.Name=h.RandomString();
+aq.Parent=an
+aq.Active=true
+aq.AnchorPoint=Vector2.new(0.5,0.5)
+aq.BackgroundColor3=Color3.fromRGB(255,255,255)
+aq.BackgroundTransparency=1.000
+aq.BorderColor3=Color3.fromRGB(0,0,0)
+aq.BorderSizePixel=0
+aq.Position=UDim2.new(0.5,0,0.5,0)
+aq.Size=UDim2.new(1,-5,1,-5)
+aq.ZIndex=ae+127
+aq.ScrollBarThickness=0
+
+am.RootItem=aq;
+
+ar.Parent=aq
+ar.HorizontalAlignment=Enum.HorizontalAlignment.Center
+ar.SortOrder=Enum.SortOrder.LayoutOrder
+
+h:AddSignal(
+ar:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+aq.CanvasSize=UDim2.fromOffset(0,ar.AbsoluteContentSize.Y)
+h.PlayAnimate(an,v,{
+Size=UDim2.new(
+0,
+(ah.AbsoluteSize.X+5)+am.ExtentSize,
+0,
+math.min(ar.AbsoluteContentSize.Y+5,250)
+);
+})
+end)
+);
+
+local at=function()
+d(e(f))
+local at=am.Bounds
+if at then
+local au=at.AbsolutePosition+Vector2.new(6,6)
+local av=at.AbsolutePosition+at.AbsoluteSize-an.AbsoluteSize-Vector2.new(6,6)
+an.AnchorPoint=Vector2.zero
+an.Position=UDim2.fromOffset(
+math.clamp(ah.AbsolutePosition.X,au.X,math.max(au.X,av.X)),
+math.clamp(
+ah.AbsolutePosition.Y+ah.AbsoluteSize.Y+6,
+au.Y,
+math.max(au.Y,av.Y)
+)
+)
+return
+end
+if h:MoreThanHalfY(ah.AbsolutePosition.Y+85)then
+an.AnchorPoint=Vector2.new(0.5,1)
+else
+an.AnchorPoint=Vector2.new(0.5,0)
+end;
+
+an.Position=UDim2.fromOffset(
+ah.AbsolutePosition.X+(an.AbsoluteSize.X/2),
+ah.AbsolutePosition.Y+85
+);
+end;
+
+am.SetFrameRender=function(au)
+d(e(f))
+am.OpenSignal:SetValue(au);
+
+if au then
+as:Render(true);
+
+an.Size=UDim2.new(
+0,
+(ah.AbsoluteSize.X+5)+am.ExtentSize,
+0,
+math.min(ar.AbsoluteContentSize.Y+5,250)
+);
+
+at();
+
+h.PlayAnimate(an,v,{BackgroundTransparency=0.035})
+
+if ag.AutoUpdate then
+am:Generate();
+end;
+else
+
+h.PlayAnimate(an,v,{BackgroundTransparency=1})
+
+as:Render(false);
+end;
+end;
+
+am.SetFrameRender(false);
+end;
+
+local an;
+am.Input=h:CreateInput(ah,function()
+d(e(f))
+if an then
+an:Disconnect();
+an=nil;
+end;
+
+am.SetFrameRender(true);
+h.IsMosueOverOtherFrame=true;
+
+an=k.InputBegan:Connect(function(ao)
+if
+ao.UserInputType==Enum.UserInputType.MouseButton1
+or ao.UserInputType==Enum.UserInputType.Touch
+then
+if
+not h:IsMouseOverFrame(am.BlockRoot)
+and not h:IsMouseOverFrame(ah)
+then
+if an then
+an:Disconnect();
+an=nil;
+end;
+
+h.IsMosueOverOtherFrame=false;
+am.SetFrameRender(false);
+end;
+end
+end)
+end)
+
+am.IsMatch=function(ao)
+d(e(f))
+if typeof(ag.Default)=="table"then
+if ag.Default[ao]or table.find(ag.Default,ao)then
+return true
+end
+end
+
+if ag.Default==ao then
+return true
+end;
+end;
+
+function am.Generate(ao)
+for ap,aq in next,am.RootItem:GetChildren()do
+if aq:IsA"Frame"then
+aq:Destroy();
+end;
+end;
+
+for ap,aq in next,am.Signals do
+aq:Disconnect();
+end;
+
+table.clear(am.Signals);
+table.clear(am.Refuse);
+
+local ap;
+for aq,ar in next,ag.Values do
+local as=Instance.new"Frame"
+local at=Instance.new"TextLabel"
+local au=Instance.new"UICorner"
+
+as.Name=h.RandomString();
+as.Parent=am.RootItem
+as.BackgroundColor3=Color3.fromRGB(29,31,38)
+as.BackgroundTransparency=1.000
+as.BorderColor3=Color3.fromRGB(0,0,0)
+as.BorderSizePixel=0
+as.Size=UDim2.new(1,0,0,25)
+as.ZIndex=ae+1258
+
+at.Name=h.RandomString();
+at.Parent=as
+at.BackgroundColor3=Color3.fromRGB(255,255,255)
+at.BackgroundTransparency=1.000
+at.BorderColor3=Color3.fromRGB(0,0,0)
+at.BorderSizePixel=0
+at.Position=UDim2.new(0,15,0,4)
+at.Size=UDim2.new(0,1,0,15)
+at.ZIndex=ae+1258
+at.Font=Enum.Font.GothamMedium
+at.Text=displayDropdownValue(ar);
+at.TextColor3=Color3.fromRGB(255,255,255)
+at.TextSize=13.000
+at.TextTransparency=0.200
+at.TextXAlignment=Enum.TextXAlignment.Left
+
+au.CornerRadius=UDim.new(0,10)
+au.Parent=as
+local av=l:GetTextSize(
+at.Text,
+at.TextSize,
+at.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+am.ExtentSize=math.max(am.ExtentSize,av.X);
+
+local z,A;
+
+if ag.Multi then
+local B=Instance.new"TextLabel"
+
+B.Parent=as;
+B.AnchorPoint=Vector2.new(0,0.5)
+B.BackgroundColor3=Color3.fromRGB(255,255,255)
+B.BackgroundTransparency=1.000
+B.BorderColor3=Color3.fromRGB(0,0,0)
+B.BorderSizePixel=0
+B.Position=UDim2.new(0,5,0.5,0)
+B.Size=UDim2.new(0,20,0,20)
+B.ZIndex=ae+1259
+B.FontFace=h.BuiltInBold;
+B.Text="check"
+B.TextColor3=Color3.fromRGB(223,223,223)
+B.TextSize=18.000
+B.TextTransparency=1
+B.TextWrapped=true;
+
+local C=function()
+d(e(f))
+if am.IsMatch(ar)then
+h.PlayAnimate(at,w,{
+TextTransparency=0.200,
+Position=UDim2.new(0,30,0,4)
+})
+
+h.PlayAnimate(B,vs,{TextTransparency=0.250})
+
+ap=at;
+else
+
+h.PlayAnimate(B,v,{TextTransparency=1})
+
+h.PlayAnimate(at,w,{
+TextTransparency=0.5,
+Position=UDim2.new(0,15,0,4)
+})
+end;
+end;
+
+z=B;
+A=C;
+else
+local B=function()
+d(e(f))
+if am.IsMatch(ar)then
+h.PlayAnimate(at,v,{TextTransparency=0.200})
+
+ap=at;
+else
+h.PlayAnimate(at,v,{TextTransparency=0.5})
+end;
+end;
+
+A=B;
+end;
+
+A();
+
+table.insert(am.Refuse,A)
+
+table.insert(
+am.Signals,
+as.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(as,v,{BackgroundTransparency=0.1})
+end)
+);
+
+table.insert(
+am.Signals,
+as.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(as,v,{BackgroundTransparency=1})
+end)
+);
+
+table.insert(
+am.Signals,
+am.OpenSignal:Connect(function(B)
+d(e(f))
+if B then
+A();
+else
+h.PlayAnimate(at,v,{TextTransparency=1})
+
+if z then
+h.PlayAnimate(z,v,{TextTransparency=1})
+end;
+end;
+end)
+);
+
+if ag.Multi then local
+B, C=h:CreateInput(as,function()
+d(e(f))
+ag.Default[ar]=not ag.Default[ar];
+
+A();
+
+al.Text=dropdownSummary();
+
+ag.Callback(ag.Default);
+end);
+
+table.insert(am.Signals,C);
+else local
+B, C=h:CreateInput(as,function()
+d(e(f))
+ag.Default=ar;
+
+for B,C in next,am.Refuse do
+task.spawn(C);
+end;
+
+al.Text=dropdownSummary();
+
+ag.Callback(ag.Default);
+end);
+
+table.insert(am.Signals,C);
+end;
+end;
+end;
+
+if ac.Picker then
+ac.Picker:RegisterPopup(am.BlockRoot,am.SetFrameRender,function()
+return am.OpenSignal:GetValue()
+end)
+end
+am:Generate();
+
+function am.GetValue(ao)
+return ag.Default
+end;
+
+function am.SetValue(ao,ap)
+ag.Default=ap;
+
+al.Text=dropdownSummary();
+
+for aq,ar in next,am.Refuse do
+task.spawn(ar);
+end;
+
+ag.Callback(ag.Default);
+end;
+
+function am.SetValues(ao,ap)
+ag.Values=ap;
+
+if not ag.AutoUpdate then
+am:Generate();
+end;
+al.Text=dropdownSummary();
+end;
+
+function am.SetDisplayValues(ao,ap)
+ag.DisplayValues=type(ap)=="table"and ap or{}
+am:Generate();
+al.Text=dropdownSummary();
+end;
+
+if ag.Flag then
+h.Flags[ag.Flag]=am;
+end;
+
+return am
+end;
+
+return ad
+end;
+
+h.ProcessDropdown=function(aa)
+d(e(f))
+if typeof(aa)=="table"then
+local ab={};
+
+for ac,ad in next,aa do
+if typeof(ad)=="boolean"and typeof(ac)~="number"then
+ab[ac]=ad;
+else
+ab[ad]=true;
+end;
+end;
+
+return ab
+else
+return aa
+end;
+end;
+
+h.ParseDropdown=function(aa)
+d(e(f))
+if not aa then
+return"Select"
+end;
+
+local ab;
+
+if typeof(aa)=="table"then
+if#aa>0 then
+local ac={};
+
+for ad,ae in next,aa do
+table.insert(ac,tostring(ae))
+end;
+
+ab=table.concat(ac," , ");
+
+table.clear(ac);
+else
+local ac={};
+
+for ad,ae in next,aa do
+if ae==true then
+table.insert(ac,tostring(ad));
+end
+end;
+
+ab=table.concat(ac," , ");
+
+table.clear(ac)
+
+if not ab:byte()then
+ab="Select";
+end
+end;
+else
+ab=tostring(aa or"Select");
+end;
+
+return ab
+end;
+
+function h.ParseInput(aa,ab,ac)
+if not ab then
+return(ac and nil)or""
+end;
+
+if ac then
+local ad=string.gsub(tostring(ab),"[^0-9.%-]","")
+
+if tonumber(ad)then
+return tonumber(ad)
+end;
+
+return nil
+end;
+
+return ab
+end;
+
+function h.CreateToolTips(aa,ab:Frame,ac:string,ad:string)
+local ae=Instance.new"Frame"
+local af=Instance.new"UICorner"
+local ag=Instance.new"UIStroke"
+local ah=Instance.new"TextLabel"
+local ai=Instance.new"TextLabel"
+local aj=h:CreateShadow(ae);
+
+ae.Name=h.RandomString();
+ae.BackgroundColor3=Color3.fromRGB(20,22,27)
+ae.BackgroundTransparency=0.075
+ae.BorderColor3=Color3.fromRGB(0,0,0)
+ae.BorderSizePixel=0
+ae.ClipsDescendants=true
+ae.Position=UDim2.new(255,255,255,255)
+ae.Size=UDim2.new(0,0,0,0)
+ae.ZIndex=130
+
+af.CornerRadius=UDim.new(0,10)
+af.Parent=ae
+
+ag.Transparency=0.650
+ag.Color=Color3.fromRGB(45,48,58)
+ag.Parent=ae
+
+ah.Name=h.RandomString();
+ah.Parent=ae
+ah.BackgroundColor3=Color3.fromRGB(255,255,255)
+ah.BackgroundTransparency=1.000
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.Position=UDim2.new(0,15,0,5)
+ah.Size=UDim2.new(0,1,0,20)
+ah.ZIndex=132
+ah.Font=Enum.Font.GothamBold
+ah.Text=ac
+ah.TextColor3=Color3.fromRGB(255,255,255)
+ah.TextSize=15.000
+ah.TextXAlignment=Enum.TextXAlignment.Left
+
+ai.Name=h.RandomString();
+ai.Parent=ae
+ai.BackgroundColor3=Color3.fromRGB(255,255,255)
+ai.BackgroundTransparency=1.000
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.Position=UDim2.new(0,15,0,30)
+ai.Size=UDim2.new(0,1,0,15)
+ai.ZIndex=132
+ai.Font=Enum.Font.GothamBold
+ai.Text=ad
+ai.TextColor3=Color3.fromRGB(255,255,255)
+ai.TextSize=12.000
+ai.TextTransparency=0.650
+ai.TextXAlignment=Enum.TextXAlignment.Left
+ai.TextYAlignment=Enum.TextYAlignment.Top
+
+local ak={};
+
+ak.Update=function()
+d(e(f))
+local al=l:GetTextSize(
+ah.Text,
+ah.TextSize,
+ah.Font,
+Vector2.new(math.huge,math.huge)
+);
+local am=l:GetTextSize(
+ai.Text,
+ai.TextSize,
+ai.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+local an=math.max(al.X,am.X)+65;
+local ao=al.Y+am.Y+30;
+
+h.PlayAnimate(ae,v,{Size=UDim2.new(0,an,0,ao)})
+end
+
+h:AddSignal(
+ae:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if ae.BackgroundTransparency>0.9 then
+ae.Visible=false;
+ae.Parent=nil;
+else
+ae.Visible=true;
+
+ae.Parent=h.ScreenGui;
+end
+end)
+);
+
+ak.SetRender=function(al)
+d(e(f))
+if al then
+ae.Position=UDim2.fromOffset(
+ab.AbsolutePosition.X+ab.AbsoluteSize.X,
+ab.AbsolutePosition.Y+(ab.AbsoluteSize.Y+25)
+);
+
+h.PlayAnimate(ae,v,{BackgroundTransparency=0.075})
+
+h.PlayAnimate(ag,v,{Transparency=0.650})
+
+h.PlayAnimate(ah,v,{TextTransparency=0})
+
+h.PlayAnimate(ai,v,{TextTransparency=0.650})
+
+ak.Update();
+aj:Render(true);
+else
+h.PlayAnimate(ae,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(ag,v,{Transparency=1})
+
+h.PlayAnimate(ah,v,{TextTransparency=1})
+
+h.PlayAnimate(ai,v,{TextTransparency=1})
+
+aj:Render(false);
+end;
+end;
+
+ak.SetRender(false);
+ak.Update();
+
+local al;
+h:AddSignal(
+ab.MouseEnter:Connect(function()
+d(e(f))
+if al then
+task.cancel(al);
+al=nil;
+end;
+
+al=task.delay(1,ak.SetRender,true);
+end)
+);
+
+h:AddSignal(
+ab.MouseLeave:Connect(function()
+d(e(f))
+if al then
+task.cancel(al);
+al=nil;
+end;
+
+ak.SetRender(false);
+ak.Update();
+end)
+)
+
+return ak
+end;
+
+
+function h.CreateCaption(aa,ab,ac)
+local ad=Instance.new"TextLabel"
+ad.BackgroundTransparency,ad.BorderSizePixel=1,0
+ad.Font,ad.TextSize=Enum.Font.GothamMedium,13
+ad.TextColor3,ad.TextTransparency=Color3.new(1,1,1),0.35
+ad.TextXAlignment=Enum.TextXAlignment.Left
+ad.Text,ad.Parent=ac or"",ab
+return ad
+end
+
+function h.RegisiterItem(aa,ab:Frame,ac)
+local ad={};
+local ae=ab.ZIndex;
+
+function ad.AddLabel(af,ag:string,ah:boolean)
+local ai=Instance.new"Frame"
+local aj=h:CreateCaption(nil,ag)
+local ak=Instance.new"Frame"
+local al=Instance.new"Frame"
+local am=Instance.new"UIListLayout"
+local an=Instance.new"UICorner"
+
+ai.Name=h.RandomString();
+ai.Parent=ab
+ai.BackgroundColor3=Color3.fromRGB(25,27,33)
+ai.BackgroundTransparency=1.000
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.Size=UDim2.new(1,0,0,30)
+ai.ZIndex=ae+8
+
+h:AddQuery(ai,ag);
+
+aj.Name=h.RandomString();
+aj.Parent=ai
+aj.BackgroundColor3=Color3.fromRGB(255,255,255)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Position=UDim2.new(0,11,0,6)
+aj.Size=UDim2.new(0,1,0,15)
+aj.ZIndex=ae+9
+aj.Font=Enum.Font.GothamMedium
+aj.Text=ag
+aj.TextColor3=Color3.fromRGB(255,255,255)
+aj.TextSize=13.000
+aj.TextTransparency=0.35
+aj.TextXAlignment=Enum.TextXAlignment.Left
+
+ak.Name=h.RandomString();
+ak.Parent=ai
+ak.AnchorPoint=Vector2.new(0.5,1)
+ak.BackgroundColor3=Color3.fromRGB(45,48,58)
+ak.BackgroundTransparency=0.650
+ak.BorderColor3=Color3.fromRGB(0,0,0)
+ak.BorderSizePixel=0
+ak.Position=UDim2.new(0.5,0,1,0)
+ak.Size=UDim2.new(1,-20,0,1)
+ak.ZIndex=ae+11
+
+al.Name=h.RandomString();
+al.Parent=ai
+al.AnchorPoint=Vector2.new(1,0)
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BackgroundTransparency=1.000
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.Position=UDim2.new(1,-11,0,2)
+al.Size=UDim2.new(1,-20,0,25)
+al.ZIndex=ae+12
+
+am.Parent=al
+am.FillDirection=Enum.FillDirection.Horizontal
+am.HorizontalAlignment=Enum.HorizontalAlignment.Right
+am.SortOrder=Enum.SortOrder.LayoutOrder
+am.VerticalAlignment=Enum.VerticalAlignment.Center
+am.Padding=UDim.new(0,5)
+
+an.CornerRadius=UDim.new(0,10)
+an.Parent=ai
+
+local ao=function()
+d(e(f))
+local ao=l:GetTextSize(
+aj.Text,
+aj.TextSize,
+aj.Font,
+Vector2.new(math.huge,math.huge)
+);
+h.PlayAnimate(ai,v,{Size=UDim2.new(1,0,0,ao.Y+13);})
+
+aj.Size=UDim2.new(1,-35,1,0)
+aj.TextYAlignment=Enum.TextYAlignment.Top;
+end;
+
+if ah then
+ao();
+end;
+
+
+local ap=Instance.new"Frame"
+ap.BackgroundTransparency=1
+ap.BorderSizePixel=0
+ap.Position=UDim2.fromOffset(11,6)
+ap.Size=UDim2.new(1,-22,0,15)
+ap.ClipsDescendants=true
+ap.ZIndex=aj.ZIndex
+ap.Parent=ai
+aj.Parent=ap
+aj.Position=UDim2.fromOffset(0,0)
+local aq=aj:Clone()
+aq.Visible=false
+aq.Parent=ap
+local ar,as=false,true
+local at={}
+local au=0
+local av,z=24,32
+
+local function stopCaption()
+for A=1,#at do
+at[A]:Cancel()
+end
+table.clear(at)
+aj.Position=UDim2.fromOffset(0,0)
+aq.Visible=false
+end
+
+local function refreshCaption()
+stopCaption()
+local A=math.max(0,ai.AbsoluteSize.X-22)
+local B=am.AbsoluteContentSize.X
+if B>0 then
+A=math.max(0,A-B-8)
+end
+au=l:GetTextSize(
+aj.Text,
+aj.TextSize,
+aj.Font,
+Vector2.new(math.huge,math.huge)
+).X
+ap.Size=UDim2.fromOffset(A,ah and math.max(15,ai.AbsoluteSize.Y-13)or 15)
+aj.Size=UDim2.fromOffset(math.max(A,au),15)
+aj.TextTruncate=Enum.TextTruncate.None
+aq.Text=aj.Text
+aq.Font=aj.Font
+aq.TextSize=aj.TextSize
+aq.TextColor3=aj.TextColor3
+aq.TextTransparency=aj.TextTransparency
+aq.Size=aj.Size
+if
+not ar
+or not as
+or not ai.Visible
+or A<=0
+or au<=A
+then
+return
+end
+local C=au+av
+aq.Position=UDim2.fromOffset(C,0)
+aq.Visible=true
+local D=TweenInfo.new(C/z,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,-1)
+at[1]=j:Create(aj,D,{Position=UDim2.fromOffset(-C,0)})
+at[2]=j:Create(aq,D,{Position=UDim2.fromOffset(0,0)})
+at[1]:Play()
+at[2]:Play()
+end
+
+h:AddSignal(
+ap.MouseEnter:Connect(function()
+ar=true
+refreshCaption()
+end)
+)
+h:AddSignal(
+ap.MouseLeave:Connect(function()
+ar=false
+stopCaption()
+end)
+)
+for A,B in{"Text","TextSize","Font"}do
+h:AddSignal(aj:GetPropertyChangedSignal(B):Connect(refreshCaption))
+end
+h:AddSignal(
+aj:GetPropertyChangedSignal"TextTransparency":Connect(function()
+aq.TextTransparency=aj.TextTransparency
+end)
+)
+h:AddSignal(
+aj:GetPropertyChangedSignal"TextColor3":Connect(function()
+aq.TextColor3=aj.TextColor3
+end)
+)
+h:AddSignal(ai:GetPropertyChangedSignal"AbsoluteSize":Connect(refreshCaption))
+h:AddSignal(
+ai:GetPropertyChangedSignal"Visible":Connect(function()
+ar=false
+refreshCaption()
+end)
+)
+h:AddSignal(am:GetPropertyChangedSignal"AbsoluteContentSize":Connect(refreshCaption))
+c.Track(stopCaption)
+refreshCaption()
+
+local A=h:RegisiterHandler(al,ac);
+
+A.Root=ai;
+A.Label=aj
+A.CaptionRoot=ap
+
+A.SetRender=function(B)
+d(e(f))
+as=B
+if not B then
+ar=false
+end
+refreshCaption()
+if B then
+h.PlayAnimate(ai,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{TextTransparency=0.35})
+
+h.PlayAnimate(ak,v,{BackgroundTransparency=0.650})
+else
+h.PlayAnimate(ai,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{TextTransparency=1})
+
+h.PlayAnimate(ak,v,{BackgroundTransparency=1})
+end;
+end;
+
+function A.SetVisible(B,C)
+ai.Visible=C;
+end;
+
+h:AddSignal(
+ai.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(ai,v,{BackgroundTransparency=0.35});
+
+h.PlayAnimate(aj,v,{TextTransparency=0.25})
+end)
+)
+
+h:AddSignal(
+ai.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(ai,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{TextTransparency=0.35})
+end)
+)
+
+function A.SetText(B,C)
+local D=aj.Text;
+
+aj.Text=C;
+
+if ah and D~=C then
+ao();
+end;
+end;
+
+function A.ToolTip(B,C:string)
+A.ToolTip=h:CreateToolTips(ai,ag,C);
+
+return A
+end;
+
+A.SetRender(ac:GetValue());
+ac:Connect(A.SetRender);
+
+return A
+end;
+
+function ad.AddButton(af,ag)
+ag=h:ProcessParams(ag,{
+Icon="chevron-large-left",
+Name="Button",
+Callback=y,
+ToolTip=nil,
+Compact=false,
+});
+
+local ah={};
+local ai=Instance.new(ag.Compact and"TextButton"or"Frame")
+local aj=h:CreateCaption(nil,ag.Name)
+local ak=Instance.new"Frame"
+local al=Instance.new"UICorner"
+local am=Instance.new"TextLabel"
+ah.Root=ai
+ah.Label=aj
+ah.Icon=am
+
+if not ag.Compact then
+h:AddQuery(ai,ag.Name)
+end
+
+ai.Name=h.RandomString();
+ai.Parent=ab
+ai.BackgroundColor3=Color3.fromRGB(25,27,33)
+ai.BackgroundTransparency=1.000
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.Size=UDim2.new(1,0,0,30)
+ai.ZIndex=ae+8
+
+aj.Name=h.RandomString();
+aj.Parent=ai
+aj.BackgroundColor3=Color3.fromRGB(255,255,255)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Position=UDim2.new(0,35,0,6)
+aj.Size=UDim2.new(0,1,0,15)
+aj.ZIndex=ae+9
+aj.Font=Enum.Font.GothamMedium
+aj.Text=ag.Name;
+aj.TextColor3=Color3.fromRGB(255,255,255)
+aj.TextSize=13.000
+aj.TextTransparency=0.200
+aj.TextXAlignment=Enum.TextXAlignment.Left
+
+ak.Name=h.RandomString();
+ak.Parent=ai
+ak.AnchorPoint=Vector2.new(0.5,1)
+ak.BackgroundColor3=Color3.fromRGB(45,48,58)
+ak.BackgroundTransparency=0.650
+ak.BorderColor3=Color3.fromRGB(0,0,0)
+ak.BorderSizePixel=0
+ak.Position=UDim2.new(0.5,0,1,0)
+ak.Size=UDim2.new(1,-20,0,1)
+ak.ZIndex=ae+11
+
+al.CornerRadius=UDim.new(0,10)
+al.Parent=ai
+
+am.Name=h.RandomString();
+am.Parent=ai
+am.BackgroundColor3=Color3.fromRGB(255,255,255)
+am.BackgroundTransparency=1.000
+am.BorderColor3=Color3.fromRGB(0,0,0)
+am.BorderSizePixel=0
+am.Position=UDim2.new(0,11,0,5)
+am.Size=UDim2.new(0,18,0,18)
+am.ZIndex=ae+9
+am.FontFace=h.BuiltInBold
+am.Text=ag.Icon
+am.TextColor3=Color3.fromRGB(223,223,223)
+am.TextSize=16.000
+am.TextTransparency=0.250
+am.TextWrapped=true
+
+function ah.SetText(an,ao)
+aj.Text=ao;
+end;
+
+function ah.SetIcon(an,ao)
+am.Text=ao
+end;
+function ah.SetVisible(an,ao)
+ai.Visible=ao
+end
+
+local an
+if ag.Compact then
+ai.Text,ai.TextTransparency=ag.Name,1
+ai.AutoButtonColor=false
+am.Visible,ak.Visible=false,false
+aj.Position,aj.Size=UDim2.fromOffset(0,0),UDim2.fromScale(1,1)
+aj.TextXAlignment=Enum.TextXAlignment.Center
+an=ai
+h:AddSignal(an.MouseButton1Click:Connect(ag.Callback))
+h:AddSignal(
+ai:GetPropertyChangedSignal"Text":Connect(function()
+aj.Text=ai.Text
+end)
+)
+for ao,ap in{"TextSize","Font","TextColor3","TextXAlignment","TextYAlignment"}do
+h:AddSignal(
+ai:GetPropertyChangedSignal(ap):Connect(function()
+aj[ap]=ai[ap]
+end)
+)
+end
+else
+an=h:CreateInput(ai,function()
+d(e(f))
+ag.Callback()
+end)
+end
+ah.Input=an
+
+h:AddSignal(
+an.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(ai,v,{BackgroundTransparency=0.35});
+end)
+)
+
+h:AddSignal(
+an.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(ai,v,{
+BackgroundTransparency=ag.Compact and ai:GetAttribute"Selected"and 0.35 or 1
+});
+end)
+)
+
+ah.SetRender=function(ao)
+d(e(f))
+if ao then
+h.PlayAnimate(ai,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{TextTransparency=0.200});
+
+h.PlayAnimate(ak,v,{BackgroundTransparency=0.650});
+
+h.PlayAnimate(am,v,{TextTransparency=0.250});
+else
+h.PlayAnimate(ai,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{TextTransparency=1});
+
+h.PlayAnimate(ak,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(am,v,{TextTransparency=1});
+end;
+end;
+
+if ag.ToolTip then
+ah.ToolTip=h:CreateToolTips(ai,ag.Name,ag.ToolTip);
+end;
+
+ah.SetRender(ac:GetValue())
+ac:Connect(ah.SetRender);
+
+return ah
+end;
+
+function ad.AddUserFrame(af,ag:string,ah:string,ai:string)
+local aj=Instance.new"Frame"
+local ak=Instance.new"TextLabel"
+local al=Instance.new"Frame"
+local am=Instance.new"UICorner"
+local an=Instance.new"ImageLabel"
+local ao=Instance.new"UICorner"
+local ap=Instance.new"TextLabel"
+
+aj.Name=h.RandomString();
+aj.Parent=ab
+aj.BackgroundColor3=Color3.fromRGB(25,27,33)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Size=UDim2.new(1,0,0,60)
+aj.ZIndex=ae+8
+
+ak.Name=h.RandomString();
+ak.Parent=aj
+ak.BackgroundColor3=Color3.fromRGB(255,255,255)
+ak.BackgroundTransparency=1.000
+ak.BorderColor3=Color3.fromRGB(0,0,0)
+ak.BorderSizePixel=0
+ak.Position=UDim2.new(0,65,0,10)
+ak.Size=UDim2.new(1,-35,0,15)
+ak.ZIndex=ae+9
+ak.Font=Enum.Font.GothamMedium
+ak.Text=ag or"User"
+ak.TextColor3=Color3.fromRGB(255,255,255)
+ak.TextSize=13.000
+ak.TextTransparency=0.200
+ak.TextXAlignment=Enum.TextXAlignment.Left
+
+al.Name=h.RandomString();
+al.Parent=aj
+al.AnchorPoint=Vector2.new(0.5,1)
+al.BackgroundColor3=Color3.fromRGB(45,48,58)
+al.BackgroundTransparency=0.650
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.Position=UDim2.new(0.5,0,1,0)
+al.Size=UDim2.new(1,-20,0,1)
+al.ZIndex=ae+11
+
+am.CornerRadius=UDim.new(0,10)
+am.Parent=aj
+
+an.Name=h.RandomString();
+an.Parent=aj
+an.BackgroundColor3=Color3.fromRGB(255,255,255)
+an.BackgroundTransparency=1.000
+an.BorderColor3=Color3.fromRGB(0,0,0)
+an.BorderSizePixel=0
+an.Position=UDim2.new(0,10,0,5)
+an.Size=UDim2.new(0,45,0,45)
+an.ZIndex=ae+9
+an.Image=ah or"rbxasset://textures/ui/clb_robux_20@3x.png";
+
+ao.CornerRadius=UDim.new(1,0)
+ao.Parent=an
+
+ap.Name=h.RandomString();
+ap.Parent=aj
+ap.BackgroundColor3=Color3.fromRGB(255,255,255)
+ap.BackgroundTransparency=1.000
+ap.BorderColor3=Color3.fromRGB(0,0,0)
+ap.BorderSizePixel=0
+ap.Position=UDim2.new(0,65,0,25)
+ap.Size=UDim2.new(1,-35,0,15)
+ap.ZIndex=ae+9
+ap.Font=Enum.Font.GothamMedium
+ap.Text=ai or"Never"
+ap.TextColor3=Color3.fromRGB(255,255,255)
+ap.TextSize=13.000
+ap.TextTransparency=0.200
+ap.TextXAlignment=Enum.TextXAlignment.Left
+
+local aq={};
+
+aq.SetRender=function(ar)
+d(e(f))
+if ar then
+h.PlayAnimate(ak,v,{TextTransparency=0.200})
+
+h.PlayAnimate(al,v,{BackgroundTransparency=0.650})
+
+h.PlayAnimate(an,v,{ImageTransparency=0})
+
+h.PlayAnimate(ap,v,{TextTransparency=0.200})
+else
+h.PlayAnimate(ak,v,{TextTransparency=1})
+
+h.PlayAnimate(al,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(an,v,{ImageTransparency=1})
+
+h.PlayAnimate(ap,v,{TextTransparency=1})
+end;
+end;
+
+aq.SetRender(ac:GetValue())
+ac:Connect(aq.SetRender);
+
+function aq.SetUsername(ar,as)
+ak.Text=as or"User"
+end;
+
+function aq.SetProfile(ar,as)
+an.Image=as or"rbxasset://textures/ui/clb_robux_20@3x.png";
+end;
+
+function aq.SetExpires(ar,as)
+ap.Text=as or"Never";
+end;
+
+return aq
+end;
+
+return ad
+end;
+
+function h.CreateWindow(aa,ab)
+ab=h:ProcessParams(ab,{
+Logo=h.GlobalLogo,
+Name="Neverlose",
+Content="Counter-Strike 2",
+Size=UDim2.new(0,640,0,480),
+ConfigFolder="NeverLoseConfigs",
+Keybind="Insert"
+});
+
+local ac={
+Logo=ab.Logo,
+Name=ab.Name,
+Content=ab.Content,
+Size=ab.Size,
+ConfigFolder=ab.ConfigFolder,
+Signal=h:CreateSignal(true),
+Tabs={},
+CurrentTab=1,
+Keybind=ab.Keybind
+};
+
+h.GlobalLogo=ac.Logo;
+
+local ad=h:CreateLogger();
+if not isfolder(ac.ConfigFolder)then
+makefolder(ac.ConfigFolder);
+end;
+
+local ae=Instance.new"Frame"
+local af=Instance.new"UICorner"
+local ag=Instance.new"Frame"
+local ah=Instance.new"Frame"
+local ai=Instance.new"ImageLabel"
+local aj=Instance.new"TextButton"
+local ak=false
+local al=Instance.new"UICorner"
+local am=Instance.new"TextLabel"
+local an=Instance.new"TextLabel"
+local ao=Instance.new"Frame"
+local ap=Instance.new"ScrollingFrame"
+local aq=Instance.new"UIListLayout"
+local ar=Instance.new"Frame"
+local as=Instance.new"ImageLabel"
+local at=Instance.new"UICorner"
+local au=Instance.new"TextLabel"
+local av=Instance.new"TextLabel"
+local z=Instance.new"Frame"
+local A=Instance.new"TextLabel"
+local B=Instance.new"Frame"
+local C=Instance.new"UIStroke"
+local D=Instance.new"UICorner"
+local E=Instance.new"Frame"
+local F=Instance.new"Frame"
+local G=Instance.new"Frame"
+local H=Instance.new"UIStroke"
+local I=Instance.new"UICorner"
+local J=Instance.new"TextLabel"
+local K=Instance.new"Frame"
+local L=Instance.new"TextLabel"
+local M=Instance.new"TextLabel"
+local N=Instance.new"Frame"
+local O=Instance.new"TextLabel"
+local P=Instance.new"TextBox"
+local Q=Instance.new"Frame"
+
+ae.Name=h.RandomString();
+ae.Parent=h.ScreenGui;
+ae.AnchorPoint=Vector2.new(0.5,0.5)
+ae.BackgroundColor3=Color3.fromRGB(8,8,13)
+ae.BackgroundTransparency=0.055
+ae.BorderColor3=Color3.fromRGB(0,0,0)
+ae.BorderSizePixel=0
+ae.ClipsDescendants=true
+ae.Position=UDim2.new(255,0,255,0)
+ae.Size=ac.Size
+ae.Active=true;
+ac.Root=ae;
+
+if not h.EnabledBlur then
+ae.BackgroundTransparency=0.0255
+end;
+
+local R=function()
+d(e(f))
+if ae.BackgroundTransparency>0.9 then
+ae.Visible=false;
+ae.Parent=nil
+else
+ae.Visible=true;
+ae.Parent=h.ScreenGui
+end;
+end;
+
+h:AddSignal(ae:GetPropertyChangedSignal"BackgroundTransparency":Connect(R))
+
+ac.SetRender=function(S,T)
+d(e(f))
+if T then
+h.PlayAnimate(ae,v,{
+BackgroundTransparency=(h.EnabledBlur and 0.055)or 0.0255,
+Size=ac.Size
+})
+
+h.PlayAnimate(ai,v,{ImageTransparency=0})
+h.PlayAnimate(aj,v,{TextTransparency=0})
+
+h.PlayAnimate(am,v,{TextTransparency=0})
+
+h.PlayAnimate(an,v,{TextTransparency=0.650})
+
+h.PlayAnimate(ao,v,{BackgroundTransparency=0.650})
+
+h.PlayAnimate(as,v,{ImageTransparency=0})
+
+h.PlayAnimate(au,v,{TextTransparency=0})
+
+h.PlayAnimate(av,v,{TextTransparency=0.650})
+
+h.PlayAnimate(z,v,{BackgroundTransparency=0.650})
+
+h.PlayAnimate(A,v,{TextTransparency=0.5})
+
+h.PlayAnimate(B,v,{BackgroundTransparency=0.600})
+
+h.PlayAnimate(C,v,{Transparency=0.650})
+
+h.PlayAnimate(F,v,{BackgroundTransparency=0.650})
+
+h.PlayAnimate(G,v,{BackgroundTransparency=0.750})
+
+h.PlayAnimate(H,v,{Transparency=0.650})
+
+h.PlayAnimate(J,v,{TextTransparency=0.250})
+
+h.PlayAnimate(K,v,{BackgroundTransparency=0.650})
+
+h.PlayAnimate(L,v,{TextTransparency=0.350})
+
+h.PlayAnimate(M,v,{TextTransparency=0.250})
+
+h.PlayAnimate(O,v,{TextTransparency=0.250})
+
+h.PlayAnimate(P,v,{TextTransparency=0.350})
+
+ac.Shadow:Render(true);
+else
+
+h.PlayAnimate(ae,v,{
+BackgroundTransparency=1,
+Size=ac.Size+UDim2.fromOffset(-15,-15)
+})
+
+h.PlayAnimate(ai,v,{ImageTransparency=1})
+h.PlayAnimate(aj,v,{TextTransparency=1})
+
+h.PlayAnimate(am,v,{TextTransparency=1})
+
+h.PlayAnimate(an,v,{TextTransparency=1})
+
+h.PlayAnimate(ao,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(as,v,{ImageTransparency=1})
+
+h.PlayAnimate(au,v,{TextTransparency=1})
+
+h.PlayAnimate(av,v,{TextTransparency=1})
+
+h.PlayAnimate(z,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(A,v,{TextTransparency=1})
+
+h.PlayAnimate(B,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(C,v,{Transparency=1})
+
+h.PlayAnimate(F,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(G,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(H,v,{Transparency=1})
+
+h.PlayAnimate(J,v,{TextTransparency=1})
+
+h.PlayAnimate(K,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(L,v,{TextTransparency=1})
+
+h.PlayAnimate(M,v,{TextTransparency=1})
+
+h.PlayAnimate(O,v,{TextTransparency=1})
+
+h.PlayAnimate(P,v,{TextTransparency=1})
+
+ac.Shadow:Render(false);
+end;
+end;
+
+ac.Shadow=h:CreateShadow(ae);
+ac.Shadow:Render(false);
+
+h:AddSignal(
+ac.Signal:Connect(function(S)
+ac:SetRender(S)
+end)
+)
+task.delay(0.25,function()
+ae.Position=UDim2.new(0.5,0,0.5,0)
+ac:SetRender(ac.Signal:GetValue());
+end)
+
+if h.EnabledBlur then
+h:CreateBlurModule(ae,ac.Signal);
+end;
+
+do
+local S=Instance.new"Frame"
+
+S.Parent=ae
+S.BackgroundColor3=Color3.fromRGB(255,255,255)
+S.BorderColor3=Color3.fromRGB(0,0,0)
+S.BorderSizePixel=0
+S.Size=UDim2.new(1,0,0,50)
+S.ZIndex=7
+S.BackgroundTransparency=1;
+
+h.Drag(S,ae,0.15)
+end
+
+af.Parent=ae
+
+ag.Name=h.RandomString();
+ag.Parent=ae
+ag.BackgroundColor3=Color3.fromRGB(255,255,255)
+ag.BackgroundTransparency=1.000
+ag.BorderColor3=Color3.fromRGB(0,0,0)
+ag.BorderSizePixel=0
+ag.Size=UDim2.new(0,175,1,0)
+
+ah.Name=h.RandomString();
+ah.Parent=ag
+ah.BackgroundColor3=Color3.fromRGB(255,255,255)
+ah.BackgroundTransparency=1.000
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.Size=UDim2.new(1,0,0,50)
+ah.ZIndex=7
+
+ai.Name=h.RandomString();
+ai.Parent=ah
+ai.AnchorPoint=Vector2.new(0,0.5)
+ai.BackgroundColor3=Color3.fromRGB(255,255,255)
+ai.BackgroundTransparency=1.000
+ai.BorderColor3=Color3.fromRGB(0,0,0)
+ai.BorderSizePixel=0
+ai.Position=UDim2.new(0,10,0.5,0)
+ai.Size=UDim2.new(0,35,0,35)
+ai.ZIndex=9
+ai.Image=ac.Logo or h.GlobalLogo or"rbxasset://textures/ui/VerifiedBadgeNameIcon.png"
+ai.ImageTransparency=0
+
+al.CornerRadius=UDim.new(0,7)
+al.Parent=ai
+
+local S=Instance.new"TextButton"
+S.Name="MoonFloatingButton"
+S.Parent=h.ScreenGui
+S.Size=UDim2.fromOffset(35,35)
+S.Position=UDim2.fromOffset(20,120)
+S.BackgroundColor3=Color3.fromRGB(20,22,27)
+S.BackgroundTransparency=0.05
+S.BorderSizePixel=0
+S.AutoButtonColor=false
+S.Text="Moon"
+S.Font=Enum.Font.GothamBold
+S.TextSize=10
+S.TextColor3=Color3.new(1,1,1)
+S.ZIndex=200
+S.Visible=false
+local T=Instance.new"UICorner"
+T.CornerRadius=UDim.new(0,7)
+T.Parent=S
+local U,V,W,X
+local Y=0
+h:AddSignal(
+S.InputBegan:Connect(function(Z)
+if
+Z.UserInputType==Enum.UserInputType.MouseButton1
+or Z.UserInputType==Enum.UserInputType.Touch
+then
+Y+=1
+U,V,W,X=Z,Z.Position,S.Position,false
+end
+end)
+)
+h:AddSignal(
+k.InputChanged:Connect(function(Z)
+if
+not U
+or not(Z==U
+or(U.UserInputType==Enum.UserInputType.MouseButton1
+and Z.UserInputType==Enum.UserInputType.MouseMovement))
+then
+return
+end
+local _=Z.Position-V
+if not X and Vector2.new(_.X,_.Y).Magnitude<6 then
+return
+end
+X=true
+local aw=h.ScreenGui.AbsoluteSize
+local ax=math.clamp(W.X.Offset+_.X,0,math.max(0,aw.X-S.AbsoluteSize.X))
+local ay=math.clamp(W.Y.Offset+_.Y,0,math.max(0,aw.Y-S.AbsoluteSize.Y))
+S.Position=UDim2.fromOffset(ax,ay)
+end)
+)
+h:AddSignal(
+k.InputEnded:Connect(function(aw)
+if aw~=U then
+return
+end
+U=nil
+local ax=Y
+task.delay(0.1,function()
+if not U and Y==ax then
+X=false
+end
+end)
+end)
+)
+h:AddSignal(
+S.Activated:Connect(function()
+if not X and not ac.Signal:GetValue()then
+ac:ToggleInterface()
+end
+end)
+)
+h:AddSignal(
+ac.Signal:Connect(function(aw)
+S.Visible=not aw and ak
+end)
+)
+
+am.Name=h.RandomString();
+am.Parent=ah
+am.BackgroundColor3=Color3.fromRGB(255,255,255)
+am.BackgroundTransparency=1.000
+am.BorderColor3=Color3.fromRGB(0,0,0)
+am.BorderSizePixel=0
+am.Position=UDim2.new(0,55,0,4)
+am.Size=UDim2.new(0,200,0,25)
+am.ZIndex=7
+am.Font=Enum.Font.GothamBold
+am.Text=ac.Name
+am.TextColor3=Color3.fromRGB(255,255,255)
+am.TextSize=18.000
+am.TextXAlignment=Enum.TextXAlignment.Left
+
+an.Name=h.RandomString();
+an.Parent=ah
+an.BackgroundColor3=Color3.fromRGB(255,255,255)
+an.BackgroundTransparency=1.000
+an.BorderColor3=Color3.fromRGB(0,0,0)
+an.BorderSizePixel=0
+an.Position=UDim2.new(0,55,0,25)
+an.Size=UDim2.new(0,200,0,15)
+an.ZIndex=7
+an.Font=Enum.Font.GothamBold
+an.Text=ac.Content
+an.TextColor3=Color3.fromRGB(255,255,255)
+an.TextSize=9.000
+an.TextTransparency=0.650
+an.TextXAlignment=Enum.TextXAlignment.Left
+
+ao.Name=h.RandomString();
+ao.Parent=ah
+ao.AnchorPoint=Vector2.new(0.5,1)
+ao.BackgroundColor3=Color3.fromRGB(45,48,58)
+ao.BackgroundTransparency=0.650
+ao.BorderColor3=Color3.fromRGB(0,0,0)
+ao.BorderSizePixel=0
+ao.Position=UDim2.new(0.5,0,1,0)
+ao.Size=UDim2.new(1,-10,0,1)
+ao.ZIndex=5
+
+ap.Name=h.RandomString();
+ap.Parent=ag
+ap.Active=true
+ap.AnchorPoint=Vector2.new(0.5,0)
+ap.BackgroundColor3=Color3.fromRGB(255,255,255)
+ap.BackgroundTransparency=1.000
+ap.BorderColor3=Color3.fromRGB(0,0,0)
+ap.BorderSizePixel=0
+ap.Position=UDim2.new(0.5,0,0,60)
+ap.Size=UDim2.new(1,-10,1,-115)
+ap.ZIndex=7
+ap.ScrollBarThickness=0
+
+aq.Parent=ap
+aq.HorizontalAlignment=Enum.HorizontalAlignment.Center
+aq.SortOrder=Enum.SortOrder.LayoutOrder
+aq.Padding=UDim.new(0,5)
+
+h:AddSignal(
+aq:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+ap.CanvasSize=UDim2.fromOffset(0,aq.AbsoluteContentSize.Y+1)
+end)
+)
+
+ar.Name=h.RandomString();
+ar.Parent=ag
+ar.AnchorPoint=Vector2.new(0,1)
+ar.BackgroundColor3=Color3.fromRGB(255,255,255)
+ar.BackgroundTransparency=1.000
+ar.BorderColor3=Color3.fromRGB(0,0,0)
+ar.BorderSizePixel=0
+ar.Position=UDim2.new(0,0,1,0)
+ar.Size=UDim2.new(1,0,0,50)
+ar.ZIndex=7
+
+as.Name=h.RandomString();
+as.Parent=ar
+as.AnchorPoint=Vector2.new(0,0.5)
+as.BackgroundColor3=Color3.fromRGB(255,255,255)
+as.BackgroundTransparency=1.000
+as.BorderColor3=Color3.fromRGB(0,0,0)
+as.BorderSizePixel=0
+as.Position=UDim2.new(0,10,0.5,0)
+as.Size=UDim2.new(0,35,0,35)
+as.ZIndex=7
+as.Image=h.UserProfile or""
+
+at.CornerRadius=UDim.new(1,0)
+at.Parent=as
+
+au.Name=h.RandomString();
+au.Parent=ar
+au.BackgroundColor3=Color3.fromRGB(255,255,255)
+au.BackgroundTransparency=1.000
+au.BorderColor3=Color3.fromRGB(0,0,0)
+au.BorderSizePixel=0
+au.Position=UDim2.new(0,55,0,5)
+au.Size=UDim2.new(0,100,0,25)
+au.ZIndex=7
+au.Font=Enum.Font.GothamBold
+au.Text=""
+au.TextColor3=Color3.fromRGB(255,255,255)
+au.TextSize=14.000
+au.TextXAlignment=Enum.TextXAlignment.Left
+au.TextTruncate=Enum.TextTruncate.SplitWord;
+
+av.Name=h.RandomString();
+av.Parent=ar
+av.BackgroundColor3=Color3.fromRGB(255,255,255)
+av.BackgroundTransparency=1.000
+av.BorderColor3=Color3.fromRGB(0,0,0)
+av.BorderSizePixel=0
+av.Position=UDim2.new(0,55,0,25)
+av.Size=UDim2.new(0,200,0,15)
+av.ZIndex=7
+av.Font=Enum.Font.GothamBold
+av.Text="never"
+av.TextColor3=Color3.fromRGB(255,255,255)
+av.TextSize=10.000
+av.TextTransparency=0.650
+av.TextXAlignment=Enum.TextXAlignment.Left
+
+z.Name=h.RandomString();
+z.Parent=ar
+z.AnchorPoint=Vector2.new(0.5,0)
+z.BackgroundColor3=Color3.fromRGB(45,48,58)
+z.BackgroundTransparency=0.650
+z.BorderColor3=Color3.fromRGB(0,0,0)
+z.BorderSizePixel=0
+z.Position=UDim2.new(0.5,0,0,0)
+z.Size=UDim2.new(1,-10,0,1)
+z.ZIndex=5
+
+A.Name=h.RandomString();
+A.Parent=ar
+A.AnchorPoint=Vector2.new(1,0.5)
+A.BackgroundColor3=Color3.fromRGB(255,255,255)
+A.BackgroundTransparency=1.000
+A.BorderColor3=Color3.fromRGB(0,0,0)
+A.BorderSizePixel=0
+A.Position=UDim2.new(1,-7,0.5,0)
+A.Size=UDim2.new(0,25,0,25)
+A.ZIndex=7
+A.FontFace=h.BuiltInBold
+A.Text="chevron-large-right"
+A.TextColor3=Color3.fromRGB(255,255,255)
+A.TextSize=13.000
+A.TextTransparency=0.5
+
+h:AddSignal(
+ar.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(A,v,{TextTransparency=0.25})
+end)
+)
+
+h:AddSignal(
+ar.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(A,v,{TextTransparency=0.5})
+end)
+)
+
+B.Name=h.RandomString();
+B.Parent=ae
+B.BackgroundColor3=Color3.fromRGB(8,8,13)
+B.BackgroundTransparency=0.600
+B.BorderColor3=Color3.fromRGB(0,0,0)
+B.BorderSizePixel=0
+B.ClipsDescendants=true
+B.Position=UDim2.new(0,176,0,0)
+B.Size=UDim2.new(1,-176,1,0)
+B.ZIndex=8
+
+C.Transparency=0.650
+C.Color=Color3.fromRGB(45,48,58)
+C.Parent=B
+
+D.CornerRadius=UDim.new(0,13)
+D.Parent=B
+
+E.Name=h.RandomString();
+E.Parent=B
+E.BackgroundColor3=Color3.fromRGB(255,255,255)
+E.BackgroundTransparency=1.000
+E.BorderColor3=Color3.fromRGB(0,0,0)
+E.BorderSizePixel=0
+E.Size=UDim2.new(1,0,0,50)
+E.ZIndex=9
+
+aj.Name="HideMenuButton"
+aj.Parent=E
+aj.AnchorPoint=Vector2.new(1,0.5)
+aj.Position=UDim2.new(1,-10,0.5,0)
+aj.Size=UDim2.fromOffset(30,30)
+aj.BackgroundTransparency=1
+aj.BorderSizePixel=0
+aj.AutoButtonColor=false
+aj.Font=Enum.Font.GothamMedium
+aj.Text="−"
+aj.TextSize=26
+aj.TextColor3=h.IconColor
+aj.ZIndex=12
+h:AddSignal(
+aj.Activated:Connect(function()
+ac:ToggleInterface(true)
+end)
+)
+
+F.Name=h.RandomString();
+F.Parent=E
+F.AnchorPoint=Vector2.new(0.5,1)
+F.BackgroundColor3=Color3.fromRGB(45,48,58)
+F.BackgroundTransparency=0.650
+F.BorderColor3=Color3.fromRGB(0,0,0)
+F.BorderSizePixel=0
+F.Position=UDim2.new(0.5,0,1,0)
+F.Size=UDim2.new(1,-10,0,1)
+F.ZIndex=9
+
+G.Name=h.RandomString();
+G.Parent=E
+G.AnchorPoint=Vector2.new(0,0.5)
+G.BackgroundColor3=Color3.fromRGB(13,17,22)
+G.BackgroundTransparency=0.750
+G.BorderColor3=Color3.fromRGB(0,0,0)
+G.BorderSizePixel=0
+G.Position=UDim2.new(0,10,0.5,0)
+G.Size=UDim2.new(0,115,0,30)
+G.ZIndex=9
+
+H.Transparency=0.650
+H.Color=Color3.fromRGB(45,48,58)
+H.Parent=G
+
+I.CornerRadius=UDim.new(0,4)
+I.Parent=G
+
+J.Name=h.RandomString();
+J.Parent=G
+J.AnchorPoint=Vector2.new(0,0.5)
+J.BackgroundColor3=Color3.fromRGB(255,255,255)
+J.BackgroundTransparency=1.000
+J.BorderColor3=Color3.fromRGB(0,0,0)
+J.BorderSizePixel=0
+J.Position=UDim2.new(0,2,0.5,0)
+J.Size=UDim2.new(0,25,0,25)
+J.ZIndex=9
+J.FontFace=h.BuiltInBold
+J.Text="floppy-disk"
+J.TextColor3=Color3.fromRGB(223,223,223)
+J.TextSize=16.000
+J.TextTransparency=0.250
+J.TextWrapped=true
+
+K.Name=h.RandomString();
+K.Parent=G
+K.BackgroundColor3=Color3.fromRGB(45,48,58)
+K.BackgroundTransparency=0.650
+K.BorderColor3=Color3.fromRGB(0,0,0)
+K.BorderSizePixel=0
+K.Position=UDim2.new(0,30,0,0)
+K.Size=UDim2.new(0,1,1,0)
+
+L.Name=h.RandomString();
+L.Parent=G
+L.AnchorPoint=Vector2.new(0,0.5)
+L.BackgroundColor3=Color3.fromRGB(255,255,255)
+L.BackgroundTransparency=1.000
+L.BorderColor3=Color3.fromRGB(0,0,0)
+L.BorderSizePixel=0
+L.Position=UDim2.new(0,40,0.5,0)
+L.Size=UDim2.new(1,-7,0,15)
+L.ZIndex=9
+L.Font=Enum.Font.GothamMedium
+L.Text="Default"
+L.TextColor3=Color3.fromRGB(255,255,255)
+L.TextSize=12.000
+L.TextTransparency=0.350
+L.TextXAlignment=Enum.TextXAlignment.Left
+
+M.Name=h.RandomString();
+M.Parent=G
+M.AnchorPoint=Vector2.new(1,0.5)
+M.BackgroundColor3=Color3.fromRGB(255,255,255)
+M.BackgroundTransparency=1.000
+M.BorderColor3=Color3.fromRGB(0,0,0)
+M.BorderSizePixel=0
+M.Position=UDim2.new(1,-2,0.5,0)
+M.Size=UDim2.new(0,25,0,25)
+M.ZIndex=9
+M.FontFace=h.BuiltInBold
+M.Text="chevron-small-down"
+M.TextColor3=Color3.fromRGB(223,223,223)
+M.TextSize=16.000
+M.TextTransparency=0.250
+M.TextWrapped=true
+
+N.Name=h.RandomString();
+N.Parent=E
+N.AnchorPoint=Vector2.new(1,0.5)
+N.BackgroundColor3=Color3.fromRGB(255,255,255)
+N.BackgroundTransparency=1.000
+N.BorderColor3=Color3.fromRGB(0,0,0)
+N.BorderSizePixel=0
+N.ClipsDescendants=true
+N.Position=UDim2.new(1,-60,0.5,0)
+N.Size=UDim2.new(0,30,0,30)
+N.ZIndex=12
+
+O.Name=h.RandomString();
+O.Parent=N
+O.AnchorPoint=Vector2.new(0,0.5)
+O.BackgroundColor3=Color3.fromRGB(255,255,255)
+O.BackgroundTransparency=1.000
+O.BorderColor3=Color3.fromRGB(0,0,0)
+O.BorderSizePixel=0
+O.Position=UDim2.new(0,2,0.5,0)
+O.Size=UDim2.new(0,25,0,25)
+O.ZIndex=12
+O.FontFace=h.BuiltInBold
+O.Text="magnifying-glass"
+O.TextColor3=Color3.fromRGB(223,223,223)
+O.TextSize=14.000
+O.TextTransparency=0.45
+O.TextWrapped=true
+
+P.Name=h.RandomString();
+P.Parent=N
+P.AnchorPoint=Vector2.new(0,0.5)
+P.BackgroundColor3=Color3.fromRGB(255,255,255)
+P.BackgroundTransparency=1.000
+P.BorderColor3=Color3.fromRGB(0,0,0)
+P.BorderSizePixel=0
+P.Position=UDim2.new(0,35,0.5,0)
+P.Size=UDim2.new(1,-35,0,25)
+P.ZIndex=12
+P.ClearTextOnFocus=false
+P.Font=Enum.Font.GothamMedium
+P.PlaceholderText="Search"
+P.Text=""
+P.TextColor3=Color3.fromRGB(255,255,255)
+P.TextSize=13.000
+P.TextTransparency=1
+P.TextXAlignment=Enum.TextXAlignment.Left
+
+Q.Name=h.RandomString();
+Q.Parent=B
+Q.BackgroundColor3=Color3.fromRGB(255,255,255)
+Q.BackgroundTransparency=1.000
+Q.BorderColor3=Color3.fromRGB(0,0,0)
+Q.BorderSizePixel=0
+Q.ClipsDescendants=true
+Q.Position=UDim2.new(0,0,0,50)
+Q.Size=UDim2.new(1,0,1,-50)
+Q.ZIndex=5
+
+do
+ac.Searching=false;
+local aw=h:CreateInput(O,function()
+d(e(f))
+ac.Searching=not ac.Searching;
+
+if ac.Searching then
+h.PlayAnimate(N,w,{Size=UDim2.new(0,220,0,30)})
+
+h.PlayAnimate(O,v,{TextTransparency=0.25})
+
+h.PlayAnimate(P,w,{TextTransparency=0.350})
+else
+h.PlayAnimate(N,w,{Size=UDim2.new(0,30,0,30)})
+
+h.PlayAnimate(O,v,{TextTransparency=0.45})
+
+h.PlayAnimate(P,v,{TextTransparency=1})
+
+P.Text="";
+end;
+end);
+
+local ax=tick();
+local ay;
+local Z=0.2;
+
+h:AddSignal(
+P:GetPropertyChangedSignal"Text":Connect(function()
+d(e(f))
+if not P.Text:byte()then
+for _,az in next,h.NameRegisitry do
+az.Root.Visible=true;
+end;
+
+return
+end;
+
+ax=tick();
+
+if ay then
+task.cancel(ay);
+ay=nil;
+end;
+
+ay=task.delay(Z,function()
+if P.Text:byte()and(tick()-ax)>Z then
+for az,_ in next,h.NameRegisitry do
+if string.find(string.lower(_.Idx),string.lower(P.Text),1,true)then
+_.Root.Visible=true;
+else
+_.Root.Visible=false;
+end;
+end;
+end;
+end);
+end)
+);
+
+h:AddSignal(
+aw.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(O,v,{TextTransparency=0.25})
+end)
+)
+
+h:AddSignal(
+aw.MouseLeave:Connect(function()
+d(e(f))
+if ac.Searching then
+h.PlayAnimate(O,v,{TextTransparency=0.25})
+else
+h.PlayAnimate(O,v,{TextTransparency=0.45})
+end;
+end)
+);
+end;
+
+function ac.AddTabLabel(aw,ax:string)
+local ay=Instance.new"TextLabel"
+
+ay.Name=h.RandomString()
+ay.Parent=ap
+ay.BackgroundColor3=Color3.fromRGB(255,255,255)
+ay.BackgroundTransparency=1.000
+ay.BorderColor3=Color3.fromRGB(0,0,0)
+ay.BorderSizePixel=0
+ay.Size=UDim2.new(1,-7,0,15)
+ay.ZIndex=8
+ay.Font=Enum.Font.GothamMedium
+ay.Text=ax
+ay.TextColor3=Color3.fromRGB(255,255,255)
+ay.TextSize=11.000
+ay.TextTransparency=0.500
+ay.TextXAlignment=Enum.TextXAlignment.Left
+
+local az=function(az)
+d(e(f))
+if az then
+h.PlayAnimate(ay,v,{TextTransparency=0.500})
+else
+h.PlayAnimate(ay,v,{TextTransparency=1})
+end
+end
+
+az(ac.Signal:GetValue());
+
+return ac.Signal:Connect(az)
+end;
+
+function ac.AddTab(aw,ax)
+ax=h:ProcessParams(ax,{Icon="crosshairs",Name="Tab",Type="Double"});
+
+local ay={Signal=h:CreateSignal(false);};
+
+local az=Instance.new"Frame"
+local Z=Instance.new"UICorner"
+local _=Instance.new"TextLabel"
+local aA=Instance.new"TextLabel"
+
+ay.Idx=az;
+
+az.Name=h.RandomString();
+az.Parent=ap
+az.BackgroundColor3=Color3.fromRGB(41,45,49)
+az.BackgroundTransparency=0.500
+az.BorderColor3=Color3.fromRGB(0,0,0)
+az.BorderSizePixel=0
+az.Size=UDim2.new(1,-1,0,30)
+az.ZIndex=8
+
+Z.CornerRadius=UDim.new(0,6)
+Z.Parent=az
+
+_.Name=h.RandomString();
+_.Parent=az
+_.AnchorPoint=Vector2.new(0,0.5)
+_.BackgroundColor3=Color3.fromRGB(255,255,255)
+_.BackgroundTransparency=1.000
+_.BorderColor3=Color3.fromRGB(0,0,0)
+_.BorderSizePixel=0
+_.Position=UDim2.new(0,2,0.5,0)
+_.Size=UDim2.new(0,25,0,25)
+_.ZIndex=9
+_.FontFace=h.BuiltInBold
+_.Text=ax.Icon;
+_.TextColor3=h.AccentColor
+_.TextSize=16.000
+_.TextWrapped=true
+
+aA.Name=h.RandomString();
+aA.Parent=az
+aA.AnchorPoint=Vector2.new(0,0.5)
+aA.BackgroundColor3=Color3.fromRGB(255,255,255)
+aA.BackgroundTransparency=1.000
+aA.BorderColor3=Color3.fromRGB(0,0,0)
+aA.BorderSizePixel=0
+aA.Position=UDim2.new(0,30,0.5,0)
+aA.Size=UDim2.new(1,-7,0,15)
+aA.ZIndex=9
+aA.Font=Enum.Font.GothamMedium
+aA.Text=ax.Name
+aA.TextColor3=Color3.fromRGB(255,255,255)
+aA.TextSize=12.000
+aA.TextXAlignment=Enum.TextXAlignment.Left
+ay.Label=aA
+
+local aB=Instance.new"Frame"
+local aC=Instance.new"ScrollingFrame"
+local aD=Instance.new"UIListLayout"
+local aE=Instance.new"ScrollingFrame"
+local aF=Instance.new"UIListLayout"
+
+aB.Name=h.RandomString();
+aB.Parent=Q
+aB.AnchorPoint=Vector2.new(0.5,0.5)
+aB.BackgroundColor3=Color3.fromRGB(255,255,255)
+aB.BackgroundTransparency=1.000
+aB.BorderColor3=Color3.fromRGB(0,0,0)
+aB.BorderSizePixel=0
+aB.ClipsDescendants=true
+aB.Position=UDim2.new(0.5,0,0.5,0)
+aB.Size=UDim2.new(1,0,1,0)
+aB.Visible=true;
+ay.Root=aB
+
+aC.Name=h.RandomString();
+aC.Parent=aB
+aC.Active=true
+aC.AnchorPoint=Vector2.new(0.5,0.5)
+aC.BackgroundColor3=Color3.fromRGB(255,255,255)
+aC.BackgroundTransparency=1.000
+aC.BorderColor3=Color3.fromRGB(0,0,0)
+aC.BorderSizePixel=0
+aC.ClipsDescendants=false
+aC.Position=UDim2.new(0.25,0,0.5,0)
+aC.Size=UDim2.new(0.5,0,1,-5)
+aC.ScrollBarThickness=0
+
+aD.Parent=aC
+aD.HorizontalAlignment=Enum.HorizontalAlignment.Right
+aD.SortOrder=Enum.SortOrder.LayoutOrder
+aD.Padding=UDim.new(0,5)
+
+h:AddSignal(
+aD:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+aC.CanvasSize=UDim2.fromOffset(0,aD.AbsoluteContentSize.Y+1)
+end)
+)
+
+aE.Name=h.RandomString();
+aE.Parent=aB
+aE.Active=true
+aE.AnchorPoint=Vector2.new(0.5,0.5)
+aE.BackgroundColor3=Color3.fromRGB(255,255,255)
+aE.BackgroundTransparency=1.000
+aE.BorderColor3=Color3.fromRGB(0,0,0)
+aE.BorderSizePixel=0
+aE.ClipsDescendants=false
+aE.Position=UDim2.new(0.75,0,0.5,0)
+aE.Size=UDim2.new(0.5,0,1,-5)
+aE.ScrollBarThickness=0
+
+aF.Parent=aE
+aF.SortOrder=Enum.SortOrder.LayoutOrder
+aF.Padding=UDim.new(0,5)
+
+if ax.Type=="Single"then
+aF:Destroy();
+aE:Destroy();
+aE=aC;
+aF=aD;
+aC.Size=UDim2.new(1,0,1,-5);
+aC.Position=UDim2.new(0.5,0,0.5,0)
+else
+h:AddSignal(
+aF:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+aE.CanvasSize=UDim2.fromOffset(0,aF.AbsoluteContentSize.Y+1)
+end)
+)
+end;
+
+h:AddSignal(
+_:GetPropertyChangedSignal"TextTransparency":Connect(function()
+d(e(f))
+if _.TextTransparency>0.4 then
+aD.Parent=nil;
+aF.Parent=nil;
+aB.Visible=false;
+aB.Parent=nil
+else
+aD.Parent=aC;
+aF.Parent=aE;
+aB.Visible=true;
+aB.Parent=Q;
+end;
+end)
+);
+
+ay.SetValue=function(aG)
+d(e(f))
+ay.Signal:SetValue(aG);
+
+if aG then
+h.PlayAnimate(az,v,{BackgroundTransparency=0.500})
+
+h.PlayAnimate(_,v,{
+TextTransparency=0,
+TextColor3=h.AccentColor
+})
+
+h.PlayAnimate(aA,v,{TextTransparency=0})
+else
+h.PlayAnimate(az,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(_,v,{
+TextTransparency=0.5,
+TextColor3=Color3.fromRGB(252,252,252)
+})
+
+h.PlayAnimate(aA,v,{TextTransparency=0.5})
+end;
+end;
+
+table.insert(ac.Tabs,ay);
+
+if ac.Tabs[ac.CurrentTab]==ay then
+ay.SetValue(true)
+else
+ay.SetValue(false);
+end;
+
+local aG=h:CreateInput(az,function()
+d(e(f))
+for aG,aH in next,ac.Tabs do
+if aH.Idx==az then
+aH.SetValue(true);
+ac.CurrentTab=aG;
+else
+aH.SetValue(false);
+end;
+end;
+end);
+
+h:AddSignal(
+aG.MouseEnter:Connect(function()
+d(e(f))
+if ac.Tabs[ac.CurrentTab]==ay then
+h.PlayAnimate(az,v,{BackgroundTransparency=0.500})
+else
+h.PlayAnimate(az,v,{BackgroundTransparency=0.8})
+end;
+end)
+)
+
+h:AddSignal(
+aG.MouseLeave:Connect(function()
+d(e(f))
+if ac.Tabs[ac.CurrentTab]==ay then
+h.PlayAnimate(az,v,{BackgroundTransparency=0.500})
+else
+h.PlayAnimate(az,v,{BackgroundTransparency=1})
+end;
+end)
+)
+
+ac.Signal:Connect(function(aH)
+d(e(f))
+if aH then
+if ac.Tabs[ac.CurrentTab]==ay then
+ay.SetValue(true)
+else
+ay.SetValue(false);
+end;
+else
+ay.SetValue(false);
+
+h.PlayAnimate(az,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(_,v,{TextTransparency=1,})
+
+h.PlayAnimate(aA,v,{TextTransparency=1})
+end;
+end);
+
+function ay.AddSection(aH,aI)
+aI=h:ProcessParams(aI,{Name="SECTION",Position="left"});
+
+local aJ=Instance.new"Frame"
+local aK=Instance.new"TextLabel"
+local aL=Instance.new"Frame"
+local aM=Instance.new"UIStroke"
+local aN=Instance.new"UICorner"
+local aO=Instance.new"UIListLayout"
+
+aJ.Name=h.RandomString();
+aJ.Parent=(string.lower(aI.Position)=="left"and aC)or aE
+aJ.BackgroundColor3=Color3.fromRGB(255,255,255)
+aJ.BackgroundTransparency=1.000
+aJ.BorderColor3=Color3.fromRGB(0,0,0)
+aJ.BorderSizePixel=0
+aJ.ClipsDescendants=true
+aJ.Size=UDim2.new(1,-5,0,0)
+aJ.ZIndex=9
+
+aK.Name=h.RandomString();
+aK.Parent=aJ
+aK.AnchorPoint=Vector2.new(0.5,0)
+aK.BackgroundColor3=Color3.fromRGB(255,255,255)
+aK.BackgroundTransparency=1.000
+aK.BorderColor3=Color3.fromRGB(0,0,0)
+aK.BorderSizePixel=0
+aK.Position=UDim2.new(0.5,0,0,0)
+aK.Size=UDim2.new(1,-35,0,15)
+aK.ZIndex=9
+aK.Font=Enum.Font.GothamMedium
+aK.Text=aI.Name
+aK.TextColor3=Color3.fromRGB(255,255,255)
+aK.TextSize=11.000
+aK.TextTransparency=0.500
+aK.TextXAlignment=Enum.TextXAlignment.Left
+
+aL.Name=h.RandomString();
+aL.Parent=aJ
+aL.AnchorPoint=Vector2.new(0.5,0)
+aL.BackgroundColor3=Color3.fromRGB(20,22,27)
+aL.BackgroundTransparency=0.500
+aL.BorderColor3=Color3.fromRGB(0,0,0)
+aL.BorderSizePixel=0
+aL.ClipsDescendants=true
+aL.Position=UDim2.new(0.5,0,0,20)
+aL.Size=UDim2.new(1,-10,1,-21)
+aL.ZIndex=9
+
+aM.Transparency=0.650
+aM.Color=Color3.fromRGB(45,48,58)
+aM.Parent=aL
+
+aN.CornerRadius=UDim.new(0,10)
+aN.Parent=aL
+
+aO.Parent=aL
+aO.HorizontalAlignment=Enum.HorizontalAlignment.Center
+aO.SortOrder=Enum.SortOrder.LayoutOrder
+
+aO:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+
+if aO.AbsoluteContentSize.Y<=1 then
+h.PlayAnimate(aJ,w,{Size=UDim2.new(1,-5,0,0)})
+else
+h.PlayAnimate(aJ,w,{
+Size=UDim2.new(1,-5,0,aO.AbsoluteContentSize.Y+19.5)
+})
+end;
+end);
+
+local aP=h:RegisiterItem(aL,ay.Signal);
+aP.Root=aJ
+aP.Label=aK
+
+aP.SetRender=function(aQ)
+d(e(f))
+if aQ then
+h.PlayAnimate(aK,v,{TextTransparency=0.500})
+
+h.PlayAnimate(aL,v,{BackgroundTransparency=0.500})
+
+h.PlayAnimate(aM,v,{Transparency=0.650})
+else
+h.PlayAnimate(aK,v,{TextTransparency=1})
+
+h.PlayAnimate(aL,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(aM,v,{Transparency=1})
+end;
+end;
+
+aP.SetRender(ay.Signal:GetValue());
+ay.Signal:Connect(aP.SetRender);
+
+return aP
+end;
+
+return ay
+end;
+
+function ac._InitConfig(aw)
+local ax=h:CreateSignal(false);
+local ay={Signals={},};
+
+local az=Instance.new"Frame"
+local aA=Instance.new"UICorner"
+local aB=Instance.new"UIListLayout"
+local aC=Instance.new"UIStroke"
+local aD=Instance.new"Frame"
+local aE=Instance.new"TextLabel"
+local aF=Instance.new"Frame"
+local aG=Instance.new"Frame"
+local aH=Instance.new"UIListLayout"
+local aI=Instance.new"Frame"
+local aJ=Instance.new"UICorner"
+local aK=Instance.new"UIStroke"
+local aL=Instance.new"TextBox"
+local aM=Instance.new"Frame"
+local aN=Instance.new"TextLabel"
+local aO=Instance.new"UICorner"
+local aP=Instance.new"UICorner"
+
+local aQ=h:CreateShadow(az);
+
+ay.SetRender=function(Z)
+d(e(f))
+if Z then
+az.Position=UDim2.fromOffset(G.AbsolutePosition.X+110,G.AbsolutePosition.Y+96)
+
+h.PlayAnimate(az,v,{
+BackgroundTransparency=0.035,
+Position=UDim2.fromOffset(G.AbsolutePosition.X+110,G.AbsolutePosition.Y+95)
+})
+
+h.PlayAnimate(aC,v,{Transparency=0.650})
+h.PlayAnimate(aE,v,{TextTransparency=0.200})
+
+h.PlayAnimate(aK,v,{Transparency=0.65})
+
+h.PlayAnimate(aF,v,{BackgroundTransparency=0.650})
+h.PlayAnimate(aI,v,{BackgroundTransparency=0})
+h.PlayAnimate(aL,v,{TextTransparency=0.350})
+h.PlayAnimate(aN,v,{TextTransparency=0.350})
+
+h.PlayAnimate(M,v,{Rotation=180})
+
+aQ:Render(true)
+else
+h.PlayAnimate(M,v,{Rotation=0})
+
+h.PlayAnimate(az,v,{
+BackgroundTransparency=1,
+Position=UDim2.fromOffset(G.AbsolutePosition.X+110,G.AbsolutePosition.Y+96)
+})
+
+h.PlayAnimate(aK,v,{Transparency=1})
+
+h.PlayAnimate(aC,v,{Transparency=1})
+h.PlayAnimate(aE,v,{TextTransparency=1})
+h.PlayAnimate(aF,v,{BackgroundTransparency=1})
+h.PlayAnimate(aI,v,{BackgroundTransparency=1})
+h.PlayAnimate(aL,v,{TextTransparency=1})
+h.PlayAnimate(aN,v,{TextTransparency=1})
+
+aQ:Render(false)
+end;
+end;
+
+h:AddSignal(
+az:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if az.BackgroundTransparency>0.9 then
+az.Visible=false;
+aB.Parent=nil;
+az.Parent=nil;
+else
+
+az.Visible=true;
+aB.Parent=az
+
+az.Parent=h.ScreenGui;
+end
+end)
+)
+
+az.Name=h.RandomString();
+az.Parent=h.ScreenGui;
+az.AnchorPoint=Vector2.new(0.5,0)
+az.BackgroundColor3=Color3.fromRGB(20,22,27)
+az.BackgroundTransparency=0.035
+az.BorderColor3=Color3.fromRGB(0,0,0)
+az.BorderSizePixel=0
+az.ClipsDescendants=true
+az.Position=UDim2.new(255,255,255,255)
+az.Size=UDim2.new(0,220,0,110)
+az.ZIndex=151
+
+aA.CornerRadius=UDim.new(0,10)
+aA.Parent=az
+
+aB.Parent=az
+aB.HorizontalAlignment=Enum.HorizontalAlignment.Center
+aB.SortOrder=Enum.SortOrder.LayoutOrder
+aB.Padding=UDim.new(0,4)
+
+aC.Transparency=0.650
+aC.Color=Color3.fromRGB(45,48,58)
+aC.Parent=az
+
+aD.Name=h.RandomString();
+aD.Parent=az
+aD.BackgroundColor3=Color3.fromRGB(25,27,33)
+aD.BackgroundTransparency=1.000
+aD.BorderColor3=Color3.fromRGB(0,0,0)
+aD.BorderSizePixel=0
+aD.Size=UDim2.new(1,0,0,30)
+aD.ZIndex=154
+
+aE.Name=h.RandomString();
+aE.Parent=aD
+aE.BackgroundColor3=Color3.fromRGB(255,255,255)
+aE.BackgroundTransparency=1.000
+aE.BorderColor3=Color3.fromRGB(0,0,0)
+aE.BorderSizePixel=0
+aE.Position=UDim2.new(0,11,0,6)
+aE.Size=UDim2.new(0,1,0,15)
+aE.ZIndex=154
+aE.Font=Enum.Font.GothamMedium
+aE.Text="Config"
+aE.TextColor3=Color3.fromRGB(255,255,255)
+aE.TextSize=13.000
+aE.TextTransparency=0.200
+aE.TextXAlignment=Enum.TextXAlignment.Left
+
+aF.Name=h.RandomString();
+aF.Parent=aD
+aF.AnchorPoint=Vector2.new(0.5,1)
+aF.BackgroundColor3=Color3.fromRGB(45,48,58)
+aF.BackgroundTransparency=0.650
+aF.BorderColor3=Color3.fromRGB(0,0,0)
+aF.BorderSizePixel=0
+aF.Position=UDim2.new(0.5,0,1,0)
+aF.Size=UDim2.new(1,-20,0,1)
+aF.ZIndex=154
+
+aG.Name=h.RandomString();
+aG.Parent=aD
+aG.AnchorPoint=Vector2.new(1,0)
+aG.BackgroundColor3=Color3.fromRGB(255,255,255)
+aG.BackgroundTransparency=1.000
+aG.BorderColor3=Color3.fromRGB(0,0,0)
+aG.BorderSizePixel=0
+aG.Position=UDim2.new(1,-11,0,2)
+aG.Size=UDim2.new(1,-20,0,25)
+aG.ZIndex=154
+
+aH.Parent=aG
+aH.FillDirection=Enum.FillDirection.Horizontal
+aH.HorizontalAlignment=Enum.HorizontalAlignment.Right
+aH.SortOrder=Enum.SortOrder.LayoutOrder
+aH.VerticalAlignment=Enum.VerticalAlignment.Center
+aH.Padding=UDim.new(0,5)
+
+h:AddSignal(
+aB:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+if#ay.Signals<=0 then
+h.PlayAnimate(az,v,{
+Size=UDim2.new(0,220,0,aB.AbsoluteContentSize.Y+0);
+})
+else
+h.PlayAnimate(az,v,{
+Size=UDim2.new(0,220,0,aB.AbsoluteContentSize.Y+5);
+})
+end;
+end)
+);
+
+aI.Name=h.RandomString();
+aI.Parent=aG
+aI.BackgroundColor3=Color3.fromRGB(26,28,36)
+aI.BorderColor3=Color3.fromRGB(0,0,0)
+aI.BorderSizePixel=0
+aI.ClipsDescendants=true
+aI.Size=UDim2.new(0,100,0,18)
+aI.ZIndex=154
+
+aJ.CornerRadius=UDim.new(0,4)
+aJ.Parent=aI
+
+aK.Transparency=0.650
+aK.Color=Color3.fromRGB(45,48,58)
+aK.Parent=aI
+
+aL.Parent=aI
+aL.AnchorPoint=Vector2.new(0,0.5)
+aL.BackgroundColor3=Color3.fromRGB(255,255,255)
+aL.BackgroundTransparency=1.000
+aL.BorderColor3=Color3.fromRGB(0,0,0)
+aL.BorderSizePixel=0
+aL.Position=UDim2.new(0,5,0.5,0)
+aL.Size=UDim2.new(1,-5,0,17)
+aL.ZIndex=154
+aL.ClearTextOnFocus=false
+aL.Font=Enum.Font.GothamMedium
+aL.PlaceholderText="Config Name ..."
+aL.Text=""
+aL.TextColor3=Color3.fromRGB(255,255,255)
+aL.TextSize=11.000
+aL.TextTransparency=0.350
+aL.TextXAlignment=Enum.TextXAlignment.Left
+
+aM.Name=h.RandomString();
+aM.Parent=aG
+aM.BackgroundColor3=Color3.fromRGB(39,40,49)
+aM.BackgroundTransparency=1.000
+aM.BorderColor3=Color3.fromRGB(0,0,0)
+aM.BorderSizePixel=0
+aM.ClipsDescendants=true
+aM.Size=UDim2.new(0,20,0,18)
+aM.ZIndex=153
+
+aN.Name=h.RandomString();
+aN.Parent=aM
+aN.AnchorPoint=Vector2.new(0.5,0.5)
+aN.BackgroundColor3=Color3.fromRGB(255,255,255)
+aN.BackgroundTransparency=1.000
+aN.BorderColor3=Color3.fromRGB(0,0,0)
+aN.BorderSizePixel=0
+aN.Position=UDim2.new(0.5,0,0.5,0)
+aN.Size=UDim2.new(1,0,1,0)
+aN.ZIndex=153
+aN.FontFace=h.BuiltInBold
+aN.Text="plus-large"
+aN.TextColor3=Color3.fromRGB(223,223,223)
+aN.TextSize=16.000
+aN.TextTransparency=0.350
+aN.TextWrapped=true
+
+aO.CornerRadius=UDim.new(0,4)
+aO.Parent=aM
+
+aP.CornerRadius=UDim.new(0,10)
+aP.Parent=aD
+
+local Z=Instance.new"TextButton"
+local _=Instance.new"UICorner"
+
+Z.Name=h.RandomString();
+Z.Parent=G
+Z.AnchorPoint=Vector2.new(0,0.5)
+Z.BackgroundColor3=Color3.fromRGB(20,22,27)
+Z.BackgroundTransparency=1.000
+Z.BorderColor3=Color3.fromRGB(0,0,0)
+Z.BorderSizePixel=0
+Z.Position=UDim2.new(0,31,0.5,0)
+Z.Size=UDim2.new(1,-31,1,0)
+Z.ZIndex=10
+Z.Font=Enum.Font.SourceSans
+Z.Text=""
+Z.TextColor3=Color3.fromRGB(0,0,0)
+Z.TextSize=14.000
+
+_.CornerRadius=UDim.new(0,4)
+_.Parent=Z
+
+ay.SetRender(false);
+ax:Connect(ay.SetRender);
+ay.UnsafeThread=nil;
+ay.SelectedConfig="Default";
+
+local aR=function()
+d(e(f))
+local aR=l:GetTextSize(
+L.Text,
+L.TextSize,
+L.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+h.PlayAnimate(G,v,{Size=UDim2.fromOffset(aR.X+75,30)});
+end;
+
+aR();
+
+function ay.GetData(aS,aT)
+local aU={};
+
+local aV=0;
+for aW,aX in next,h.Flags do
+if aX and aX.GetValue then
+local aY=aX:GetValue();
+
+if typeof(aY)=="Color3"then
+table.insert(aU,{Idx=aW,Value=aY:ToHex(),});
+else
+table.insert(aU,{Idx=aW,Value=aY});
+end;
+end;
+
+if aT then
+if aV%35==1 then
+task.wait()
+end
+end;
+
+aV+=1;
+end;
+
+return h.Base64Encode(x.new(o:JSONEncode(aU)))
+end;
+
+function ay.DecodeData(aS,aT)
+return o:JSONDecode(x.reverse(h.Base64Decode(aT)))
+end;
+
+function ay.LoadData(aS,aT)
+if aS.BeforeLoad and aS.BeforeLoad()==false then
+return false
+end
+local aU=aS:DecodeData(aT);
+aS.LastLoadedValues=aU;
+if h.TransformConfig then
+aU=h.TransformConfig(aU);
+end;
+
+local aV={}
+for aW,aX in next,aU do
+local aY=aX.Idx and h.Flags[aX.Idx]
+if aY then
+aV[aX.Idx]=true
+if aY.LoadSynchronously then
+aY:SetValue(aX.Value)
+else
+task.spawn(function()
+aY:SetValue(aX.Value)
+end)
+end
+end
+end
+for aW,aX in pairs(h.Flags)do
+if aX.LoadDefaultOnMissing and not aV[aW]then
+aX:SetValue(nil)
+end
+end
+end;
+
+function ay.RefreshConfig(aS)
+if not isfolder(ac.ConfigFolder)then
+makefolder(ac.ConfigFolder);
+end;
+
+if not isfile(ac.ConfigFolder.."/Default")then
+writefile(ac.ConfigFolder.."/Default",ay:GetData());
+end;
+
+for aT,aU in next,az:GetChildren()do
+if aU:GetAttribute"ConfigItem"then
+aU:Destroy();
+end;
+end;
+
+for aT,aU in next,ay.Signals do
+aU:Disconnect();
+end
+
+table.clear(ay.Signals);
+
+local aT={};
+for aU,aV in next,listfiles(ac.ConfigFolder)do
+
+local aW=string.sub(aV,#ac.ConfigFolder+2);
+
+table.insert(aT,aW)
+end;
+
+for aU,aV in next,aT do
+local aW=Instance.new"Frame"
+local aX=Instance.new"Frame"
+local aY=Instance.new"UIListLayout"
+local aZ=Instance.new"Frame"
+local a_=Instance.new"TextLabel"
+local a0=Instance.new"UICorner"
+local a1=Instance.new"Frame"
+local a2=Instance.new"TextLabel"
+local a3=Instance.new"UICorner"
+local a4=Instance.new"UICorner"
+local a5=Instance.new"TextLabel"
+local a6=Instance.new"UIStroke"
+
+aW.Name=h.RandomString();
+aW.Parent=az
+aW.BackgroundColor3=Color3.fromRGB(21,20,27)
+aW.BorderColor3=Color3.fromRGB(0,0,0)
+aW.BorderSizePixel=0
+aW.Size=UDim2.new(1,-10,0,30)
+aW.ZIndex=153
+aW:SetAttribute("ConfigItem",true);
+
+aX.Name=h.RandomString();
+aX.Parent=aW
+aX.AnchorPoint=Vector2.new(1,0)
+aX.BackgroundColor3=Color3.fromRGB(255,255,255)
+aX.BackgroundTransparency=1.000
+aX.BorderColor3=Color3.fromRGB(0,0,0)
+aX.BorderSizePixel=0
+aX.Position=UDim2.new(1,-11,0,2)
+aX.Size=UDim2.new(1,-20,0,25)
+aX.ZIndex=153
+
+aY.Parent=aX
+aY.FillDirection=Enum.FillDirection.Horizontal
+aY.HorizontalAlignment=Enum.HorizontalAlignment.Right
+aY.SortOrder=Enum.SortOrder.LayoutOrder
+aY.VerticalAlignment=Enum.VerticalAlignment.Center
+aY.Padding=UDim.new(0,5)
+
+aZ.Name=h.RandomString();
+aZ.Parent=aX
+aZ.BackgroundColor3=Color3.fromRGB(39,40,49)
+aZ.BackgroundTransparency=1.000
+aZ.BorderColor3=Color3.fromRGB(0,0,0)
+aZ.BorderSizePixel=0
+aZ.ClipsDescendants=true
+aZ.Size=UDim2.new(0,20,0,18)
+aZ.ZIndex=153
+
+a_.Name=h.RandomString();
+a_.Parent=aZ
+a_.AnchorPoint=Vector2.new(0.5,0.5)
+a_.BackgroundColor3=Color3.fromRGB(255,255,255)
+a_.BackgroundTransparency=1.000
+a_.BorderColor3=Color3.fromRGB(0,0,0)
+a_.BorderSizePixel=0
+a_.Position=UDim2.new(0.5,0,0.5,0)
+a_.Size=UDim2.new(1,0,1,0)
+a_.ZIndex=153
+a_.FontFace=h.BuiltInBold
+a_.Text="trash-can"
+a_.TextColor3=Color3.fromRGB(223,223,223)
+a_.TextSize=16.000
+a_.TextTransparency=0.400
+a_.TextWrapped=true
+
+a0.CornerRadius=UDim.new(0,4)
+a0.Parent=aZ
+
+a1.Name=h.RandomString();
+a1.Parent=aX
+a1.BackgroundColor3=Color3.fromRGB(39,40,49)
+a1.BackgroundTransparency=1.000
+a1.BorderColor3=Color3.fromRGB(0,0,0)
+a1.BorderSizePixel=0
+a1.ClipsDescendants=true
+a1.Size=UDim2.new(0,20,0,18)
+a1.ZIndex=153
+
+a2.Name=h.RandomString();
+a2.Parent=a1
+a2.AnchorPoint=Vector2.new(0.5,0.5)
+a2.BackgroundColor3=Color3.fromRGB(255,255,255)
+a2.BackgroundTransparency=1.000
+a2.BorderColor3=Color3.fromRGB(0,0,0)
+a2.BorderSizePixel=0
+a2.Position=UDim2.new(0.5,0,0.5,0)
+a2.Size=UDim2.new(1,0,1,0)
+a2.ZIndex=153
+a2.FontFace=h.BuiltInBold
+a2.Text="arrow-right-from-portrait-rectangle"
+a2.TextColor3=Color3.fromRGB(223,223,223)
+a2.TextSize=16.000
+a2.TextTransparency=0.400
+a2.TextWrapped=true
+
+a3.CornerRadius=UDim.new(0,4)
+a3.Parent=a1
+
+a4.CornerRadius=UDim.new(0,5)
+a4.Parent=aW
+
+a5.Name=h.RandomString();
+a5.Parent=aW
+a5.BackgroundColor3=Color3.fromRGB(255,255,255)
+a5.BackgroundTransparency=1.000
+a5.BorderColor3=Color3.fromRGB(0,0,0)
+a5.BorderSizePixel=0
+a5.Position=UDim2.new(0,11,0,7)
+a5.Size=UDim2.new(0,1,0,15)
+a5.ZIndex=153
+a5.Font=Enum.Font.GothamMedium
+a5.Text=aV
+a5.TextColor3=Color3.fromRGB(255,255,255)
+a5.TextSize=13.000
+a5.TextTransparency=0.200
+a5.TextXAlignment=Enum.TextXAlignment.Left
+
+a6.Transparency=0.500
+a6.Color=Color3.fromRGB(45,48,58)
+a6.Parent=aW
+
+local a7=function(a7)
+d(e(f))
+if a7 then
+h.PlayAnimate(aW,v,{BackgroundTransparency=0})
+
+h.PlayAnimate(a_,v,{TextTransparency=0.400})
+
+h.PlayAnimate(a2,v,{TextTransparency=0.400})
+
+h.PlayAnimate(a5,v,{TextTransparency=0.200})
+
+h.PlayAnimate(a6,v,{Transparency=0.500})
+else
+h.PlayAnimate(aW,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(a_,v,{TextTransparency=1})
+
+h.PlayAnimate(a2,v,{TextTransparency=1})
+
+h.PlayAnimate(a5,v,{TextTransparency=1})
+
+h.PlayAnimate(a6,v,{Transparency=1})
+end;
+end
+
+a7(ax:GetValue());
+table.insert(ay.Signals,ax:Connect(a7));
+
+table.insert(
+ay.Signals,
+aW.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(a6,v,{Transparency=0.25})
+end)
+);
+
+table.insert(
+ay.Signals,
+aW.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(a6,v,{Transparency=0.500})
+end)
+);
+
+local a8,a9=h:CreateInput(aZ,function()
+if aV=="Default"then
+ad.new("trash-can","You can't delete default config!",3.5)
+return
+end;
+
+delfile(ac.ConfigFolder.."/"..aV);
+
+aR();
+
+ay:RefreshConfig();
+
+ad.new("trash-can","Deleted "..tostring(aV),3.5)
+end);local
+
+ba, bb=h:CreateInput(a1,function()
+local ba=ac.ConfigFolder.."/"..aV;
+
+if isfile(ba)then
+local bb=readfile(ba);
+
+if ay:LoadData(bb)==false then
+return
+end;
+
+ay.SelectedConfig=aV;
+L.Text=aV;
+
+aR();
+
+ay:RefreshConfig();
+
+ad.new("folder","Loaded "..tostring(aV),3.5)
+end
+end);
+
+table.insert(ay.Signals,a9);
+table.insert(ay.Signals,bb);
+
+table.insert(
+ay.Signals,
+a8.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(a_,v,{
+TextTransparency=0.2,
+TextColor3=Color3.fromRGB(223,125,125)
+})
+end)
+)
+
+table.insert(
+ay.Signals,
+a8.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(a_,v,{
+TextTransparency=0.400,
+TextColor3=Color3.fromRGB(223,223,223)
+})
+end)
+)
+
+table.insert(
+ay.Signals,
+a1.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(a2,v,{
+TextTransparency=0.2,
+TextColor3=h.AccentColor
+})
+end)
+)
+
+table.insert(
+ay.Signals,
+a1.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(a2,v,{
+TextTransparency=0.400,
+TextColor3=Color3.fromRGB(223,223,223)
+})
+end)
+)
+end;
+
+table.clear(aT);
+end;
+
+task.delay(1,function()
+if ay.SelectedConfig=="Default"then
+local aS=ac.ConfigFolder.."/Default";
+local aT="Default";
+
+if isfile(aS)then
+local aU=readfile(aS);
+
+if ay:LoadData(aU)==false then
+return
+end;
+
+ay.SelectedConfig=aT;
+L.Text=aT;
+
+aR();
+
+ay:RefreshConfig();
+
+ad.new("folder","Loaded Default Config",3.5);
+
+task.spawn(function()
+while not h.Unloaded do
+task.wait(5.75);
+if isfile(aS)and ay.SelectedConfig=="Default"then
+writefile(ac.ConfigFolder.."/Default",ay:GetData(true));
+end;
+end;
+end);
+end;
+end;
+end);
+
+local aS=h:CreateInput(J,function()
+local aS=ac.ConfigFolder.."/"..(ay.SelectedConfig or"Default");
+
+if isfile(aS)then
+writefile(
+ac.ConfigFolder.."/"..(ay.SelectedConfig or"Default"),
+ay:GetData()
+);
+
+ad.new("folder","Saved "..tostring(ay.SelectedConfig),3.5)
+end;
+end);
+
+h:AddSignal(
+aS.MouseEnter:Connect(function()
+d(e(f))
+h.PlayAnimate(J,v,{TextTransparency=0.1})
+end)
+);
+
+h:AddSignal(
+aS.MouseLeave:Connect(function()
+d(e(f))
+h.PlayAnimate(J,v,{TextTransparency=0.25})
+end)
+);
+
+local aT=h:CreateInput(aM,function()
+local aT=aL.Text;
+
+if
+aT
+and aT:byte()
+and not aT:find("/",1,true)
+and not aT:find('\\',1,true)
+then
+aT=string.sub(aT,1,24);
+
+writefile(ac.ConfigFolder.."/"..aT,ay:GetData());
+ay.SelectedConfig=aT;
+L.Text=aT;
+
+ad.new("folder","Created "..tostring(aT),3.5)
+
+aL.Text="";
+
+aR();
+
+ay:RefreshConfig();
+end;
+end);
+
+h:AddSignal(
+aT.MouseEnter:Connect(function()
+h.PlayAnimate(aN,v,{TextTransparency=0.1})
+end)
+)
+
+h:AddSignal(
+aT.MouseLeave:Connect(function()
+h.PlayAnimate(aN,v,{TextTransparency=0.35})
+end)
+)
+
+ay:RefreshConfig();
+
+Z.MouseButton1Click:Connect(function()
+d(e(f))
+if ay.UnsafeThread then
+ay.UnsafeThread:Disconnect();
+ay.UnsafeThread=nil;
+end;
+
+ax:SetValue(true);
+
+ay.UnsafeThread=k.InputBegan:Connect(function(aU)
+if
+aU.UserInputType==Enum.UserInputType.MouseButton1
+or aU.UserInputType==Enum.UserInputType.Touch
+then
+if not h:IsMouseOverFrame(az)then
+if ay.UnsafeThread then
+ay.UnsafeThread:Disconnect();
+ay.UnsafeThread=nil;
+end;
+
+ax:SetValue(false);
+end;
+end;
+end)
+end);
+
+return ay
+end;
+
+ac.Config=ac:_InitConfig();
+
+local aw=h:CreateOptionWindow(ar,ar.ZIndex+13);
+local ax;
+h:CreateInput(ar,function()
+d(e(f))
+if ax then
+ax:Disconnect();
+ax=nil;
+end;
+
+aw.Signal:SetValue(true);
+
+ax=k.InputBegan:Connect(function(ay)
+if
+ay.UserInputType==Enum.UserInputType.MouseButton1
+or ay.UserInputType==Enum.UserInputType.Touch
+then
+if
+not h:IsMouseOverFrame(aw.Root)
+and not h:IsMouseOverFrame(ar)
+and not h.IsMosueOverOtherFrame
+then
+if ax then
+ax:Disconnect();
+ax=nil;
+end;
+
+aw.Signal:SetValue(false);
+end
+end
+end);
+end)
+
+ac.UserSettings=aw;
+
+function ac.SetAccount(ay,az)
+az=h:ProcessParams(az,{
+Profile=h.UserProfile,
+Username=p.DisplayName,
+Expires="Never",
+});
+
+au.Text=az.Username;
+as.Image=az.Profile;
+av.Text=az.Expires;
+
+ac.Username=az.Username or ac.Username;
+ac.Profile=az.Profile or ac.Profile;
+ac.Expires=az.Expires or ac.Expires;
+
+if ac.UserSettings.UserFrame then
+ac.UserSettings.UserFrame:SetUsername(ac.Username);
+ac.UserSettings.UserFrame:SetProfile(ac.Profile);
+ac.UserSettings.UserFrame:SetExpires(ac.Expires);
+else
+ac.UserSettings.UserFrame=aw:AddUserFrame(ac.Username,ac.Profile,ac.Expires);
+end;
+end;
+
+function ac.SetSize(ay,az)
+ac.Size=az;
+
+if ac.Signal:GetValue()then
+h.PlayAnimate(ae,w,{Size=ac.Size})
+end
+end;
+
+ac:SetAccount();
+
+h:AddSignal(
+k.InputBegan:Connect(function(ay,az)
+d(e(f))
+if ay.KeyCode==ac.Keybind or ay.KeyCode.Name==ac.Keybind then
+if not az then
+ac:ToggleInterface()
+end
+end;
+end)
+);
+
+function ac.ToggleInterface(ay,az)
+
+ak=az==true and ac.Signal:GetValue()
+ac.Signal:SetValue(not ac.Signal:GetValue());
+end;
+
+function ac.Watermark(ay)
+if h.__WatermarkCache then
+return h.__WatermarkCache
+end;
+
+local az={};
+local aB=Instance.new"Frame"
+local aC=Instance.new"UICorner"
+local aD=Instance.new"UIListLayout"
+local aE=h:CreateShadow(aB);
+
+aB.Name=h.RandomString();
+aB.Parent=h.ScreenGui
+aB.AnchorPoint=Vector2.new(1,0)
+aB.BackgroundColor3=Color3.fromRGB(8,8,13)
+aB.BackgroundTransparency=0.200
+aB.BorderColor3=Color3.fromRGB(0,0,0)
+aB.BorderSizePixel=0
+aB.ClipsDescendants=true
+aB.Position=UDim2.new(1,-10,0,10)
+aB.Size=UDim2.new(0,120,0,30)
+aB.ZIndex=16
+
+aC.CornerRadius=UDim.new(0,25)
+aC.Parent=aB
+
+aD.Parent=aB
+aD.FillDirection=Enum.FillDirection.Horizontal
+aD.SortOrder=Enum.SortOrder.LayoutOrder
+aD.HorizontalAlignment=Enum.HorizontalAlignment.Right
+
+local aF=Instance.new"Frame";
+
+aF.Size=UDim2.fromOffset(15,0);
+aF.BackgroundTransparency=1;
+aF.Parent=aB;
+aF.LayoutOrder=5;
+
+aB:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if aB.BackgroundTransparency>0.9 then
+aB.Visible=false;
+aB.Parent=nil;
+else
+aB.Parent=h.ScreenGui
+aB.Visible=true;
+end;
+end);
+
+aD:GetPropertyChangedSignal"AbsoluteContentSize":Connect(function()
+d(e(f))
+h.PlayAnimate(aB,v,{
+Size=UDim2.new(0,aD.AbsoluteContentSize.X+5,0,30)
+})
+end);
+
+h.__WatermarkCache=az;
+
+aE:Render(true);
+
+az.Renders={};
+az.Status=true;
+
+function az.SetRender(aG,aH)
+az.Status=aH;
+
+if aH then
+h.PlayAnimate(aB,v,{BackgroundTransparency=0.200})
+
+aE:Render(true);
+
+for aI,aJ in next,az.Renders do
+pcall(aJ,true);
+end;
+else
+h.PlayAnimate(aB,v,{BackgroundTransparency=1})
+
+aE:Render(false);
+
+for aI,aJ in next,az.Renders do
+pcall(aJ,false);
+end;
+end
+end;
+
+function az.AddBlock(aG,aH,aI)
+local aJ={};
+
+local aK=Instance.new"Frame"
+local aL=Instance.new"TextLabel"
+local aM=Instance.new"TextLabel"
+
+aK.Parent=aB
+aK.BackgroundColor3=Color3.fromRGB(255,255,255)
+aK.BackgroundTransparency=1.000
+aK.BorderColor3=Color3.fromRGB(0,0,0)
+aK.BorderSizePixel=0
+aK.Size=UDim2.new(0,50,0,30)
+
+aL.Name=h.RandomString();
+aL.Parent=aK
+aL.AnchorPoint=Vector2.new(0,0.5)
+aL.BackgroundColor3=Color3.fromRGB(186,186,186)
+aL.BackgroundTransparency=1.000
+aL.BorderColor3=Color3.fromRGB(0,0,0)
+aL.BorderSizePixel=0
+aL.Position=UDim2.new(0,35,0.5,0)
+aL.Size=UDim2.new(0,1,0,25)
+aL.ZIndex=17
+aL.Font=Enum.Font.GothamBold
+aL.Text=aI
+aL.TextColor3=Color3.fromRGB(186,186,186)
+aL.TextSize=15.000
+aL.TextTransparency=0.200
+aL.TextXAlignment=Enum.TextXAlignment.Left
+
+aM.Name=h.RandomString();
+aM.Parent=aK
+aM.AnchorPoint=Vector2.new(0,0.5)
+aM.BackgroundColor3=Color3.fromRGB(186,186,186)
+aM.BackgroundTransparency=1.000
+aM.BorderColor3=Color3.fromRGB(0,0,0)
+aM.BorderSizePixel=0
+aM.Position=UDim2.new(0,10,0.5,0)
+aM.Size=UDim2.new(0,20,0,20)
+aM.ZIndex=17
+aM.FontFace=h.BuiltInBold;
+aM.Text=aH
+aM.TextColor3=h.AccentColor
+aM.TextSize=18.000
+aM.TextTransparency=0.250
+aM.TextWrapped=true
+
+aJ.Update=function(aN)
+d(e(f))
+local aO=l:GetTextSize(
+aL.Text,
+aL.TextSize,
+aL.Font,
+Vector2.new(math.huge,math.huge)
+)
+
+if aJ.Visible then
+h.PlayAnimate(aK,w,{Size=UDim2.new(0,aO.X+35,0,30)})
+else
+h.PlayAnimate(aK,w,{Size=UDim2.new(0,0,0,30)})
+end;
+end;
+
+aJ.Visible=true;
+
+aJ.Update();
+
+function aJ.SetVisible(aN,aO)
+aJ.Visible=aO;
+
+if az.Status then
+aJ.SetRender(aO);
+end;
+
+aJ.Update();
+end;
+
+aJ.SetRender=function(aN)
+d(e(f))
+if aN and aJ.Visible then
+h.PlayAnimate(aL,v,{TextTransparency=0.200})
+
+h.PlayAnimate(aM,v,{TextTransparency=0.250})
+else
+
+h.PlayAnimate(aL,v,{TextTransparency=1})
+
+h.PlayAnimate(aM,v,{TextTransparency=1})
+end;
+end;
+
+table.insert(az.Renders,aJ.SetRender);
+
+function aJ.SetText(aN,aO)
+aL.Text=aO;
+
+aJ.Update();
+end;
+
+function aJ.Input(aN,aO)local
+aP, aQ=h:CreateInput(aK,aO);
+
+return aQ
+end;
+
+return aJ
+end;
+
+return az
+end;
+
+ac:SetRender(false);
+
+return ac
+end;
+
+function h.CreateNotification(aa)
+if h.__Notification_Cache then
+return h.__Notification_Cache
+end;
+
+local ab={};
+local ac=Instance.new"Frame"
+local ad=Instance.new"UIListLayout"
+
+ac.Name=h.RandomString();
+ac.Parent=h.ScreenGui;
+ac.AnchorPoint=Vector2.new(1,0)
+ac.BackgroundColor3=Color3.fromRGB(255,255,255)
+ac.BackgroundTransparency=1.000
+ac.BorderColor3=Color3.fromRGB(0,0,0)
+ac.BorderSizePixel=0
+ac.Position=UDim2.new(1,-25,0,25)
+ac.Size=UDim2.new(0,25,0,25)
+
+ad.Parent=ac
+ad.HorizontalAlignment=Enum.HorizontalAlignment.Right
+ad.SortOrder=Enum.SortOrder.LayoutOrder
+ad.Padding=UDim.new(0,0)
+
+h.__Notification_Cache=ab;
+
+function ab.new(ae)
+ae=h:ProcessParams(ae,{
+Title="Notification",
+Content="Hello World!",
+Logo=h.GlobalLogo or"rbxasset://textures/ui/VerifiedBadgeNameIcon.png",
+Duration=5,
+});
+
+if h.__WatermarkCache then
+h.PlayAnimate(ac,v,{Position=UDim2.new(1,-25,0,55)});
+end;
+
+local af=Instance.new"Frame"
+local ag=Instance.new"Frame"
+local ah=Instance.new"UICorner"
+local ai=Instance.new"UIStroke"
+local aj=Instance.new"ImageLabel"
+local ak=Instance.new"UICorner"
+local al=Instance.new"TextLabel"
+local am=Instance.new"TextLabel";
+local an=h:CreateShadow(ag,true);
+
+af.Name=h.RandomString();
+af.Parent=ac
+af.BackgroundColor3=Color3.fromRGB(255,255,255)
+af.BackgroundTransparency=1.000
+af.BorderColor3=Color3.fromRGB(0,0,0)
+af.BorderSizePixel=0
+af.Size=UDim2.new(0,0,0,100)
+
+ag.Name=h.RandomString();
+ag.Parent=af
+ag.AnchorPoint=Vector2.new(1,0)
+ag.BackgroundColor3=Color3.fromRGB(20,22,27)
+ag.BackgroundTransparency=0.075
+ag.BorderColor3=Color3.fromRGB(0,0,0)
+ag.BorderSizePixel=0
+ag.ClipsDescendants=true
+ag.Position=UDim2.new(0,750,0,0)
+ag.Size=UDim2.new(0,220,0,55)
+ag.ZIndex=130
+
+ah.CornerRadius=UDim.new(0,10)
+ah.Parent=ag
+
+ai.Transparency=0.650
+ai.Color=Color3.fromRGB(45,48,58)
+ai.Parent=ag
+
+aj.Name=h.RandomString();
+aj.Parent=ag
+aj.AnchorPoint=Vector2.new(0,0.5)
+aj.BackgroundColor3=Color3.fromRGB(255,255,255)
+aj.BackgroundTransparency=1.000
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Position=UDim2.new(0,10,0.5,0)
+aj.Size=UDim2.new(0,35,0,35)
+aj.ZIndex=131
+aj.Image=ae.Logo
+aj.ImageColor3=h.IconColor;
+
+ak.CornerRadius=UDim.new(0,7)
+ak.Parent=aj
+
+al.Name=h.RandomString();
+al.Parent=ag
+al.BackgroundColor3=Color3.fromRGB(255,255,255)
+al.BackgroundTransparency=1.000
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BorderSizePixel=0
+al.Position=UDim2.new(0,50,0,7)
+al.Size=UDim2.new(0,200,0,20)
+al.ZIndex=132
+al.Font=Enum.Font.GothamBold
+al.Text=ae.Title
+al.TextColor3=Color3.fromRGB(255,255,255)
+al.TextSize=17.000
+al.TextXAlignment=Enum.TextXAlignment.Left
+
+am.Name=h.RandomString();
+am.Parent=ag
+am.BackgroundColor3=Color3.fromRGB(255,255,255)
+am.BackgroundTransparency=1.000
+am.BorderColor3=Color3.fromRGB(0,0,0)
+am.BorderSizePixel=0
+am.Position=UDim2.new(0,50,0,28)
+am.Size=UDim2.new(0,200,0,15)
+am.ZIndex=132
+am.Font=Enum.Font.GothamBold
+am.Text=ae.Content
+am.TextColor3=Color3.fromRGB(255,255,255)
+am.TextSize=12.000
+am.TextTransparency=0.650
+am.TextXAlignment=Enum.TextXAlignment.Left
+
+local ao=l:GetTextSize(
+al.Text,
+al.TextSize,
+al.Font,
+Vector2.new(math.huge,math.huge)
+);
+local ap=l:GetTextSize(
+am.Text,
+am.TextSize,
+am.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+local aq=math.max(ao.X,ap.X);
+
+ag.Size=UDim2.new(0,aq+65,0,55);
+
+an:Render(true)
+h.PlayAnimate(ag,w,{Position=UDim2.new(1,0,0,0)})
+
+af.Size=UDim2.new(0,0,0,65)
+
+task.delay(ae.Duration or 5,function()
+d(e(f))
+
+if h.__WatermarkCache then
+h.PlayAnimate(ac,v,{Position=UDim2.new(1,-25,0,55)});
+end;
+
+an:Render(false)
+
+h.PlayAnimate(ag,v,{BackgroundTransparency=1})
+
+h.PlayAnimate(ai,v,{Transparency=1})
+
+h.PlayAnimate(aj,v,{ImageTransparency=1})
+
+h.PlayAnimate(al,v,{TextTransparency=1})
+
+h.PlayAnimate(am,v,{TextTransparency=1})
+
+task.wait(0.125);
+
+h.PlayAnimate(af,v,{Size=UDim2.new(0,0,0,0)})
+
+task.wait(0.125);
+
+af:Destroy();
+end)
+end;
+
+return ab
+end;
+
+function h.CreateLogger(aa)
+if h.__LogSystem then
+return h.__LogSystem
+end;
+
+local ab={};
+local ac=Instance.new"Frame"
+local ad=Instance.new"UIListLayout"
+
+ac.Name=h.RandomString();
+ac.Parent=h.ScreenGui
+ac.BackgroundColor3=Color3.fromRGB(255,255,255)
+ac.BackgroundTransparency=1.000
+ac.BorderColor3=Color3.fromRGB(0,0,0)
+ac.BorderSizePixel=0
+ac.Position=UDim2.new(0,25,0,5+math.abs(h.ScreenGui.AbsolutePosition.Y))
+ac.Size=UDim2.new(0,25,0,25)
+
+ad.Parent=ac
+ad.SortOrder=Enum.SortOrder.LayoutOrder
+ad.Padding=UDim.new(0,12)
+
+h.__LogSystem=ab;
+
+function ab.new(ae:string,af:string,ag:number)
+ag=ag or 3;
+af=af or"Log";
+ae=ae or"crosshairs";
+
+local ah=Instance.new"Frame"
+local ai=Instance.new"UICorner"
+local aj=Instance.new"UIStroke"
+local ak=Instance.new"TextLabel"
+local al=Instance.new"Frame"
+local am=Instance.new"UICorner"
+local an=Instance.new"TextLabel"
+local ao=h:CreateShadow(ah,true);
+
+ah.Name=h.RandomString();
+ah.Parent=ac
+ah.AnchorPoint=Vector2.new(0.5,0)
+ah.BackgroundColor3=Color3.fromRGB(20,22,27)
+ah.BackgroundTransparency=1
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.ClipsDescendants=true
+ah.Position=UDim2.new(0,0,0,0)
+ah.Size=UDim2.new(0,0,0,20)
+ah.ZIndex=130
+
+ai.CornerRadius=UDim.new(0,4)
+ai.Parent=ah
+
+aj.Transparency=1
+aj.Color=Color3.fromRGB(45,48,58)
+aj.Parent=ah
+
+ak.Name=h.RandomString();
+ak.Parent=ah
+ak.BackgroundColor3=Color3.fromRGB(255,255,255)
+ak.BackgroundTransparency=1.000
+ak.BorderColor3=Color3.fromRGB(0,0,0)
+ak.BorderSizePixel=0
+ak.Position=UDim2.new(0,25,0,2)
+ak.Size=UDim2.new(0,200,0,15)
+ak.ZIndex=132
+ak.Font=Enum.Font.GothamBold
+ak.Text=af
+ak.TextColor3=Color3.fromRGB(255,255,255)
+ak.TextSize=12.000
+ak.TextTransparency=1
+ak.TextXAlignment=Enum.TextXAlignment.Left
+
+al.Name=h.RandomString();
+al.Parent=ah
+al.AnchorPoint=Vector2.new(0,0.5)
+al.BackgroundColor3=h.AccentColor
+al.BorderColor3=Color3.fromRGB(0,0,0)
+al.BackgroundTransparency=1
+al.BorderSizePixel=0
+al.Position=UDim2.new(0,-2,0.5,0)
+al.Size=UDim2.new(0,5,1,0)
+al.ZIndex=131
+
+am.CornerRadius=UDim.new(0,4)
+am.Parent=al
+
+an.Name=h.RandomString();
+an.Parent=ah
+an.BackgroundColor3=Color3.fromRGB(255,255,255)
+an.BackgroundTransparency=1.000
+an.BorderColor3=Color3.fromRGB(0,0,0)
+an.BorderSizePixel=0
+an.Position=UDim2.new(0,7,0,3)
+an.Size=UDim2.new(0,15,0,15)
+an.ZIndex=133
+an.FontFace=h.BuiltInBold
+an.Text=ae
+an.TextColor3=Color3.fromRGB(223,223,223)
+an.TextSize=13.000
+an.TextTransparency=1
+an.TextWrapped=true
+
+local ap=l:GetTextSize(
+ak.Text,
+ak.TextSize,
+ak.Font,
+Vector2.new(math.huge,math.huge)
+);
+
+h.PlayAnimate(ah,v,{
+Size=UDim2.new(0,ap.X+35,0,20),
+BackgroundTransparency=0.075
+});
+
+task.delay(0.15,function()
+d(e(f))
+ao:Render(true);
+
+h.PlayAnimate(aj,v,{Transparency=0.650});
+
+h.PlayAnimate(ak,v,{TextTransparency=0.25});
+
+h.PlayAnimate(al,v,{BackgroundTransparency=0});
+
+h.PlayAnimate(an,v,{TextTransparency=0.25});
+
+task.wait(ag+0.1);
+
+ao:Render(false);
+
+h.PlayAnimate(ah,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{Transparency=1});
+
+h.PlayAnimate(ak,v,{TextTransparency=1});
+
+h.PlayAnimate(al,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(an,v,{TextTransparency=1});
+
+task.wait(0.25);
+
+ah:Destroy();
+end)
+end;
+
+return ab
+end;
+
+function h.CreateIndicator(aa)
+
+local ab=Instance.new"ScreenGui"
+ab.Name="BloxStrikeIndicators"
+ab.IgnoreGuiInset=true
+ab.ResetOnSpawn=false
+ab.DisplayOrder=h.ScreenGui.DisplayOrder
+ab.ZIndexBehavior=Enum.ZIndexBehavior.Global
+ab.Parent=p:WaitForChild"PlayerGui"
+h.IndicatorGui=ab
+local ac=Instance.new"Frame"
+local ad=Instance.new"UIListLayout"
+
+ac.Name=h.RandomString();
+ac.Parent=ab;
+ac.AnchorPoint=Vector2.new(0,0.5)
+ac.BackgroundColor3=Color3.fromRGB(255,255,255)
+ac.BackgroundTransparency=1.000
+ac.BorderColor3=Color3.fromRGB(0,0,0)
+ac.BorderSizePixel=0
+ac.Position=UDim2.new(0,15,0.5,0)
+ac.Size=UDim2.new(0,100,0,100)
+ac.ZIndex=15
+
+ad.Parent=ac
+ad.SortOrder=Enum.SortOrder.LayoutOrder
+ad.Padding=UDim.new(0,10)
+
+local ae={};
+
+ae.Color={
+Red=Color3.fromRGB(255,102,105),
+Green=Color3.fromRGB(135,255,143),
+White=Color3.fromRGB(186,186,186),
+};
+
+ae.Root=ac;
+
+function ae.new(af)
+af=h:ProcessParams(af,{Name="Indicator",Icon="crosshairs",Color="Red",});
+
+local ag={CurrentColor=af.Color,Visible=false,};
+local function indicatorColor()
+if typeof(ag.CurrentColor)=="Color3"then
+return ag.CurrentColor
+end
+return ae.Color[ag.CurrentColor]or ae.Color.Red
+end
+
+local ah=Instance.new"Frame"
+local ai=Instance.new"UICorner"
+local aj=Instance.new"Frame"
+local ak=Instance.new"UICorner"
+local al=Instance.new"UIGradient"
+local am=Instance.new"TextLabel"
+local an=Instance.new"TextLabel"
+local ao=h:CreateShadow(ah);
+
+ah.Name=h.RandomString();
+ah.BackgroundColor3=Color3.fromRGB(8,8,13)
+ah.BackgroundTransparency=1
+ah.BorderColor3=Color3.fromRGB(0,0,0)
+ah.BorderSizePixel=0
+ah.ClipsDescendants=true
+ah.Size=UDim2.new(0,85,0,40)
+ah.ZIndex=16
+ah.Visible=false;
+
+ah:GetPropertyChangedSignal"BackgroundTransparency":Connect(function()
+d(e(f))
+if ah.BackgroundTransparency>0.9 then
+ah.Parent=nil;
+ah.Visible=false;
+else
+ah.Parent=ac;
+ah.Visible=true;
+end;
+end)
+
+ai.CornerRadius=UDim.new(0,25)
+ai.Parent=ah
+
+aj.Name=h.RandomString();
+aj.Parent=ah
+aj.AnchorPoint=Vector2.new(0,0.5)
+aj.BackgroundColor3=Color3.fromRGB(186,186,186)
+aj.BorderColor3=Color3.fromRGB(0,0,0)
+aj.BorderSizePixel=0
+aj.Position=UDim2.new(0,2,0.5,0)
+aj.BackgroundTransparency=1;
+aj.Size=UDim2.new(0,3,0.649999976,0)
+aj.ZIndex=17
+
+ak.CornerRadius=UDim.new(0,25)
+ak.Parent=aj
+
+al.Rotation=90
+al.Transparency=NumberSequence.new
+{
+NumberSequenceKeypoint.new(0.00,1.00),
+NumberSequenceKeypoint.new(0.50,0.00),
+NumberSequenceKeypoint.new(1.00,1.00)
+}
+al.Parent=aj
+
+am.Name=h.RandomString();
+am.Parent=ah
+am.AnchorPoint=Vector2.new(0,0.5)
+am.BackgroundColor3=Color3.fromRGB(186,186,186)
+am.BackgroundTransparency=1.000
+am.BorderColor3=Color3.fromRGB(0,0,0)
+am.BorderSizePixel=0
+am.Position=UDim2.new(0,10,0.5,0)
+am.Size=UDim2.new(0,25,0,25)
+am.ZIndex=17
+am.FontFace=h.BuiltInBold;
+am.Text=af.Icon
+am.TextColor3=Color3.fromRGB(186,186,186)
+am.TextSize=21.000
+am.TextTransparency=1
+am.TextWrapped=true
+
+an.Name=h.RandomString();
+an.Parent=ah
+an.AnchorPoint=Vector2.new(0,0.5)
+an.BackgroundColor3=Color3.fromRGB(186,186,186)
+an.BackgroundTransparency=1.000
+an.BorderColor3=Color3.fromRGB(0,0,0)
+an.BorderSizePixel=0
+an.Position=UDim2.new(0,40,0.5,0)
+an.Size=UDim2.new(1,-40,0,25)
+an.ZIndex=17
+an.Font=Enum.Font.GothamBold
+an.Text=af.Name
+an.TextColor3=Color3.fromRGB(186,186,186)
+an.TextSize=20.000
+an.TextTransparency=1
+an.TextXAlignment=Enum.TextXAlignment.Left
+
+ag.Update=function()
+d(e(f))
+local ap=l:GetTextSize(an.Text,an.TextSize,an.Font,Vector2.new(math.huge,math.huge));
+
+h.PlayAnimate(ah,v,{Size=UDim2.new(0,ap.X+60,0,40);})
+end;
+
+ag.SetRender=function(ap,aq)
+d(e(f))
+ag.Visible=aq;
+
+if aq then
+h.PlayAnimate(ah,v,{BackgroundTransparency=0.200});
+
+h.PlayAnimate(aj,v,{
+BackgroundTransparency=0,
+BackgroundColor3=indicatorColor()
+});
+
+h.PlayAnimate(am,w,{TextTransparency=0.250,TextColor3=indicatorColor()});
+
+h.PlayAnimate(an,w,{
+TextTransparency=0.2,
+TextColor3=indicatorColor()
+});
+
+ao:Render(true);
+else
+h.PlayAnimate(ah,v,{BackgroundTransparency=1});
+
+h.PlayAnimate(aj,v,{
+BackgroundTransparency=1,
+BackgroundColor3=indicatorColor()
+});
+
+h.PlayAnimate(am,w,{TextTransparency=1,TextColor3=indicatorColor()});
+
+h.PlayAnimate(an,w,{TextTransparency=1,TextColor3=indicatorColor()});
+
+ao:Render(false);
+end;
+
+ag.Update();
+end;
+
+ag.Update();
+ag:SetRender(false);
+
+function ag.SetColor(ap,aq)
+ag.CurrentColor=aq;
+
+if ag.Visible then
+ag:SetRender(true);
+end;
+end;
+
+function ag.SetText(ap,aq)
+af.Name=aq;
+
+an.Text=af.Name;
+
+ag.Update();
+end;
+
+return ag
+end;
+
+return ae
+end;
+
+return h
+end)()
+return aa
